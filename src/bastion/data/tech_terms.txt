@@ -1,0 +1,3554 @@
+# Technology vocabulary for software teams: tools, platforms, practices and jargon
+# across the whole software lifecycle. These are public, generic terms, NOT private
+# information, so Bastion never redacts a list or model guess that is exactly one of
+# them ("Kubernetes", "Sprint Review", "Blue-Green Deployment").
+#
+# A term that is also a person's name (Jenkins, Kafka, Julia, Ruby, Swift, Pascal)
+# is NOT trusted on its own: Bastion removes it from the safe list at load time and
+# lets sentence context decide ("the Jenkins pipeline" vs "Mr. Jenkins").
+#
+# Programming languages and file formats come separately from GitHub Linguist
+# (tech_languages.txt, built by scripts/build_data.py).
+# One term per line, any case. Lines starting with # are comments.
+
+# ============================================================ 1. Agile, Scrum and planning
+Agile
+Agile Manifesto
+Scrum
+Scrum Master
+Scrum Team
+Scrum of Scrums
+Kanban
+Kanban Board
+Scrumban
+Lean
+Lean Startup
+SAFe
+Scaled Agile Framework
+LeSS
+Large-Scale Scrum
+Nexus
+Disciplined Agile
+Extreme Programming
+XP
+Spiral Model
+V-Model
+Waterfall
+SDLC
+Software Development Life Cycle
+Software Development Lifecycle
+STLC
+Software Testing Life Cycle
+Product Owner
+Product Backlog
+Sprint Backlog
+Sprint Goal
+Sprint Planning
+Sprint Review
+Sprint Retrospective
+Sprint Demo
+Sprint Zero
+Iteration
+Iteration Planning
+Increment
+Product Increment
+Release Planning
+Release Train
+Agile Release Train
+ART
+PI Planning
+Program Increment
+Big Room Planning
+Daily Scrum
+Daily Standup
+Stand-up Meeting
+Backlog Refinement
+Backlog Grooming
+Refinement Session
+Three Amigos
+Planning Poker
+Story Points
+Story Pointing
+T-Shirt Sizing
+Estimation
+Velocity
+Capacity
+Capacity Planning
+Burndown Chart
+Burnup Chart
+Burndown
+Burnup
+Cumulative Flow Diagram
+CFD
+Cycle Time
+Lead Time
+Throughput
+WIP
+WIP Limit
+Work in Progress
+Definition of Done
+DoD
+Definition of Ready
+DoR
+Acceptance Criteria
+User Story
+User Stories
+Epic
+Epics
+Feature
+Features
+Theme
+Initiative
+Spike
+Technical Spike
+Task
+Subtask
+Sub-task
+Bug
+Defect
+Issue
+Story
+Chore
+Tech Debt
+Technical Debt
+Impediment
+Impediments
+Blocker
+Carry Over
+Carryover
+Swarming
+Mob Programming
+Pair Programming
+Timebox
+Time-box
+Working Agreement
+Team Charter
+Retro Board
+Start Stop Continue
+Mad Sad Glad
+Sailboat Retrospective
+4Ls
+Five Whys
+5 Whys
+Fishbone Diagram
+Ishikawa Diagram
+MoSCoW
+Must Have
+Should Have
+Could Have
+Won't Have
+RICE
+WSJF
+Weighted Shortest Job First
+Cost of Delay
+Story Mapping
+User Story Mapping
+Impact Mapping
+Event Storming
+Value Stream
+Value Stream Mapping
+Roadmapping
+Release Notes
+Changelog
+Release Calendar
+Code Freeze
+Feature Freeze
+Hardening Sprint
+Innovation Sprint
+Hackathon
+Demo Day
+Show and Tell
+Show-and-Tell
+
+# ============================================================ 2. Requirements, product and design
+Requirements
+Requirement Gathering
+Requirements Gathering
+Requirements Analysis
+Business Requirements
+Functional Requirements
+Non-Functional Requirements
+NFR
+NFRs
+SRS
+Software Requirements Specification
+FRD
+Functional Requirements Document
+BRD
+PRD
+HLD
+High-Level Design
+LLD
+Low-Level Design
+TDD Document
+Technical Design Document
+Design Doc
+RFC
+Request for Comments
+ADR
+Architecture Decision Record
+Tech Spec
+Technical Specification
+Solution Design
+Solution Architecture
+Feasibility Study
+Proof of Concept
+PoC
+POC
+Prototype
+Wireframe
+Wireframes
+Mockup
+Mockups
+Mock-up
+Low-Fidelity
+High-Fidelity
+Clickable Prototype
+User Flow
+User Flows
+User Journey
+Customer Journey
+Journey Map
+Persona
+Personas
+Use Case
+Use Case Diagram
+Sequence Diagram
+Class Diagram
+Activity Diagram
+State Diagram
+ER Diagram
+ERD
+Entity Relationship Diagram
+Data Flow Diagram
+DFD
+Flowchart
+UML
+C4 Model
+BPMN
+Design System
+Component Library
+Style Guide
+Design Tokens
+UI
+UX
+UI/UX
+User Interface
+User Experience
+Information Architecture
+Interaction Design
+Visual Design
+Responsive Design
+Mobile First
+Mobile-First
+Accessibility
+A11y
+WCAG
+ARIA
+Usability Testing
+A/B Test
+A/B Testing
+Multivariate Testing
+Heatmap
+Feature Flag
+Feature Flags
+Feature Toggle
+Feature Toggles
+Product Discovery
+Product Market Fit
+Product-Market Fit
+Jobs to Be Done
+JTBD
+North Star Metric
+Customer Feedback
+Stakeholder Review
+UAT Sign-off
+Sign-off
+Signoff
+
+# ============================================================ 3. Architecture and design patterns
+Architecture
+Software Architecture
+System Design
+Monolith
+Modular Monolith
+Microservices
+Microservice
+Microservices Architecture
+Service-Oriented Architecture
+SOA
+Event-Driven Architecture
+EDA
+Serverless
+Serverless Architecture
+Hexagonal Architecture
+Ports and Adapters
+Clean Architecture
+Onion Architecture
+Layered Architecture
+N-Tier
+Three-Tier Architecture
+Client-Server
+Peer-to-Peer
+MVC
+Model View Controller
+MVVM
+MVP Pattern
+Flux
+Redux Pattern
+CQRS
+Event Sourcing
+Saga Pattern
+Domain-Driven Design
+DDD
+Bounded Context
+Aggregate Root
+Strangler Fig
+Strangler Pattern
+Circuit Breaker
+Bulkhead
+Retry Pattern
+Backoff
+Exponential Backoff
+Rate Limiting
+Throttling
+Load Balancing
+Load Balancer
+Reverse Proxy
+Forward Proxy
+API Gateway
+Service Mesh
+Sidecar
+Sidecar Pattern
+Backend for Frontend
+BFF
+Pub/Sub
+Publish-Subscribe
+Message Queue
+Message Broker
+Event Bus
+Event Stream
+Dead Letter Queue
+DLQ
+Idempotency
+Eventual Consistency
+Strong Consistency
+CAP Theorem
+ACID
+BASE
+Sharding
+Partitioning
+Replication
+Read Replica
+Read Replicas
+Leader Election
+Consensus
+Raft
+Paxos
+Caching
+Cache
+Cache Invalidation
+Write-Through
+Write-Back
+CDN
+Content Delivery Network
+Edge Computing
+High Availability
+HA
+Fault Tolerance
+Disaster Recovery
+DR
+Business Continuity
+RTO
+RPO
+Failover
+Active-Active
+Active-Passive
+Horizontal Scaling
+Vertical Scaling
+Auto Scaling
+Autoscaling
+Scale Out
+Scale Up
+Elasticity
+Multi-Tenant
+Multi-Tenancy
+Single Tenant
+Multi-Region
+Multi-AZ
+Availability Zone
+Region
+Design Patterns
+Gang of Four
+Singleton
+Factory Pattern
+Abstract Factory
+Builder Pattern
+Prototype Pattern
+Adapter Pattern
+Bridge Pattern
+Composite Pattern
+Decorator Pattern
+Facade Pattern
+Proxy Pattern
+Observer Pattern
+Strategy Pattern
+Command Pattern
+Iterator Pattern
+State Pattern
+Template Method
+Visitor Pattern
+Dependency Injection
+DI
+Inversion of Control
+IoC
+SOLID
+Single Responsibility Principle
+Open Closed Principle
+Liskov Substitution Principle
+Interface Segregation Principle
+Dependency Inversion Principle
+DRY
+KISS
+YAGNI
+Separation of Concerns
+Twelve-Factor App
+12-Factor App
+REST
+RESTful
+REST API
+RESTful API
+GraphQL
+gRPC
+SOAP
+WebSocket
+WebSockets
+Webhook
+Webhooks
+Server-Sent Events
+SSE
+Long Polling
+JSON-RPC
+OpenAPI
+Swagger
+AsyncAPI
+API
+APIs
+API First
+API-First
+API Contract
+API Versioning
+Endpoint
+Endpoints
+SDK
+CLI
+GUI
+IDE
+Middleware
+Payload
+Schema
+Schema Registry
+Protobuf
+Protocol Buffers
+Avro
+Thrift
+
+# ============================================================ 4. Frontend development
+Frontend
+Front End
+Front-End
+Backend
+Back End
+Back-End
+Full Stack
+Full-Stack
+Fullstack
+MERN
+MEAN
+MEVN
+LAMP
+JAMstack
+Jamstack
+T3 Stack
+HTML5
+CSS3
+ES6
+ES2015
+ECMAScript
+DOM
+Virtual DOM
+Shadow DOM
+React
+React.js
+ReactJS
+React Native
+Next.js
+NextJS
+Remix
+Gatsby
+Angular
+AngularJS
+Vue
+Vue.js
+VueJS
+Nuxt
+Nuxt.js
+Svelte
+SvelteKit
+SolidJS
+Solid.js
+Qwik
+Astro
+Ember
+Ember.js
+Backbone.js
+jQuery
+Alpine.js
+htmx
+Preact
+Lit
+Web Components
+Redux
+Redux Toolkit
+MobX
+Zustand
+Recoil
+Jotai
+Pinia
+Vuex
+NgRx
+RxJS
+React Query
+TanStack Query
+SWR
+Apollo Client
+Relay
+Axios
+Fetch API
+Tailwind
+Tailwind CSS
+Bootstrap
+Material UI
+MUI
+Chakra UI
+Ant Design
+shadcn/ui
+Radix UI
+Bulma
+Foundation
+Sass
+SCSS
+Less
+PostCSS
+Styled Components
+styled-components
+Emotion
+CSS Modules
+CSS-in-JS
+BEM
+Flexbox
+CSS Grid
+Media Queries
+Webpack
+Vite
+Rollup
+Parcel
+esbuild
+SWC
+Babel
+Turbopack
+Turborepo
+Nx
+Lerna
+Monorepo
+npm
+Yarn
+pnpm
+Bun
+Deno
+Node
+Node.js
+NodeJS
+nvm
+ESLint
+Prettier
+Stylelint
+Husky
+lint-staged
+Storybook
+Chromatic
+PWA
+Progressive Web App
+SPA
+Single Page Application
+MPA
+SSR
+Server-Side Rendering
+CSR
+Client-Side Rendering
+SSG
+Static Site Generation
+ISR
+Incremental Static Regeneration
+Hydration
+Code Splitting
+Lazy Loading
+Tree Shaking
+Minification
+Bundling
+Polyfill
+Transpiler
+Service Worker
+Web Worker
+WebAssembly
+Wasm
+Core Web Vitals
+LCP
+FID
+INP
+CLS
+TTFB
+Lighthouse
+Web Vitals
+SEO
+Local Storage
+LocalStorage
+Session Storage
+IndexedDB
+Cookies
+
+# ============================================================ 5. Backend development
+Spring
+Spring Boot
+Spring Framework
+Spring Cloud
+Spring Security
+Spring MVC
+Hibernate
+JPA
+JDBC
+Jakarta EE
+Java EE
+J2EE
+Quarkus
+Micronaut
+Vert.x
+Dropwizard
+Express
+Express.js
+NestJS
+Nest.js
+Fastify
+Koa
+Hapi
+Django
+Django REST Framework
+DRF
+Flask
+FastAPI
+Pyramid
+Tornado
+Celery
+Gunicorn
+Uvicorn
+WSGI
+ASGI
+SQLAlchemy
+Pydantic
+Ruby on Rails
+Rails
+Sinatra
+Laravel
+Symfony
+CodeIgniter
+Composer
+ASP.NET
+ASP.NET Core
+.NET
+.NET Core
+.NET Framework
+Entity Framework
+EF Core
+Blazor
+NuGet
+Gin
+Echo
+Fiber
+Actix
+Axum
+Rocket
+Tokio
+Phoenix Framework
+Ktor
+Play Framework
+Akka
+ORM
+ODM
+Mongoose
+Prisma
+Sequelize
+TypeORM
+Drizzle
+Knex
+Maven
+Gradle
+Ant
+sbt
+Cargo
+pip
+pipenv
+Poetry
+uv
+Conda
+Anaconda
+virtualenv
+venv
+JVM
+JRE
+JDK
+OpenJDK
+CLR
+GraalVM
+Garbage Collection
+Multithreading
+Concurrency
+Parallelism
+Async
+Async/Await
+Promise
+Promises
+Callback
+Callbacks
+Event Loop
+Coroutine
+Coroutines
+Thread Pool
+Connection Pool
+Connection Pooling
+Cron
+Cron Job
+Cronjob
+Batch Job
+Scheduler
+Background Job
+Worker
+Queue
+Message Queue Consumer
+Producer
+Consumer
+Session Management
+JWT
+JSON Web Token
+OAuth
+OAuth2
+OAuth 2.0
+OpenID Connect
+OIDC
+SAML
+SSO
+Single Sign-On
+LDAP
+Active Directory
+Azure AD
+Entra ID
+Okta
+Auth0
+Keycloak
+Cognito
+Firebase Auth
+MFA
+2FA
+Two-Factor Authentication
+Multi-Factor Authentication
+RBAC
+ABAC
+Role-Based Access Control
+ACL
+Access Control List
+CORS
+CSRF
+XSS
+SQL Injection
+Rate Limiter
+Hashing
+Bcrypt
+Argon2
+Salt
+Encryption
+Decryption
+TLS
+SSL
+HTTPS
+mTLS
+Certificate
+SSL Certificate
+TLS Certificate
+Let's Encrypt
+Public Key
+Private Key
+PKI
+
+# ============================================================ 6. Mobile development
+Android
+iOS
+iPadOS
+watchOS
+Android Studio
+Xcode
+SwiftUI
+UIKit
+Jetpack Compose
+Kotlin Multiplatform
+Flutter
+Ionic
+Cordova
+Capacitor
+Xamarin
+.NET MAUI
+MAUI
+Expo
+App Store
+Google Play
+Play Store
+TestFlight
+Firebase
+Firebase Crashlytics
+Crashlytics
+Push Notifications
+APNs
+FCM
+Deep Link
+Deep Linking
+Universal Links
+App Links
+APK
+AAB
+IPA
+Gradle Build
+CocoaPods
+Swift Package Manager
+SPM
+Fastlane
+Native App
+Hybrid App
+Cross-Platform
+
+# ============================================================ 7. Databases and data storage
+Database
+Databases
+DB
+RDBMS
+SQL
+NoSQL
+NewSQL
+MySQL
+PostgreSQL
+Postgres
+SQLite
+MariaDB
+Oracle Database
+Oracle DB
+SQL Server
+Microsoft SQL Server
+MSSQL
+T-SQL
+PL/SQL
+PL/pgSQL
+DB2
+IBM Db2
+MongoDB
+Mongo
+Cassandra
+Apache Cassandra
+ScyllaDB
+DynamoDB
+Couchbase
+CouchDB
+Redis
+Memcached
+Valkey
+KeyDB
+Neo4j
+ArangoDB
+JanusGraph
+Amazon Neptune
+Elasticsearch
+OpenSearch
+Solr
+Apache Solr
+Lucene
+Meilisearch
+Typesense
+Algolia
+InfluxDB
+TimescaleDB
+Prometheus TSDB
+ClickHouse
+Druid
+Apache Druid
+Pinot
+Apache Pinot
+CockroachDB
+YugabyteDB
+TiDB
+Spanner
+Cloud Spanner
+Firestore
+Realtime Database
+Supabase
+PlanetScale
+Neon
+Fauna
+RavenDB
+HBase
+Apache HBase
+Bigtable
+Cloud Bigtable
+Cosmos DB
+Azure Cosmos DB
+Aurora
+Amazon Aurora
+RDS
+Amazon RDS
+DocumentDB
+ElastiCache
+Redshift
+Amazon Redshift
+Snowflake Data Cloud
+BigQuery
+Synapse
+Azure Synapse
+Databricks Lakehouse
+Delta Lake
+Apache Iceberg
+Iceberg
+Apache Hudi
+Hudi
+Parquet
+Apache Parquet
+ORC
+Avro Schema
+CSV
+JSON
+JSONL
+NDJSON
+XML
+YAML
+TOML
+DuckDB
+Data Warehouse
+Data Lake
+Data Lakehouse
+Lakehouse
+Data Mart
+OLTP
+OLAP
+Star Schema
+Snowflake Schema
+Fact Table
+Dimension Table
+Normalization
+Denormalization
+Primary Key
+Foreign Key
+Composite Key
+Index
+Indexes
+Indices
+Clustered Index
+Non-Clustered Index
+Stored Procedure
+Stored Procedures
+Trigger
+Triggers
+View
+Materialized View
+Materialized Views
+Transaction
+Transactions
+Rollback Segment
+Commit
+Isolation Level
+Deadlock
+Query Optimization
+Query Plan
+Execution Plan
+Explain Plan
+Full Table Scan
+Schema Migration
+Database Migration
+Flyway
+Liquibase
+Alembic
+DBeaver
+pgAdmin
+MySQL Workbench
+SSMS
+SQL Server Management Studio
+DataGrip
+Toad
+CRUD
+Backup
+Restore
+Point-in-Time Recovery
+PITR
+Snapshot
+Snapshots
+CDC
+Change Data Capture
+Debezium
+
+# ============================================================ 8. Data engineering, analytics and AI/ML
+ETL
+ELT
+Reverse ETL
+Data Pipeline
+Data Pipelines
+Data Ingestion
+Data Engineering
+Data Science
+Data Analytics
+Data Governance
+Data Quality
+Data Lineage
+Data Catalog
+Data Mesh
+Data Fabric
+Data Modeling
+Data Modelling
+Master Data Management
+MDM
+Apache Spark
+Spark
+PySpark
+Spark SQL
+Spark Streaming
+Hadoop
+Apache Hadoop
+HDFS
+MapReduce
+YARN
+Hive
+Apache Hive
+Pig
+Presto
+Trino
+Impala
+Apache Kafka
+Kafka Connect
+Kafka Streams
+Confluent
+Apache Flink
+Flink
+Apache Beam
+Beam
+Apache Storm
+Apache NiFi
+NiFi
+Apache Airflow
+Airflow
+Dagster
+Prefect
+Luigi
+Oozie
+dbt
+Data Build Tool
+Fivetran
+Airbyte
+Stitch
+Talend
+Informatica
+SSIS
+Azure Data Factory
+ADF
+AWS Glue
+Glue
+Kinesis
+Amazon Kinesis
+Event Hubs
+Azure Event Hubs
+Pub/Sub Topic
+Cloud Dataflow
+Dataflow
+Dataproc
+EMR
+Amazon EMR
+Athena
+Amazon Athena
+Lake Formation
+Power BI
+Tableau
+Looker
+Looker Studio
+Data Studio
+Qlik
+QlikView
+Qlik Sense
+Metabase
+Superset
+Apache Superset
+Grafana Dashboards
+Redash
+Mode Analytics
+Excel
+Pivot Table
+Pivot Tables
+VLOOKUP
+Jupyter
+Jupyter Notebook
+JupyterLab
+Google Colab
+Colab
+Pandas
+NumPy
+SciPy
+Polars
+Matplotlib
+Seaborn
+Plotly
+scikit-learn
+sklearn
+TensorFlow
+Keras
+PyTorch
+JAX
+XGBoost
+LightGBM
+CatBoost
+Hugging Face
+Transformers
+spaCy
+NLTK
+OpenCV
+MLflow
+Kubeflow
+SageMaker
+Amazon SageMaker
+Vertex AI
+Azure Machine Learning
+Azure ML
+Azure OpenAI
+Amazon Bedrock
+Bedrock
+MLOps
+LLMOps
+DataOps
+AIOps
+Machine Learning
+Deep Learning
+Artificial Intelligence
+AI
+ML
+DL
+NLP
+Natural Language Processing
+Computer Vision
+CV
+LLM
+LLMs
+Large Language Model
+Large Language Models
+GenAI
+Generative AI
+RAG
+Retrieval-Augmented Generation
+Vector Database
+Vector DB
+Vector Store
+Embeddings
+Embedding
+Fine-Tuning
+Fine Tuning
+Prompt Engineering
+Prompt
+Prompts
+Agent
+Agents
+AI Agent
+Agentic
+Chatbot
+Copilot
+GitHub Copilot
+Pinecone
+Weaviate
+Milvus
+Qdrant
+Chroma
+ChromaDB
+pgvector
+FAISS
+LangChain
+LlamaIndex
+Feature Store
+Feature Engineering
+Model Training
+Model Serving
+Model Registry
+Inference
+Batch Inference
+Real-Time Inference
+Hyperparameter Tuning
+Cross-Validation
+Overfitting
+Underfitting
+Precision
+Recall
+F1 Score
+F1
+Accuracy
+Confusion Matrix
+ROC
+AUC
+Regression
+Classification
+Clustering
+Neural Network
+CNN
+RNN
+LSTM
+GAN
+Transformer
+BERT
+GPT
+NER
+Named Entity Recognition
+Sentiment Analysis
+OCR
+Data Labeling
+Data Annotation
+Ground Truth
+Training Data
+Test Data
+Validation Set
+Test Set
+Train Set
+Dataset
+Datasets
+Data Drift
+Model Drift
+Concept Drift
+Explainability
+SHAP
+LIME
+Responsible AI
+
+# ============================================================ 9. Cloud: general
+Cloud
+Cloud Computing
+Cloud Native
+Cloud-Native
+Public Cloud
+Private Cloud
+Hybrid Cloud
+Multi-Cloud
+Multicloud
+On-Premise
+On-Premises
+On-Prem
+On Prem
+IaaS
+PaaS
+SaaS
+FaaS
+CaaS
+DBaaS
+Lift and Shift
+Rehost
+Replatform
+Refactor
+Re-architect
+Cloud Migration
+Landing Zone
+Well-Architected Framework
+Shared Responsibility Model
+FinOps
+Cloud Cost
+Reserved Instances
+Savings Plans
+Spot Instances
+Spot Instance
+On-Demand
+Tagging
+Tags
+VPC
+Virtual Private Cloud
+VNet
+Virtual Network
+Subnet
+Subnets
+Public Subnet
+Private Subnet
+CIDR
+Route Table
+Internet Gateway
+NAT Gateway
+Transit Gateway
+VPN
+Site-to-Site VPN
+Direct Connect
+ExpressRoute
+Cloud Interconnect
+Peering
+VPC Peering
+PrivateLink
+Private Endpoint
+Security Group
+Security Groups
+NACL
+Network ACL
+Firewall
+WAF
+Web Application Firewall
+DDoS
+DDoS Protection
+Bastion Host
+Jump Box
+Jump Server
+Key Pair
+IAM
+Identity and Access Management
+IAM Role
+IAM Policy
+Service Account
+Service Principal
+Managed Identity
+Least Privilege
+Secrets Manager
+Key Vault
+Azure Key Vault
+KMS
+Key Management Service
+HSM
+Object Storage
+Block Storage
+File Storage
+Blob Storage
+Bucket
+Buckets
+Storage Account
+Cold Storage
+Archive Storage
+Glacier
+Lifecycle Policy
+
+# ============================================================ 10. Cloud: AWS
+AWS
+Amazon Web Services
+AWS Console
+AWS CLI
+AWS SDK
+EC2
+Amazon EC2
+S3
+Amazon S3
+S3 Bucket
+EBS
+EFS
+FSx
+Lambda
+AWS Lambda
+Lambda Function
+Step Functions
+AWS Step Functions
+API Gateway Endpoint
+Amazon API Gateway
+ECS
+Amazon ECS
+EKS
+Amazon EKS
+ECR
+Amazon ECR
+Fargate
+AWS Fargate
+Elastic Beanstalk
+Lightsail
+App Runner
+Amplify
+AWS Amplify
+CloudFront
+Amazon CloudFront
+Route 53
+Route53
+ELB
+ALB
+NLB
+Application Load Balancer
+Network Load Balancer
+Elastic Load Balancing
+Auto Scaling Group
+ASG
+CloudFormation
+AWS CloudFormation
+CDK
+AWS CDK
+SAM
+AWS SAM
+CloudWatch
+Amazon CloudWatch
+CloudTrail
+AWS CloudTrail
+X-Ray
+AWS X-Ray
+AWS Config
+Systems Manager
+SSM
+Parameter Store
+AWS Secrets Manager
+AWS KMS
+GuardDuty
+Security Hub
+Inspector
+Macie
+Shield
+AWS Shield
+AWS WAF
+AWS Organizations
+Control Tower
+SQS
+Amazon SQS
+SNS
+Amazon SNS
+EventBridge
+Amazon EventBridge
+MSK
+Amazon MSK
+Amazon MQ
+AppSync
+Cognito User Pool
+Amazon Cognito
+DynamoDB Streams
+QuickSight
+Amazon QuickSight
+CodeCommit
+CodeBuild
+CodeDeploy
+CodePipeline
+CodeArtifact
+AWS Backup
+AWS Batch
+Elastic MapReduce
+Snowball
+DataSync
+Transfer Family
+AWS Outposts
+Trusted Advisor
+Cost Explorer
+AWS Budgets
+Well-Architected Tool
+Free Tier
+ARN
+AMI
+Amazon Machine Image
+
+# ============================================================ 11. Cloud: Microsoft Azure
+Azure
+Microsoft Azure
+Azure Portal
+Azure CLI
+Azure DevOps
+ADO
+Azure Boards
+Azure Repos
+Azure Pipelines
+Azure Artifacts
+Azure Test Plans
+Azure VM
+Azure Virtual Machines
+Virtual Machine Scale Sets
+VMSS
+Azure App Service
+App Service
+App Service Plan
+Azure Functions
+Function App
+Logic Apps
+Azure Logic Apps
+Durable Functions
+AKS
+Azure Kubernetes Service
+ACR
+Azure Container Registry
+ACI
+Azure Container Instances
+Azure Container Apps
+Container Apps
+Azure Blob Storage
+Azure Files
+Azure Storage
+Azure SQL
+Azure SQL Database
+SQL Managed Instance
+Azure Database for PostgreSQL
+Azure Database for MySQL
+Azure Cache for Redis
+Azure Service Bus
+Service Bus
+Event Grid
+Azure Event Grid
+Azure Monitor
+Application Insights
+App Insights
+Log Analytics
+Log Analytics Workspace
+Azure Sentinel
+Microsoft Sentinel
+Microsoft Defender for Cloud
+Defender for Cloud
+Azure Policy
+Azure Blueprints
+Management Group
+Resource Group
+Resource Groups
+Subscription
+Azure Subscription
+Tenant
+Azure Front Door
+Front Door
+Application Gateway
+Azure Load Balancer
+Traffic Manager
+Azure DNS
+Azure Firewall
+Azure Bastion
+Azure Virtual Desktop
+ARM Template
+ARM Templates
+Bicep
+Azure Resource Manager
+Azure API Management
+APIM
+Azure Data Lake
+ADLS
+Azure Databricks
+Microsoft Fabric
+Fabric
+Power Platform
+Power Apps
+Power Automate
+Power Virtual Agents
+Dataverse
+Dynamics 365
+Microsoft 365
+Office 365
+M365
+O365
+Intune
+Microsoft Graph
+Graph API
+
+# ============================================================ 12. Cloud: Google Cloud and others
+GCP
+Google Cloud
+Google Cloud Platform
+Cloud Console
+gcloud
+Compute Engine
+GCE
+Google Kubernetes Engine
+GKE
+Cloud Run
+Cloud Functions
+App Engine
+Cloud Storage
+GCS
+Cloud SQL
+AlloyDB
+Memorystore
+Pub/Sub Subscription
+Cloud Pub/Sub
+Cloud Build
+Artifact Registry
+Container Registry
+Cloud Deploy
+Cloud Monitoring
+Cloud Logging
+Stackdriver
+Cloud Trace
+Cloud Armor
+Cloud CDN
+Cloud DNS
+Cloud Load Balancing
+Cloud NAT
+Anthos
+Apigee
+Cloud Composer
+Dataplex
+Looker Enterprise
+Vertex AI Pipelines
+Cloud IAM
+Workload Identity
+Secret Manager
+Cloud KMS
+Oracle Cloud
+OCI
+Oracle Cloud Infrastructure
+IBM Cloud
+Alibaba Cloud
+DigitalOcean
+Droplet
+Linode
+Akamai
+Vultr
+Hetzner
+Heroku
+Vercel
+Netlify
+Render
+Fly.io
+Railway
+Cloudflare
+Cloudflare Workers
+Cloudflare Pages
+OpenStack
+VMware
+vSphere
+ESXi
+vCenter
+Hyper-V
+Proxmox
+KVM
+Xen
+Virtualization
+Hypervisor
+Virtual Machine
+VM
+VMs
+
+# ============================================================ 13. DevOps, CI/CD and source control
+DevOps
+DevSecOps
+GitOps
+Platform Engineering
+SRE
+Site Reliability Engineering
+Release Engineering
+Build Engineering
+CI
+CD
+CI/CD
+CI/CD Pipeline
+Continuous Integration
+Continuous Delivery
+Continuous Deployment
+Continuous Testing
+Pipeline
+Build Pipeline
+Release Pipeline
+Deployment Pipeline
+YAML Pipeline
+Build
+Builds
+Nightly Build
+Build Agent
+Build Server
+Runner
+Self-Hosted Runner
+GitHub Actions
+GitHub Actions Workflow
+Workflow
+Workflows
+GitLab CI
+GitLab CI/CD
+GitLab Runner
+Jenkins Pipeline
+Jenkinsfile
+Jenkins X
+CircleCI
+Travis CI
+TeamCity
+Bamboo
+Bitbucket Pipelines
+Azure Pipelines YAML
+Argo CD
+ArgoCD
+Argo Workflows
+Argo Rollouts
+Flux CD
+FluxCD
+Spinnaker
+Tekton
+Harness
+Octopus Deploy
+Drone CI
+Buildkite
+Concourse
+Codefresh
+Git
+GitHub
+GitHub Enterprise
+GitLab
+Bitbucket
+Gitea
+SVN
+Subversion
+Mercurial
+Perforce
+TFS
+TFVC
+Repository
+Repo
+Repos
+Monorepo Setup
+Polyrepo
+Branch
+Branches
+Main Branch
+Master Branch
+Develop Branch
+Feature Branch
+Release Branch
+Hotfix Branch
+Branching Strategy
+GitFlow
+Git Flow
+GitHub Flow
+Trunk-Based Development
+Trunk
+Merge
+Merge Request
+MR
+Pull Request
+PR
+PRs
+Code Review
+Peer Review
+Approver
+Reviewer
+Merge Conflict
+Rebase
+Squash
+Squash and Merge
+Cherry-Pick
+Cherry Pick
+Revert
+Stash
+Fork
+Clone
+Commit Message
+Conventional Commits
+Tag
+Release Tag
+Semantic Versioning
+SemVer
+Version Bump
+Pre-Commit
+Pre-commit Hook
+Git Hook
+Git Hooks
+CODEOWNERS
+Branch Protection
+Protected Branch
+Status Checks
+Required Checks
+Dependabot
+Renovate
+Snyk
+SonarQube
+SonarCloud
+SonarLint
+Code Quality
+Code Coverage
+Coverage Report
+Static Analysis
+SAST
+DAST
+IAST
+SCA
+Software Composition Analysis
+Linting
+Linter
+Formatter
+Artifact
+Artifacts
+Artifact Repository
+Artifactory
+JFrog
+JFrog Artifactory
+Nexus Repository
+Sonatype Nexus
+Package Registry
+Container Image
+Docker Image
+Image Registry
+Docker Hub
+GHCR
+Quay
+Harbor
+SBOM
+Software Bill of Materials
+Supply Chain Security
+SLSA
+Sigstore
+Cosign
+
+# ============================================================ 14. Containers and orchestration
+Docker
+Docker Compose
+docker-compose
+Dockerfile
+Docker Desktop
+Docker Swarm
+Podman
+Buildah
+containerd
+CRI-O
+OCI Image
+Container
+Containers
+Containerization
+Containerisation
+Kubernetes
+K8s
+k8s
+K3s
+MicroK8s
+Minikube
+kind
+OpenShift
+Rancher
+Nomad
+HashiCorp Nomad
+Mesos
+Pod
+Pods
+Node Pool
+Worker Node
+Control Plane
+Master Node
+Kubelet
+kubectl
+kubeadm
+etcd
+Namespace
+Namespaces
+Deployment
+Deployments
+StatefulSet
+DaemonSet
+ReplicaSet
+Job
+CronJob
+Service
+Services
+ClusterIP
+NodePort
+LoadBalancer Service
+Ingress
+Ingress Controller
+NGINX Ingress
+Gateway API
+ConfigMap
+ConfigMaps
+Secret
+Secrets
+Persistent Volume
+Persistent Volume Claim
+PV
+PVC
+Storage Class
+StorageClass
+HPA
+Horizontal Pod Autoscaler
+VPA
+Cluster Autoscaler
+Karpenter
+KEDA
+Liveness Probe
+Readiness Probe
+Startup Probe
+Health Check
+Health Checks
+Resource Limits
+Resource Requests
+Taints
+Tolerations
+Node Affinity
+Pod Affinity
+Operator
+Operators
+Custom Resource
+CRD
+Custom Resource Definition
+Helm
+Helm Chart
+Helm Charts
+Kustomize
+Istio
+Linkerd
+Envoy
+Envoy Proxy
+Consul
+HashiCorp Consul
+Cilium
+Calico
+Flannel
+CNI
+CSI
+Service Discovery
+Sidecar Container
+Init Container
+Crossplane
+
+# ============================================================ 15. Infrastructure as code and configuration
+Infrastructure as Code
+IaC
+Configuration as Code
+Policy as Code
+Terraform
+Terraform Cloud
+Terraform Enterprise
+HCL
+OpenTofu
+Terragrunt
+Pulumi
+Ansible
+Ansible Playbook
+Ansible Tower
+AWX
+Chef
+Puppet
+SaltStack
+Salt
+Vagrant
+Packer
+HashiCorp Packer
+Vault
+HashiCorp Vault
+Boundary
+Waypoint
+CloudFormation Template
+CDK Stack
+State File
+Terraform State
+Remote State
+Terraform Plan
+Terraform Apply
+Drift Detection
+Configuration Drift
+Immutable Infrastructure
+Golden Image
+Provisioning
+Configuration Management
+Open Policy Agent
+OPA
+Gatekeeper
+Kyverno
+Checkov
+tfsec
+Terrascan
+
+# ============================================================ 16. Monitoring, observability and SRE
+Observability
+Monitoring
+Logging
+Tracing
+Distributed Tracing
+Metrics
+Telemetry
+APM
+Application Performance Monitoring
+Prometheus
+Alertmanager
+Grafana
+Grafana Loki
+Loki
+Tempo
+Mimir
+Thanos
+Cortex
+Jaeger
+Zipkin
+OpenTelemetry
+OTel
+ELK
+ELK Stack
+EFK
+Elastic Stack
+Logstash
+Kibana
+Beats
+Filebeat
+Metricbeat
+Fluentd
+Fluent Bit
+Vector
+Splunk
+Datadog
+New Relic
+Dynatrace
+AppDynamics
+Honeycomb
+Lightstep
+Sentry
+Rollbar
+Bugsnag
+Raygun
+Sumo Logic
+Graylog
+Nagios
+Zabbix
+Icinga
+PRTG
+SolarWinds
+Pingdom
+UptimeRobot
+StatusPage
+Statuspage
+Status Page
+PagerDuty
+Opsgenie
+VictorOps
+Splunk On-Call
+xMatters
+Dashboard
+Dashboards
+Alert
+Alerts
+Alerting
+Alert Fatigue
+On-Call
+On Call
+On-Call Rotation
+Pager
+Runbook
+Runbooks
+Playbook
+Playbooks
+SLI
+SLO
+SLA
+SLIs
+SLOs
+SLAs
+Error Budget
+Error Budgets
+Golden Signals
+Four Golden Signals
+RED Method
+USE Method
+Latency
+P50
+P90
+P95
+P99
+p95
+p99
+Uptime
+Downtime
+Availability
+Reliability
+Durability
+MTTR
+MTTD
+MTTA
+MTBF
+Mean Time to Recovery
+Mean Time to Detect
+Toil
+Chaos Engineering
+Chaos Monkey
+Gremlin
+Game Day
+Load Shedding
+Capacity Planning Review
+Log Level
+Log Levels
+Structured Logging
+Log Aggregation
+Log Retention
+Heartbeat
+Synthetic Monitoring
+Real User Monitoring
+RUM
+Uptime Check
+Health Endpoint
+
+# ============================================================ 17. Testing and quality
+Testing
+Software Testing
+Quality Assurance
+Quality Engineering
+QA
+QE
+QC
+Quality Control
+SDET
+Test Automation
+Automation Testing
+Manual Testing
+Exploratory Testing
+Unit Test
+Unit Tests
+Unit Testing
+Integration Test
+Integration Tests
+Integration Testing
+System Testing
+End-to-End Testing
+End to End Testing
+E2E
+E2E Testing
+E2E Tests
+Functional Testing
+Non-Functional Testing
+Regression Testing
+Regression Suite
+Regression Test
+Smoke Test
+Smoke Testing
+Smoke Tests
+Sanity Test
+Sanity Testing
+Acceptance Testing
+User Acceptance Testing
+UAT
+Alpha Testing
+Beta Testing
+Black Box Testing
+White Box Testing
+Grey Box Testing
+Gray Box Testing
+Performance Testing
+Load Testing
+Stress Testing
+Soak Testing
+Endurance Testing
+Spike Testing
+Volume Testing
+Scalability Testing
+Security Testing
+Penetration Testing
+Pen Testing
+Pentest
+Vulnerability Scan
+Vulnerability Assessment
+VAPT
+Accessibility Testing
+Usability Testing Session
+Compatibility Testing
+Cross-Browser Testing
+Localization Testing
+Internationalization
+i18n
+L10n
+l10n
+Contract Testing
+Consumer-Driven Contracts
+API Testing
+UI Testing
+Visual Regression Testing
+Snapshot Testing
+Mutation Testing
+Property-Based Testing
+Fuzz Testing
+Fuzzing
+Chaos Testing
+Shift Left
+Shift-Left
+Shift Right
+TDD
+Test-Driven Development
+BDD
+Behavior-Driven Development
+Behaviour-Driven Development
+ATDD
+Gherkin
+Given When Then
+Feature File
+Test Case
+Test Cases
+Test Suite
+Test Suites
+Test Plan
+Test Strategy
+Test Scenario
+Test Scenarios
+Test Script
+Test Scripts
+Test Data Management
+Test Environment
+Test Coverage
+Test Report
+Test Execution
+Test Run
+Test Cycle
+Test Harness
+Test Runner
+Test Pyramid
+Testing Pyramid
+Testing Trophy
+Mock
+Mocks
+Mocking
+Stub
+Stubs
+Spy
+Fake
+Fixture
+Fixtures
+Test Double
+Assertion
+Assertions
+Flaky Test
+Flaky Tests
+Flakiness
+Traceability Matrix
+RTM
+Requirement Traceability Matrix
+Defect Life Cycle
+Bug Life Cycle
+Defect Leakage
+Defect Density
+Severity
+Priority
+P0
+P1
+P2
+P3
+P4
+Sev1
+Sev2
+Sev3
+SEV-1
+SEV-2
+Critical
+Major
+Minor
+Trivial
+Showstopper
+Selenium
+Selenium WebDriver
+Selenium Grid
+WebDriver
+WebdriverIO
+Cypress
+Playwright
+Puppeteer
+TestCafe
+Nightwatch
+Protractor
+Appium
+Espresso
+XCUITest
+Detox
+Robot Framework
+Cucumber
+SpecFlow
+Behave
+JUnit
+JUnit 5
+TestNG
+Mockito
+PowerMock
+AssertJ
+Hamcrest
+REST Assured
+RestAssured
+WireMock
+Testcontainers
+pytest
+unittest
+nose
+tox
+Hypothesis
+Jest
+Vitest
+Mocha
+Chai
+Jasmine
+Karma
+Enzyme
+React Testing Library
+Testing Library
+Sinon
+Supertest
+NUnit
+xUnit
+MSTest
+Moq
+RSpec
+Minitest
+PHPUnit
+Pest
+Go Test
+Postman
+Newman
+Insomnia
+SoapUI
+ReadyAPI
+Katalon
+Katalon Studio
+TestComplete
+Ranorex
+UFT
+QTP
+Tricentis Tosca
+Tosca
+LoadRunner
+JMeter
+Apache JMeter
+Gatling
+k6
+Locust
+BlazeMeter
+Artillery
+OWASP ZAP
+ZAP
+Burp Suite
+Nessus
+Qualys
+Nmap
+Metasploit
+BrowserStack
+Sauce Labs
+LambdaTest
+Perfecto
+TestRail
+Zephyr
+Xray
+qTest
+PractiTest
+HP ALM
+ALM
+Quality Center
+Allure
+Allure Report
+ExtentReports
+Code Coverage Report
+JaCoCo
+Istanbul
+nyc
+Coverage.py
+
+# ============================================================ 18. Security and compliance
+Security
+Cybersecurity
+Cyber Security
+AppSec
+Application Security
+Cloud Security
+Network Security
+InfoSec
+Information Security
+Zero Trust
+Zero Trust Architecture
+Defense in Depth
+Threat Modeling
+Threat Modelling
+STRIDE
+OWASP
+OWASP Top 10
+CVE
+CVEs
+CVSS
+CWE
+Zero-Day
+Zero Day
+Vulnerability
+Vulnerabilities
+Patch Management
+Patching
+Security Patch
+Hardening
+CIS Benchmark
+CIS Benchmarks
+SIEM
+SOAR
+SOC
+Security Operations Center
+EDR
+XDR
+IDS
+IPS
+DLP
+Data Loss Prevention
+PII
+PHI
+PCI
+Encryption at Rest
+Encryption in Transit
+Tokenization
+Masking
+Data Masking
+Redaction
+Anonymization
+Pseudonymization
+Secrets Scanning
+Secret Scanning
+gitleaks
+TruffleHog
+Trivy
+Grype
+Clair
+Aqua Security
+Prisma Cloud
+Wiz
+Lacework
+CrowdStrike
+Falco
+Audit Log
+Audit Logs
+Audit Trail
+Compliance
+Governance
+GRC
+Risk Assessment
+Security Review
+Security Audit
+SOC 1
+SOC 2
+SOC 2 Type II
+ISO 27001
+ISO 27701
+ISO 9001
+GDPR
+CCPA
+HIPAA
+PCI DSS
+PCI-DSS
+SOX
+FedRAMP
+NIST
+NIST CSF
+FISMA
+DPDP
+DPDP Act
+DPDPA
+CERT-In
+RBI Guidelines
+Data Residency
+Data Retention
+Right to Be Forgotten
+Consent Management
+Privacy by Design
+Incident Response
+Phishing
+Malware
+Ransomware
+Brute Force
+Man-in-the-Middle
+MITM
+Privilege Escalation
+Bug Bounty
+Responsible Disclosure
+
+# ============================================================ 19. Networking and operating systems
+Networking
+Network
+TCP
+UDP
+IP
+IPv4
+IPv6
+TCP/IP
+HTTP
+HTTP/2
+HTTP/3
+QUIC
+DNS
+DHCP
+NAT
+ARP
+ICMP
+SMTP
+IMAP
+POP3
+FTP
+SFTP
+FTPS
+SSH
+SCP
+RDP
+VNC
+Telnet
+SNMP
+NTP
+BGP
+OSPF
+VLAN
+LAN
+WAN
+SD-WAN
+MPLS
+Proxy
+Proxy Server
+Load Balancer Pool
+Port
+Ports
+Port Forwarding
+Socket
+Sockets
+Latency Spike
+Bandwidth Limit
+Packet Loss
+Throughput Limit
+Ping
+Traceroute
+Netstat
+Wireshark
+tcpdump
+cURL
+curl
+Postman Collection
+NGINX
+Nginx
+Apache HTTP Server
+Apache httpd
+HAProxy
+Traefik
+Caddy
+IIS
+Tomcat
+Apache Tomcat
+Jetty
+WildFly
+JBoss
+WebLogic
+WebSphere
+Linux
+Ubuntu
+Debian
+CentOS
+RHEL
+Red Hat
+Red Hat Enterprise Linux
+Fedora
+Rocky Linux
+AlmaLinux
+Amazon Linux
+Alpine
+Alpine Linux
+SUSE
+openSUSE
+Arch Linux
+Kali Linux
+Unix
+macOS
+Windows
+Windows Server
+WSL
+WSL2
+Bash
+Zsh
+Shell
+Shell Script
+PowerShell
+Command Prompt
+CMD
+Terminal
+systemd
+systemctl
+cron Schedule
+crontab
+SELinux
+AppArmor
+iptables
+nftables
+sudo
+root
+chmod
+chown
+grep
+awk
+sed
+vim
+Vim
+Neovim
+Emacs
+nano
+tmux
+Homebrew
+apt
+yum
+dnf
+Chocolatey
+winget
+Kernel
+File System
+Filesystem
+Inode
+Swap
+Load Average
+CPU
+GPU
+TPU
+RAM
+Memory Leak
+Memory Usage
+CPU Usage
+Disk Usage
+Disk Space
+IOPS
+Out of Memory
+OOM
+OOMKilled
+Kernel Panic
+Segfault
+Segmentation Fault
+Stack Overflow Error
+Core Dump
+Thread Dump
+Heap Dump
+
+# ============================================================ 20. Developer tools, IDEs and collaboration
+Visual Studio Code
+VS Code
+VSCode
+Visual Studio
+IntelliJ
+IntelliJ IDEA
+PyCharm
+WebStorm
+GoLand
+Rider
+CLion
+PhpStorm
+RubyMine
+Eclipse
+NetBeans
+Sublime Text
+Atom
+Cursor
+Windsurf
+JetBrains
+Jira
+Jira Software
+Jira Service Management
+Jira Align
+Confluence
+Trello
+Asana
+Monday.com
+ClickUp
+Linear
+Shortcut
+Clubhouse
+YouTrack
+Rally
+VersionOne
+Azure Boards Work Item
+Work Item
+Work Items
+ServiceNow
+ServiceNow Incident
+Remedy
+BMC Remedy
+Freshservice
+Freshdesk
+Zendesk
+Slack
+Microsoft Teams
+Teams
+Zoom
+Google Meet
+Webex
+Discord
+Mattermost
+Notion
+Miro
+Mural
+Lucidchart
+Draw.io
+diagrams.net
+Excalidraw
+Figma
+FigJam
+Sketch
+Adobe XD
+InVision
+Zeplin
+Balsamiq
+Loom
+SharePoint
+OneDrive
+Google Drive
+Google Docs
+Google Sheets
+Dropbox
+Box
+1Password
+LastPass
+Bitwarden
+Postman Workspace
+Swagger UI
+Swagger Editor
+Stack Overflow
+StackOverflow
+GitHub Issues
+GitHub Projects
+GitHub Discussions
+GitHub Pages
+GitHub Codespaces
+Codespaces
+Gitpod
+Dev Container
+Devcontainer
+Replit
+CodePen
+CodeSandbox
+StackBlitz
+Read the Docs
+MkDocs
+Sphinx
+Docusaurus
+Javadoc
+JSDoc
+README
+Wiki
+Knowledge Base
+KB
+Documentation
+Docs
+Tech Docs
+Onboarding Guide
+
+# ============================================================ 21. Release, deployment and operations
+Release
+Releases
+Release Candidate
+RC
+GA Release
+General Availability Release
+Major Release
+Minor Release
+Patch Release
+Point Release
+Hotfix
+Hot Fix
+Hotfix Release
+Emergency Fix
+Emergency Change
+Quick Fix
+Workaround
+Rollout Plan
+Rollout
+Phased Rollout
+Staged Rollout
+Gradual Rollout
+Progressive Delivery
+Rollback
+Roll Back
+Roll Forward
+Roll-Forward
+Fix Forward
+Deploy
+Deployment Window
+Deployment Plan
+Deployment Checklist
+Deployment Freeze
+Change Freeze
+Maintenance Window
+Downtime Window
+Zero Downtime
+Zero-Downtime Deployment
+Blue-Green
+Blue-Green Deployment
+Blue/Green Deployment
+Canary
+Canary Release
+Canary Deployment
+Rolling Update
+Rolling Deployment
+Rolling Restart
+Recreate Strategy
+Shadow Deployment
+Dark Launch
+Dark Launching
+Feature Rollout
+Kill Switch
+Release Train Calendar
+Go-Live
+Go Live
+Golive
+Cutover Plan
+Cutover
+Cut-over
+Hypercare
+Hyper-care
+Warranty Support
+Production Support
+Prod Support
+L1
+L2
+L3
+L1 Support
+L2 Support
+L3 Support
+Tier 1
+Tier 2
+Tier 3
+Run Book
+Operations Manual
+Handover Document
+KT
+Knowledge Transfer
+KT Session
+Shadowing
+Reverse Shadowing
+Environment
+Environments
+Dev
+DEV
+Development Environment
+QA Environment
+Test Environment Setup
+SIT
+System Integration Testing
+Staging
+Stage
+Pre-Prod
+Pre-Production
+Preprod
+PreProd
+UAT Environment
+Prod
+PROD
+Production
+Production Environment
+Sandbox
+Sandbox Environment
+DR Environment
+Perf Environment
+Performance Environment
+Ephemeral Environment
+Preview Environment
+Local Environment
+Localhost
+localhost
+Config
+Configuration
+Environment Variable
+Environment Variables
+Env Vars
+.env
+Secrets Rotation
+Key Rotation
+Certificate Renewal
+Certificate Expiry
+DNS Cutover
+Data Migration
+Schema Change
+Backfill
+Seed Data
+Smoke Check
+Post-Deployment Verification
+PDV
+Sanity Check
+Release Sign-off
+Go/No-Go
+Go/No-Go Meeting
+CAB
+Change Advisory Board
+Change Management
+Change Request
+CR
+Change Ticket
+RFC Change
+Normal Change
+Standard Change
+ITIL
+ITSM
+IT Service Management
+Incident
+Incidents
+Incident Management
+Major Incident
+MIM
+Problem Management
+Problem Ticket
+Service Request
+Request Fulfillment
+Knowledge Article
+Root Cause
+Root Cause Analysis
+RCA
+Post-Incident Review
+PIR
+Post-Mortem
+Postmortem
+Blameless Postmortem
+Blameless Post-Mortem
+War Room Call
+Bridge
+Escalation Matrix
+Escalation Path
+Ticket
+Tickets
+Ticket Queue
+Triage
+Bug Triage
+Backlog Triage
+Severity Level
+Outage
+Partial Outage
+Degraded Performance
+Service Degradation
+Incident Commander
+Status Update
+Customer Impact
+
+# ============================================================ 22. Software domains and industry terms
+Fintech
+FinTech
+Banking
+Core Banking
+Payments
+Payment Gateway
+Payment Processing
+UPI
+IMPS
+NEFT
+RTGS
+ACH
+SWIFT
+SEPA
+Wire Transfer
+KYC
+AML
+Know Your Customer
+Anti-Money Laundering
+Credit Scoring
+Lending
+Loan Origination
+Underwriting
+Insurtech
+InsurTech
+Claims Processing
+Policy Administration
+Wealth Management
+Trading Platform
+Order Management System
+OMS
+Healthtech
+HealthTech
+Healthcare IT
+EHR
+EMR
+Electronic Health Record
+HL7
+FHIR
+DICOM
+Telemedicine
+Telehealth
+E-commerce
+Ecommerce
+eCommerce
+Shopping Cart
+Checkout
+Catalog
+Product Catalog
+Inventory Management
+Order Fulfillment
+Marketplace
+Storefront
+Shopify
+Magento
+WooCommerce
+BigCommerce
+Headless Commerce
+Edtech
+EdTech
+LMS
+Learning Management System
+Moodle
+SCORM
+Martech
+MarTech
+Adtech
+AdTech
+CRM
+ERP
+HRMS
+HRIS
+HCM
+SCM
+Supply Chain Management
+WMS
+Warehouse Management System
+TMS
+Logistics Platform
+Fleet Management
+POS
+Point of Sale
+CMS
+Content Management System
+Headless CMS
+WordPress
+Drupal
+Joomla
+Contentful
+Strapi
+Sanity
+AEM
+Adobe Experience Manager
+Sitecore
+SAP ERP
+SAP S/4HANA
+S/4HANA
+SAP HANA
+HANA
+SAP Fiori
+ABAP
+SAP BTP
+Oracle EBS
+Oracle E-Business Suite
+Oracle Fusion
+PeopleSoft
+JD Edwards
+NetSuite
+Workday HCM
+SuccessFactors
+Salesforce Platform
+Salesforce Lightning
+Lightning Web Components
+Apex
+Visualforce
+Sales Cloud
+Service Cloud
+Marketing Cloud
+MuleSoft
+Mule
+Anypoint Platform
+Dell Boomi
+Boomi
+TIBCO
+IBM MQ
+RabbitMQ
+ActiveMQ
+Apache ActiveMQ
+ZeroMQ
+NATS
+Apache Pulsar
+Pulsar
+ESB
+Enterprise Service Bus
+iPaaS
+Integration Platform
+EDI
+Mainframe
+COBOL
+JCL
+CICS
+IMS
+z/OS
+AS/400
+IBM i
+RPG
+Legacy System
+Legacy Code
+Legacy Modernization
+Modernization
+IoT
+Internet of Things
+IIoT
+Edge Device
+MQTT
+CoAP
+Embedded Systems
+Firmware
+RTOS
+SCADA
+PLC
+Digital Twin
+Blockchain
+Web3
+Smart Contract
+Smart Contracts
+Ethereum
+Solidity
+NFT
+DeFi
+Crypto Wallet
+AR
+VR
+XR
+AR/VR
+Metaverse
+Unity
+Unreal Engine
+Game Engine
+Telecom
+5G
+4G
+LTE
+OSS/BSS
+BSS
+OSS
+Gaming
+Media Streaming
+Video Streaming
+OTT
+Streaming Platform
+Adtech Platform
+Real Estate Tech
+PropTech
+Proptech
+Agritech
+AgriTech
+Legaltech
+LegalTech
+GovTech
+Govtech
+Cleantech
+Climate Tech
+Travel Tech
+Booking Engine
+GDS
+Ride Hailing
+Food Delivery
+Last Mile Delivery
+Last-Mile Delivery
+B2B
+B2C
+B2B2C
+D2C
+DTC
+C2C
+SaaS Platform
+Subscription Billing
+Billing System
+Invoicing System
+Recurring Billing
+Metering
+Usage-Based Billing
+Paywall
+Freemium
+Free Trial
+Self-Serve
+Self-Service
+Enterprise Plan
+White Label
+White-Label
+OEM
+
+# ============================================================ 23. Engineering roles, teams and career words
+Software Engineer
+Senior Software Engineer
+Staff Engineer
+Principal Engineer
+Distinguished Engineer
+Software Developer
+Developer
+Developers
+Dev
+Devs
+Engineer
+Engineers
+SDE
+SDE 1
+SDE 2
+SDE 3
+SDE-1
+SDE-2
+SDE-3
+SWE
+L3
+L4
+L5
+L6
+L7
+IC
+Individual Contributor
+Tech Lead
+Technical Lead
+Team Lead
+Engineering Manager
+EM
+Engineering Director
+Director of Engineering
+VP of Engineering
+VP Engineering
+CTO
+CIO
+CISO
+CPO
+Head of Engineering
+Architect
+Solutions Architect
+Solution Architect
+Software Architect
+Enterprise Architect
+Cloud Architect
+Data Architect
+Technical Architect
+DevOps Engineer
+Platform Engineer
+SRE Engineer
+Site Reliability Engineer
+Cloud Engineer
+Infrastructure Engineer
+Network Engineer
+Security Engineer
+Data Engineer
+Data Scientist
+Data Analyst
+ML Engineer
+Machine Learning Engineer
+AI Engineer
+MLOps Engineer
+QA Engineer
+QA Analyst
+QA Lead
+Test Engineer
+Test Lead
+Test Manager
+Automation Engineer
+Automation Tester
+Manual Tester
+Tester
+Testers
+SDET Engineer
+Performance Engineer
+Frontend Developer
+Front-End Developer
+Frontend Engineer
+Backend Developer
+Back-End Developer
+Backend Engineer
+Full Stack Developer
+Full-Stack Developer
+Full Stack Engineer
+Mobile Developer
+iOS Developer
+Android Developer
+Web Developer
+UI Developer
+UX Designer
+UI Designer
+UI/UX Designer
+Product Designer
+Product Manager
+PM
+Technical Product Manager
+TPM
+Technical Program Manager
+Program Manager
+Project Manager
+Delivery Manager
+Delivery Lead
+Release Manager
+Scrum Master Role
+Agile Coach
+Business Analyst
+BA
+Systems Analyst
+Technical Writer
+Support Engineer
+Customer Support Engineer
+Technical Support
+Help Desk Analyst
+Database Administrator
+DBA
+System Administrator
+Sysadmin
+SysAdmin
+Intern
+Interns
+Trainee
+Fresher
+Freshers
+Junior Developer
+Mid-Level
+Senior Developer
+Contractor
+Consultant
+Offshore Team
+Onshore Team
+Offshore
+Onshore
+Nearshore
+Onsite Coordinator
+Offshore Coordinator
+Delivery Center
+ODC
+Offshore Development Center
+GCC
+Global Capability Center
+Captive Center
+Bench
+On Bench
+Billable
+Non-Billable
+Utilization
+Allocation
+Resource Allocation
+Timesheet
+Timesheets
+Appraisal
+Appraisal Cycle
+Hike
+Promotion
+Notice Period
+Relieving Letter
+Background Verification
+BGV
+Onboarding Buddy
+Squad
+Squads
+Tribe
+Tribes
+Chapter
+Guild
+Pod Team
+Feature Team
+Component Team
+Platform Team
+Enabling Team
+Stream-Aligned Team
+Two-Pizza Team
+Center of Excellence
+CoE
+Tiger Team
+Task Force
+Guild Meeting
+Brown Bag Session
+Tech Talk
+Tech Talks
+Lightning Talk
+Knowledge Sharing Session
+Office Hours Session
+
+# ============================================================ 24. Everyday engineering jargon and slang
+LGTM
+Looks Good to Me
+PTAL
+Please Take a Look
+WIP PR
+Draft PR
+Nit
+Nits
+Nitpick
+RFC Doc
+TL;DR
+TLDR
+AFAIK
+IIRC
+IMO
+IMHO
+FWIW
+WFM
+Works for Me
+Works on My Machine
+YOLO Deploy
+Ship It
+Shipit
+Dogfooding
+Dogfood
+Eat Your Own Dog Food
+Bikeshedding
+Bike Shedding
+Yak Shaving
+Rubber Duck Debugging
+Rubber Ducking
+Heisenbug
+Bohrbug
+Spaghetti Code
+Code Smell
+Code Smells
+Boilerplate
+Boilerplate Code
+Glue Code
+Dead Code
+Magic Number
+Magic Numbers
+Hardcoded
+Hard-Coded
+Hardcoding
+Monkey Patch
+Monkey Patching
+Hack
+Hacky
+Kludge
+Band-Aid Fix
+Duct Tape
+Footgun
+Edge Case
+Edge Cases
+Corner Case
+Corner Cases
+Happy Path
+Sad Path
+Golden Path
+Paved Road
+Greenfield
+Brownfield
+Bleeding Edge
+Cutting Edge
+State of the Art
+Tech Stack
+Stack
+Toolchain
+Tooling
+Ecosystem
+Vendor Lock-In
+Lock-In
+Open Source
+Open-Source
+OSS Project
+Closed Source
+Proprietary
+License
+Licence
+MIT License
+Apache License
+GPL
+LGPL
+BSD License
+Fork It
+Upstream
+Downstream
+Bump
+Bump Version
+Deprecated
+Deprecation
+Breaking Change
+Breaking Changes
+Backward Compatible
+Backwards Compatible
+Backward Compatibility
+Forward Compatible
+Regression
+Regressions
+Repro
+Reproduce
+Steps to Reproduce
+STR
+Root-Cause
+Debug
+Debugging
+Debugger
+Breakpoint
+Breakpoints
+Stack Trace
+Stacktrace
+Traceback
+Exception
+Exceptions
+Null Pointer Exception
+NPE
+NullPointerException
+Race Condition
+Race Conditions
+Memory Leak Issue
+Off-by-One
+Off by One
+Infinite Loop
+Timeout
+Timeouts
+Time Out
+500 Error
+404 Error
+502 Bad Gateway
+503 Service Unavailable
+504 Gateway Timeout
+Internal Server Error
+Bad Request
+Unauthorized
+Forbidden
+Not Found
+Rate Limited
+Throttled
+Retry Storm
+Thundering Herd
+Cold Start
+Warm Start
+Hot Path
+Bottleneck
+Bottlenecks
+Perf
+Perf Issue
+Performance Issue
+Optimization
+Optimisation
+Refactoring
+Refactor PR
+Cleanup
+Clean Up
+Tech Debt Sprint
+Spike Story
+POC Branch
+Sandbox Account
+Scratch Org
+Throwaway Code
+Prod Issue
+Prod Bug
+Prod Down
+Sev1 Incident
+P1 Incident
+P0 Incident
+Firefighting
+Fire Drill
+All Hands on Deck
+Ship Date
+Launch Date
+Code Complete
+Dev Complete
+QA Complete
+Feature Complete
+Deadline
+ETA Update
+Deliverable
+Out of Scope
+In Scope
+Scope Creep
+Gold Plating
+Requirement Change
+Change in Scope
+Effort Estimate
+Estimates
+Man-Days
+Man Days
+Person-Days
+Story Point
+Buffer
+Contingency
+Ramp-Up
+Ramp Up
+Ramp-Down
+Bandwidth Check
+Context Switching
+Deep Work
+Focus Time
+No-Meeting Day
+Async Update
+Standup Update
+EOD Update
+Status Call
+Status Meeting
+Daily Call
+Client Call
+Client Demo
+Internal Demo
+Review Call
+Sync Call
+Catch-Up
+Catch Up
+Huddle
+Slack Huddle
+Quick Sync
+Quick Call
+Offline Discussion
+Take It Offline
+Parking Lot Item
+Action Item
+AI Owner
+Follow-Up
+Follow Up
+FUP
+Reminder
+Gentle Reminder
+PFA
+Please Find Attached
+Kindly Revert
+Revert Back
+Do the Needful
+Prepone
+Updation
+Hi Team
+Hello Team
+Team Lunch
+Team Outing
+Team Building
+Offsite Event
+Release Party
+Pizza Party

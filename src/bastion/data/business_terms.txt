@@ -1,0 +1,473 @@
+# Business vocabulary: capitalised words and phrases in corporate text that are NOT
+# private (not a person, client, place or secret). Bastion never redacts a span that
+# is exactly one of these, and uses them to reject weak model guesses such as
+# "Board will Review the Sales Forecast" or "Main Conference Room".
+# One phrase per line, any case. Job titles come separately from O*NET (job_titles.txt).
+
+# --- groups and bodies
+Board
+Board of Directors
+Executive Committee
+Steering Committee
+Leadership Team
+Senior Leadership Team
+Management
+Management Team
+Exec Team
+C-Suite
+Audit Committee
+Compensation Committee
+Advisory Board
+Works Council
+Shareholders
+Stakeholders
+Investors
+Vendors
+Partners
+Customers
+Clients
+Employees
+Contractors
+Interns
+All Hands
+All-Hands
+Town Hall
+Townhall
+
+# --- departments and functions
+Sales
+Marketing
+Finance
+Accounting
+Legal
+Compliance
+Procurement
+Purchasing
+Operations
+Ops
+DevOps
+SecOps
+IT
+HR
+Human Resources
+People Team
+People Ops
+Talent Acquisition
+Recruiting
+Engineering
+Product
+Product Management
+Design
+UX
+Research
+R&D
+Research and Development
+Quality Assurance
+QA
+Customer Success
+Customer Support
+Support
+Help Desk
+Service Desk
+Facilities
+Admin
+Administration
+Security
+Information Security
+InfoSec
+Risk
+Risk Management
+Internal Audit
+Treasury
+Payroll
+Strategy
+Business Development
+BizDev
+Partnerships
+Corporate Communications
+Communications
+PR
+Public Relations
+Investor Relations
+Supply Chain
+Logistics
+Data Science
+Analytics
+Business Intelligence
+Platform Team
+Infrastructure
+Cloud Team
+Network Team
+
+# --- documents, reports and metrics
+Sales Forecast
+Forecast
+Budget
+Annual Budget
+Quarterly Budget
+Business Plan
+Strategic Plan
+Roadmap
+Product Roadmap
+Annual Report
+Quarterly Report
+Monthly Report
+Weekly Report
+Status Report
+Board Deck
+Pitch Deck
+Deck
+Executive Summary
+Statement of Work
+SOW
+Master Services Agreement
+MSA
+Non-Disclosure Agreement
+NDA
+Service Level Agreement
+SLA
+Purchase Order
+PO
+Invoice
+Request for Proposal
+RFP
+Request for Information
+RFI
+Request for Quote
+RFQ
+Business Case
+Business Requirements Document
+BRD
+Product Requirements Document
+PRD
+Functional Specification
+Design Document
+Architecture Review
+Post-Mortem
+Postmortem
+Root Cause Analysis
+RCA
+Retrospective
+Retro
+Risk Register
+RACI
+Gantt Chart
+Balance Sheet
+Income Statement
+Profit and Loss
+P&L
+Cash Flow
+Cash Flow Statement
+Revenue
+Gross Margin
+Operating Margin
+EBITDA
+ARR
+MRR
+CAC
+LTV
+Churn
+NPS
+OKR
+OKRs
+KPI
+KPIs
+ROI
+YoY
+QoQ
+MoM
+Headcount
+Pipeline
+Sales Pipeline
+Backlog
+Burn Rate
+Runway
+Go-Live
+Go Live
+Go-to-Market
+GTM
+Launch Plan
+Release Notes
+Change Request
+Incident Report
+Performance Review
+Performance Improvement Plan
+PIP
+Offer Letter
+Org Chart
+Handbook
+Employee Handbook
+Code of Conduct
+Policy
+Privacy Policy
+Terms of Service
+
+# --- meetings and rituals
+Sync
+Standup
+Stand-up
+Daily Standup
+Daily Stand-up
+Scrum
+Sprint
+Sprint Planning
+Sprint Review
+Sprint Demo
+Backlog Grooming
+Backlog Refinement
+Kickoff
+Kick-off
+Offsite
+Off-site
+Onsite
+On-site
+One-on-One
+1:1
+Skip Level
+QBR
+Quarterly Business Review
+Business Review
+Monthly Business Review
+MBR
+Weekly Business Review
+WBR
+Board Meeting
+Leadership Meeting
+Staff Meeting
+Team Meeting
+Weekly Sync
+Office Hours
+Brown Bag
+Lunch and Learn
+Demo Day
+Hackathon
+Design Review
+Code Review
+Pull Request
+PR Review
+War Room
+Bridge Call
+Escalation
+
+# --- places inside an office (not addresses)
+Conference Room
+Main Conference Room
+Meeting Room
+Board Room
+Boardroom
+Break Room
+Breakroom
+Cafeteria
+Pantry
+Lobby
+Reception
+Front Desk
+Lab
+Server Room
+Data Center
+Head Office
+HQ
+Headquarters
+Main Office
+Corporate Office
+Regional Office
+Branch Office
+Back Office
+Front Office
+Remote
+Hybrid
+WFH
+Work From Home
+
+# --- time words often capitalised in titles
+Q1
+Q2
+Q3
+Q4
+H1
+H2
+FY
+Fiscal Year
+EOD
+EOW
+EOM
+EOQ
+EOY
+COB
+ETA
+TBD
+TBA
+ASAP
+FYI
+OOO
+Out of Office
+PTO
+Annual Leave
+Sick Leave
+
+# --- common corporate slang and jargon
+Action Items
+Next Steps
+Takeaways
+Deliverables
+Milestones
+Blockers
+Dependencies
+Low-Hanging Fruit
+Quick Win
+Quick Wins
+Deep Dive
+Circle Back
+Touch Base
+Bandwidth
+Synergy
+Synergies
+Alignment
+Stakeholder Alignment
+North Star
+Moonshot
+MVP
+Minimum Viable Product
+POC
+Proof of Concept
+Pilot
+Beta
+Alpha
+GA
+General Availability
+Hotfix
+Patch
+Rollout
+Rollback
+Migration
+Cutover
+Handover
+Hand-off
+Handoff
+Onboarding
+Offboarding
+Upskilling
+Reskilling
+Best Practices
+Single Source of Truth
+SSOT
+Source of Truth
+Value Proposition
+Thought Leadership
+Paradigm Shift
+Move the Needle
+Boil the Ocean
+Open the Kimono
+Run It Up the Flagpole
+Parking Lot
+Level Set
+Double Click
+Drill Down
+Leverage
+Scalability
+Visibility
+Accountability
+Ownership
+Empowerment
+Disruption
+Innovation
+Digital Transformation
+Cloud Migration
+Cost Optimization
+Cost Optimisation
+Headwinds
+Tailwinds
+Ecosystem
+Bottom Line
+Top Line
+Ballpark
+Ballpark Figure
+Game Changer
+Win-Win
+Heads Up
+Loop In
+Ping
+Sync Up
+Sign-off
+Sign Off
+Greenlight
+Green Light
+Red Flag
+Bottleneck
+Pain Point
+Pain Points
+Use Case
+Use Cases
+User Story
+User Stories
+Epic
+Ticket
+Jira Ticket
+Swimlane
+Kanban
+Agile
+Waterfall
+Lean
+Six Sigma
+SAFe
+ITIL
+SOC 2
+ISO 27001
+GDPR
+HIPAA
+PCI DSS
+SOX
+DPDP Act
+
+# --- common tools and public products (not company secrets)
+Excel
+Word
+PowerPoint
+Outlook
+Teams
+Microsoft Teams
+SharePoint
+OneDrive
+Slack
+Zoom
+Google Meet
+Google Docs
+Google Sheets
+Google Drive
+Gmail
+Jira
+Confluence
+Trello
+Asana
+Notion
+Miro
+Figma
+GitHub
+GitLab
+Bitbucket
+Jenkins
+Docker
+Kubernetes
+Terraform
+AWS
+Azure
+GCP
+Google Cloud
+Salesforce CRM
+HubSpot
+Zendesk
+ServiceNow Ticket
+Tableau
+Power BI
+Looker
+Snowflake Warehouse
+Python
+Java
+JavaScript
+TypeScript
+SQL
+Linux
+Windows
+macOS
+iOS
+Android

@@ -28,10 +28,10 @@ def test_parse_ssa_sums_years(tmp_path):
     assert bd.parse_ssa(z) == {"Emily": 49000, "Rahul": 300}
 
 
-def test_parse_census(tmp_path):
+def test_parse_census2010(tmp_path):
     z = make_zip(tmp_path / "census.zip", {"Names_2010Census.csv":
         "name,rank,count,prop100k\nSMITH,1,2442977,828.19\nSHARMA,3000,25000,8.5\nALL OTHER NAMES,0,29312001,9936\n"})
-    assert bd.parse_census(z) == {"Smith": 2442977, "Sharma": 25000}
+    assert bd.parse_census2010(z) == {"Smith": 2442977, "Sharma": 25000}
 
 
 def geonames_row(name, ascii_name, alternates, code, pop):
@@ -74,13 +74,92 @@ def test_classify_place(name, pop, expected):
 def test_written_tsv_loads_back(tmp_path):
     from bastion import gazetteer as gz
 
-    table = {}
-    bd.merge(table, "Emily", "clear", "S")
-    bd.merge(table, "Emily", "ambiguous", "W")
-    bd.write_tsv(tmp_path / "names_first.tsv", table, "First names")
-    (tmp_path / "names_last.tsv").write_text("")
-    (tmp_path / "places.tsv").write_text("")
-    for f in ("seed_first_names.txt", "seed_last_names.txt", "seed_places.txt"):
-        (tmp_path / f).write_text("# empty\n")
+    bd.write_tsv(tmp_path / "names_first.tsv", [("emily", "clear", "FS")], "First names")
+    assert b"\r\n" not in (tmp_path / "names_first.tsv").read_bytes()  # LF on every OS
     g = gz.load(tmp_path)
-    assert g.first_names.get("emily") == ("clear", "SW")
+    assert g.first_names.get("Emily") == ("clear", "FS")
+
+
+# ------------------------------------------------------------------------- pipeline v2 sources
+
+def make_census2020(path: Path, header: str, rows: list[tuple]) -> Path:
+    import openpyxl
+
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["Table 1. Frequently occurring names, 2020 Census"])
+    ws.append([])
+    ws.append([header, "RANK", "FREQUENCY (COUNT)", "PROPORTION"])
+    for r in rows:
+        ws.append(list(r))
+    ws.append(["ALL OTHER NAMES", None, 9_999_999, 0.1])
+    wb.save(path)
+    return path
+
+
+def test_parse_census2020_first_and_last(tmp_path):
+    first = make_census2020(tmp_path / "f.xlsx", "FIRST NAME",
+                            [("PRIYADARSHINI", 9000, 464, 0.0), ("RAHUL", 3000, 12000, 0.0)])
+    last = make_census2020(tmp_path / "l.xlsx", "LAST NAME", [("SHARMA", 2000, 46467, 0.0)])
+    assert bd.parse_census2020(first) == {"Priyadarshini": 464, "Rahul": 12000}
+    assert bd.parse_census2020(last) == {"Sharma": 46467}
+
+
+def test_parse_geonames_postal_marks_urban_districts(tmp_path):
+    rows = ["IN\t500033\tJubilee Hills S.O\tTelangana\t36\tHyderabad\t536",
+            "IN\t500084\tKondapur B.O\tTelangana\t36\tRangareddy\t536",
+            "IN\t521001\tRamapuram B.O\tAndhra Pradesh\t28\tKrishna\t505"]
+    z = make_zip(tmp_path / "IN_postal.zip", {"IN.txt": "\n".join(rows), "readme.txt": "x"})
+    assert bd.parse_geonames_postal(z) == {"Jubilee Hills": True, "Kondapur": True, "Ramapuram": False}
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("MICROSOFT CORP", "Microsoft"),
+    ("Meta Platforms, Inc.", "Meta Platforms"),
+    ("AMAZON COM INC", "Amazon"),
+    ("Goldman Sachs Group Inc", "Goldman Sachs"),
+    ("JPMORGAN CHASE & CO", "Jpmorgan Chase"),
+    ("Infosys Ltd", "Infosys"),
+    ("3M CO", None),                     # too short to look up safely
+    ("X", None),
+])
+def test_normalize_company(title, expected):
+    assert bd.normalize_company(title) == expected
+
+
+def test_parse_sec_and_onet(tmp_path):
+    sec = tmp_path / "sec.json"
+    sec.write_text(json.dumps({"0": {"cik_str": 1, "ticker": "MSFT", "title": "MICROSOFT CORP"},
+                               "1": {"cik_str": 2, "ticker": "INFY", "title": "Infosys Ltd"}}))
+    assert bd.parse_sec(sec) == ["Microsoft", "Infosys"]
+    onet = tmp_path / "jobs.csv"
+    onet.write_text("\ufeffO*NET-SOC Code,Title,Job Title,Short Title,Source(s)\n"
+                    "11-2021.00,Marketing Managers,Marketing Director,,04\n"
+                    "15-1252.00,Software Developers,Software Engineer (SWE),SWE,04\n", encoding="utf-8")
+    assert bd.parse_onet(onet) == ["Marketing Director", "Marketing Managers", "SWE",
+                                   "Software Developers", "Software Engineer"]
+
+
+def test_compile_lists_with_duckdb(tmp_path, monkeypatch):
+    monkeypatch.setattr(bd, "CLEAN", tmp_path / "clean")
+    out = bd.compile_lists({
+        "first": [("Emily", 900_000, "S"), ("Emily", 500_000, "F"), ("Grace", 50_000, "S"),
+                  ("Will", 80_000, "S"), ("Priyadarshini", 464, "F")],
+        "last": [("Sharma", 46_467, "L"), ("Sharma", 25_000, "C")],
+        "place": [("Hyderabad", 6_800_000, "G", True), ("Of", 0, "G", True),
+                  ("Ramapuram", 0, "P", False)],
+        "company": [("Microsoft", "E"), ("Goldman Sachs", "E"), ("The", "E")],
+    })
+    assert out["first"] == [("emily", "clear", "FS"), ("grace", "ambiguous", "S"),
+                            ("priyadarshini", "clear", "F")]
+    assert out["last"] == [("sharma", "clear", "CL")]
+    assert out["place"] == [("hyderabad", "clear", "G"), ("ramapuram", "ambiguous", "P")]
+    assert [k for k, _, _ in out["company"]] == ["goldman sachs", "microsoft"]
+    assert (tmp_path / "clean" / "name_lists.parquet").exists()
+
+
+def test_parse_linguist(tmp_path):
+    yml = tmp_path / "languages.yml"
+    yml.write_text("---\n# comment\nPython:\n  type: programming\n  aliases:\n  - python3\n"
+                   "Jupyter Notebook:\n  type: markup\n\"Cap'n Proto\":\n  type: programming\nC++:\n  type: programming\n")
+    assert bd.parse_linguist(yml) == ["C++", "Cap'n Proto", "Jupyter Notebook", "Python"]

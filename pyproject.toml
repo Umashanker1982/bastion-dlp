@@ -1,6 +1,6 @@
 [project]
 name = "bastion-dlp"
-version = "0.3.0"
+version = "0.4.0"
 description = "Bastion: Offline PII & DLP Scrubber. Redacts names, addresses, clients and project secrets without an LLM, fully offline."
 readme = "README.md"
 license = "MIT"
@@ -17,7 +17,12 @@ bastion = "bastion.cli:main"
 [dependency-groups]
 dev = ["pytest>=8.3"]
 # Used only by scripts/build_data.py (one-time dataset build), never by the app.
-build = ["wordfreq>=3.1"]
+build = [
+    "duckdb>=2.0.1",
+    "openpyxl>=3.1.5",
+    "pyarrow>=26.0.1",
+    "wordfreq>=3.1",
+]
 
 [tool.uv]
 default-groups = ["dev", "build"]

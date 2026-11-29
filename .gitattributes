@@ -1,5 +1,4 @@
-* text=auto eol=lf
-*.bat text eol=crlf
-*.png binary
-*.pdf binary
-*.docx binary
+# Data lists always use LF line endings, on every OS
+src/bastion/data/*.tsv text eol=lf
+src/bastion/data/*.txt text eol=lf
+src/bastion/data/*.json text eol=lf

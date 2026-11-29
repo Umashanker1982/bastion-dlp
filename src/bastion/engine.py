@@ -4,14 +4,18 @@ Each stage is timed in nanoseconds and reported, so every result carries a
 per-stage speed breakdown. Phase 4 replaces `resolve` with the full judge.
 
 Detectors (in order): patterns (shapes), gazetteer (name and place lists),
-ner (spaCy model, used when installed).
+companies (company list), ner (spaCy model, used when installed).
 """
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from bastion import gazetteer as gz
+
 from bastion.detectors import Detector
+from bastion.detectors.companies import CompanyDetector
 from bastion.detectors.gazetteer import GazetteerDetector
 from bastion.detectors.ner import SpacyDetector, load_model
 from bastion.detectors.patterns import PatternDetector
@@ -52,16 +56,31 @@ def apply(text: str, spans: list[Span]) -> str:
 
 
 def default_detectors() -> list[Detector]:
-    detectors: list[Detector] = [PatternDetector(), GazetteerDetector()]
+    detectors: list[Detector] = [PatternDetector(), GazetteerDetector(), CompanyDetector()]
     nlp = load_model()
     if nlp is not None:
         detectors.append(SpacyDetector(nlp))
     return detectors
 
 
+def drop_safe(text: str, candidates: list[Span], is_safe: Callable[[str], bool],
+              safe_spans: list[tuple[int, int]] | None = None) -> list[Span]:
+    """Remove list and model guesses that are a job title, business or tech term
+    ("Customer Success", "QBR", "Main Conference Room"), or lie inside one
+    ("Azure Kubernetes" inside "Azure Kubernetes Service"). Pattern matches are
+    kept: their shape is the evidence."""
+    def inside_safe(s: Span) -> bool:
+        return any(a <= s.start and s.end <= b for a, b in safe_spans or ())
+
+    return [s for s in candidates
+            if s.source.startswith("pattern.") or not (is_safe(text[s.start:s.end]) or inside_safe(s))]
+
+
 class Engine:
-    def __init__(self, detectors: list[Detector] | None = None) -> None:
+    def __init__(self, detectors: list[Detector] | None = None,
+                 gazetteer: gz.Gazetteer | None = None) -> None:
         self.detectors: list[Detector] = detectors if detectors is not None else default_detectors()
+        self.gz = gazetteer if gazetteer is not None else gz.default()
 
     @property
     def detector_names(self) -> list[str]:
@@ -80,7 +99,8 @@ class Engine:
             timings[det.name] = (time.perf_counter_ns() - t) / 1e6
 
         t = time.perf_counter_ns()
-        spans = resolve(candidates)
+        safe = drop_safe(text, candidates, self.gz.is_safe_phrase, self.gz.safe_spans(text))
+        spans = resolve(safe)
         timings["resolve"] = (time.perf_counter_ns() - t) / 1e6
 
         t = time.perf_counter_ns()

@@ -2,9 +2,17 @@
 
 Two sources are merged at start-up:
 * curated seed lists shipped with the code (seed_*.txt), always "clear";
-* compiled public datasets (names_first.tsv, names_last.tsv, places.tsv), produced
-  once by scripts/build_data.py. They are optional: without them Bastion still
-  works on the seed lists.
+* compiled public datasets (names_first.tsv, names_last.tsv, places.tsv,
+  companies.tsv, job_titles.txt), produced once by scripts/build_data.py. They are
+  optional: without them Bastion still works on the seed lists.
+
+"Safe vocabulary" lists tell the engine what is NOT private:
+* job_titles.txt (O*NET): "Marketing Director", "Project Manager";
+* business_terms.txt (curated): "Sales Forecast", "Board", "Conference Room";
+* tech_terms.txt (curated, the whole software lifecycle): "Kubernetes", "Sprint Review";
+* tech_languages.txt (GitHub Linguist): "Python", "TypeScript", "Jupyter Notebook".
+A one-word safe term that is also a known person's name (Jenkins, Carter, Ruby) is
+taken out of the safe lists: only sentence context can tell which one is meant.
 
 Each entry has a class:
 * "clear":     a name or place that is rarely an ordinary English word (Priyadarshini, Hyderabad);
@@ -14,11 +22,15 @@ Lookups are plain set membership on lower-case text: O(1) per word.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
 
 DATA_DIR = Path(str(resources.files("bastion") / "data"))
+
+# Words for safe-phrase matching: "Go/No-Go", "CI/CD", "Node.js", "C++" stay whole.
+SAFE_WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9+#./\-]*(?<![./\-])")
 
 SOURCE_NAMES = {
     "K": "Bastion curated list",
@@ -27,6 +39,13 @@ SOURCE_NAMES = {
     "C": "US Census surnames",
     "G": "GeoNames world cities",
     "I": "GeoNames India localities",
+    "P": "GeoNames India postal localities",
+    "F": "US Census 2020 first names",
+    "L": "US Census 2020 surnames",
+    "D": "Wikidata people of India",
+    "E": "US SEC company register",
+    "B": "Wikidata companies of India",
+    "T": "GitHub Linguist languages",
 }
 
 
@@ -53,17 +72,50 @@ class Lexicon:
         return len(self.entries)
 
 
+MAX_SAFE_WORDS = 6
+
+
 @dataclass
 class Gazetteer:
     first_names: Lexicon
     last_names: Lexicon
     places: Lexicon
     max_place_words: int
+    companies: Lexicon = field(default_factory=Lexicon)
+    max_company_words: int = 1
+    job_titles: frozenset[str] = frozenset()      # lower case
+    business_terms: frozenset[str] = frozenset()  # lower case
+    tech_terms: frozenset[str] = frozenset()      # lower case (curated + Linguist)
+    name_collisions: frozenset[str] = frozenset()  # safe words that are also names
 
     @property
     def sizes(self) -> dict[str, int]:
         return {"first_names": len(self.first_names), "last_names": len(self.last_names),
-                "places": len(self.places)}
+                "places": len(self.places), "companies": len(self.companies),
+                "job_titles": len(self.job_titles), "business_terms": len(self.business_terms),
+                "tech_terms": len(self.tech_terms)}
+
+    def safe_spans(self, text: str) -> list[tuple[int, int]]:
+        """(start, end) of every safe phrase in the text, longest match first.
+        "deploy to Azure Kubernetes Service" -> the span of "Azure Kubernetes Service"."""
+        words = [(m.start(), m.end()) for m in SAFE_WORD_RE.finditer(text)]
+        out: list[tuple[int, int]] = []
+        i = 0
+        while i < len(words):
+            for n in range(min(MAX_SAFE_WORDS, len(words) - i), 0, -1):
+                start, end = words[i][0], words[i + n - 1][1]
+                if self.is_safe_phrase(text[start:end]):
+                    out.append((start, end))
+                    i += n
+                    break
+            else:
+                i += 1
+        return out
+
+    def is_safe_phrase(self, phrase: str) -> bool:
+        """True for a job title, business term or tech term ("Marketing Director", "Kubernetes")."""
+        key = " ".join(phrase.lower().split())
+        return key in self.job_titles or key in self.business_terms or key in self.tech_terms
 
 
 def describe_sources(sources: str) -> str:
@@ -71,6 +123,8 @@ def describe_sources(sources: str) -> str:
 
 
 def _read_seed(path: Path, lexicon: Lexicon, one_per_line: bool) -> None:
+    if not path.exists():
+        return
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
@@ -91,11 +145,24 @@ def _read_tsv(path: Path, lexicon: Lexicon) -> None:
                 lexicon.add(parts[0], parts[1], parts[2])
 
 
+def _read_phrases(path: Path) -> frozenset[str]:
+    if not path.exists():
+        return frozenset()
+    out = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            out.add(" ".join(line.lower().split()))
+    return frozenset(out)
+
+
 def load(data_dir: Path = DATA_DIR) -> Gazetteer:
-    first, last, places = Lexicon(), Lexicon(), Lexicon()
+    first, last, places, companies = Lexicon(), Lexicon(), Lexicon(), Lexicon()
     _read_tsv(data_dir / "names_first.tsv", first)
     _read_tsv(data_dir / "names_last.tsv", last)
     _read_tsv(data_dir / "places.tsv", places)
+    _read_tsv(data_dir / "companies.tsv", companies)
+    _read_seed(data_dir / "seed_companies.txt", companies, one_per_line=True)
     _read_seed(data_dir / "seed_first_names.txt", first, one_per_line=False)
     _read_seed(data_dir / "seed_last_names.txt", last, one_per_line=False)
     _read_seed(data_dir / "seed_places.txt", places, one_per_line=True)
@@ -108,8 +175,29 @@ def load(data_dir: Path = DATA_DIR) -> Gazetteer:
             if fn is not None and fn[0] == "clear":
                 places.entries[key] = ("ambiguous", src)
 
+    job_titles = _read_phrases(data_dir / "job_titles.txt")
+    business_terms = _read_phrases(data_dir / "business_terms.txt")
+    tech_terms = _read_phrases(data_dir / "tech_terms.txt") | _read_phrases(data_dir / "tech_languages.txt")
+
+    # A one-word safe term that is also a clear person's name ("Jenkins", "Carter", "Ruby")
+    # is not safe on its own. Phase 4 decides from context ("the Jenkins pipeline").
+    def is_clear_name(word: str) -> bool:
+        return any((hit := lex.get(word)) is not None and hit[0] == "clear" for lex in (first, last))
+
+    collisions = frozenset(t for t in job_titles | business_terms | tech_terms
+                           if " " not in t and is_clear_name(t))
+    job_titles, business_terms, tech_terms = (job_titles - collisions, business_terms - collisions,
+                                              tech_terms - collisions)
+
+    # A company that is also a safe term ("Strategy", "Datadog") is a tool or a word, not a client.
+    for key in list(companies.entries):
+        if key in job_titles or key in business_terms or key in tech_terms:
+            del companies.entries[key]
+
     max_words = max((k.count(" ") + 1 for k in places.entries), default=1)
-    return Gazetteer(first, last, places, min(max_words, 4))
+    max_company = max((k.count(" ") + 1 for k in companies.entries), default=1)
+    return Gazetteer(first, last, places, min(max_words, 4), companies, min(max_company, 6),
+                     job_titles, business_terms, tech_terms, collisions)
 
 
 _cached: Gazetteer | None = None

@@ -1,0 +1,97 @@
+# Curated companies Bastion always recognises, one per line.
+# Large employers and common clients in US and Indian corporate text whose names are
+# not ordinary English words (so they are safe to trust on their own).
+# Global technology and consulting
+Microsoft
+Google
+Alphabet
+Oracle
+Salesforce
+Adobe
+Nvidia
+Intel
+Qualcomm
+Cisco
+IBM
+SAP
+ServiceNow
+Workday
+Snowflake
+Databricks
+Atlassian
+Accenture
+Deloitte
+KPMG
+PwC
+Ernst & Young
+McKinsey
+Boston Consulting Group
+Bain & Company
+Capgemini
+Cognizant
+Gartner
+Netflix
+Uber
+Airbnb
+LinkedIn
+PayPal
+Stripe
+Nvidia
+Tesla
+Goldman Sachs
+Morgan Stanley
+JPMorgan
+JPMorgan Chase
+Citigroup
+Citibank
+Barclays
+HSBC
+Deutsche Bank
+BlackRock
+Pfizer
+Novartis
+Walmart
+Costco
+# India
+Infosys
+Wipro
+Tata Consultancy Services
+TCS
+Tata Motors
+Tata Steel
+HCL Technologies
+HCLTech
+Tech Mahindra
+Mahindra
+LTIMindtree
+Mphasis
+Hexaware
+Persistent Systems
+Zensar
+Reliance Industries
+Reliance Jio
+Bharti Airtel
+Airtel
+HDFC Bank
+ICICI Bank
+Axis Bank
+Kotak Mahindra Bank
+State Bank of India
+SBI
+Bajaj Finance
+Larsen & Toubro
+Adani
+Hindustan Unilever
+Asian Paints
+Maruti Suzuki
+Sun Pharma
+Dr. Reddy's
+Cipla
+Zomato
+Swiggy
+Flipkart
+Paytm
+Ola
+Byju's
+Freshworks
+Zoho

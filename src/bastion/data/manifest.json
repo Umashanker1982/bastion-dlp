@@ -1,63 +1,135 @@
 {
-  "built_at": "2026-11-29T15:10:35+00:00",
+  "pipeline": "v2 (DuckDB + Parquet)",
+  "built_at": "2026-11-29T16:39:51+00:00",
   "thresholds": {
     "drop_zipf": 6.0,
     "clear_zipf": 4.0,
     "name_dominance": 1.0,
     "place_drop_zipf": 5.5,
+    "company_drop_zipf": 5.5,
     "big_city": 1000000,
     "min_ssa_count": 50,
-    "min_census_count": 100
-  },
-  "inputs_read": {
-    "ssa": 105966,
-    "wikidata": 39324,
-    "census": 162253,
-    "geonames_cities": 43021,
-    "geonames_india": 3614
-  },
-  "outputs": {
-    "names_first": {
-      "total": 80274,
-      "clear": 78945,
-      "ambiguous": 1329
-    },
-    "names_last": {
-      "total": 162193,
-      "clear": 159927,
-      "ambiguous": 2266
-    },
-    "places": {
-      "total": 44153,
-      "clear": 43891,
-      "ambiguous": 262
-    }
+    "min_surname_count": 100
   },
   "sources": {
     "ssa": {
+      "letter": "S",
+      "licence": "Public domain (US Government work)",
       "url": "https://www.ssa.gov/oact/babynames/names.zip",
-      "licence": "Public domain (US Government work)",
-      "used": true
+      "enabled": true,
+      "rows_read": 105966
     },
-    "census": {
-      "url": "https://www2.census.gov/topics/genealogy/2010surnames/names.zip",
+    "census2020_first": {
+      "letter": "F",
       "licence": "Public domain (US Government work)",
-      "used": true
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "enabled": true,
+      "rows_read": 53615
+    },
+    "wikidata_given": {
+      "letter": "W",
+      "licence": "CC0 1.0 (Wikidata)",
+      "url": "https://query.wikidata.org/sparql",
+      "enabled": true,
+      "rows_read": 39324
+    },
+    "wikidata_india": {
+      "letter": "D",
+      "licence": "CC0 1.0 (Wikidata)",
+      "url": "https://query.wikidata.org/sparql",
+      "enabled": true,
+      "rows_read": 7003
+    },
+    "census2010_last": {
+      "letter": "C",
+      "licence": "Public domain (US Government work)",
+      "url": "https://www.datalumos.org (Frequently Occurring Surnames from the 2010 Census)",
+      "enabled": true,
+      "rows_read": 162253
+    },
+    "census2020_last": {
+      "letter": "L",
+      "licence": "Public domain (US Government work)",
+      "url": "https://www.census.gov/topics/population/genealogy/data/2020_names.html",
+      "enabled": true,
+      "rows_read": 156621
     },
     "geonames_cities": {
-      "url": "https://download.geonames.org/export/dump/cities15000.zip",
+      "letter": "G",
       "licence": "CC BY 4.0, GeoNames (geonames.org)",
-      "used": true
+      "url": "https://download.geonames.org/export/dump/cities15000.zip",
+      "enabled": true,
+      "rows_read": 43021
     },
     "geonames_india": {
-      "url": "https://download.geonames.org/export/dump/IN.zip",
+      "letter": "I",
       "licence": "CC BY 4.0, GeoNames (geonames.org)",
-      "used": true
+      "url": "https://download.geonames.org/export/dump/IN.zip",
+      "enabled": true,
+      "rows_read": 3614
     },
-    "wikidata": {
-      "url": "https://query.wikidata.org/sparql",
+    "geonames_postal_india": {
+      "letter": "P",
+      "licence": "CC BY 4.0, GeoNames (geonames.org)",
+      "url": "https://download.geonames.org/export/zip/IN.zip",
+      "enabled": true,
+      "rows_read": 124318
+    },
+    "sec": {
+      "letter": "E",
+      "licence": "Public domain (US Government work)",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "enabled": true,
+      "rows_read": 9138
+    },
+    "wikidata_india_companies": {
+      "letter": "B",
       "licence": "CC0 1.0 (Wikidata)",
-      "used": true
+      "url": "https://query.wikidata.org/sparql",
+      "enabled": true,
+      "rows_read": 2309
+    },
+    "onet": {
+      "letter": "O",
+      "licence": "CC BY 4.0, O*NET 31.0 Database, US Department of Labor",
+      "url": "https://www.onetcenter.org/database.html (O*NET 31.0, Job Titles)",
+      "enabled": true,
+      "rows_read": 47278
+    },
+    "linguist": {
+      "letter": "T",
+      "licence": "MIT, GitHub Linguist",
+      "url": "https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml",
+      "enabled": true,
+      "rows_read": 846
+    }
+  },
+  "outputs": {
+    "names_first": {
+      "total": 93031,
+      "clear": 91584,
+      "ambiguous": 1447
+    },
+    "names_last": {
+      "total": 163307,
+      "clear": 161039,
+      "ambiguous": 2268
+    },
+    "places": {
+      "total": 164750,
+      "clear": 52760,
+      "ambiguous": 111990
+    },
+    "companies": {
+      "total": 9410,
+      "clear": 8351,
+      "ambiguous": 1059
+    },
+    "job_titles": {
+      "total": 47278
+    },
+    "tech_languages": {
+      "total": 846
     }
   }
 }
