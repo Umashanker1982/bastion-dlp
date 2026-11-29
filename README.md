@@ -1,0 +1,37 @@
+# Bastion: Offline PII & DLP Scrubber
+
+**by Umashanker**
+
+Bastion finds and redacts sensitive information in text (names, addresses, client companies, internal project names, job titles, handles and dates of birth) **without an LLM**, **fully offline**, in **under 1 second** for a full page.
+
+> **Status: Phase 1 of 12 (project setup).** Detection is built in phases 2 to 4. This README is completed in phase 11.
+
+## Example (the brief's verification case)
+
+**Input**
+> During yesterday's sync at 450 Lexington Ave, New York, Rahul Sharma and Emily Carter confirmed that Acme Global Corp signed the contract for Project Chronos. The engineering team in Hyderabad will migrate the Titan v2 database before handing over access to Priyadarshini.
+
+**Expected output**
+> During yesterday's sync at [ADDRESS], [NAME] and [NAME] confirmed that [CLIENT_NAME] signed the contract for [COMPANY_INFO]. The engineering team in [ADDRESS] will migrate the [COMPANY_INFO] database before handing over access to [NAME].
+
+## Quick start (developers)
+
+Requires [uv](https://docs.astral.sh/uv/). It installs the right Python (3.12) automatically.
+
+```bash
+uv sync                 # set up Python 3.12 and dependencies
+uv run pytest           # run the tests
+uv run bastion --demo   # redact the sample text
+```
+
+Or use the run scripts: `run.bat` (Windows) or `./run.sh` (macOS / Linux).
+
+## Rules this project follows
+
+- No large language model (LLM) at runtime, local or remote
+- 100% offline while running
+- Under 1 second for a 500-word page
+
+## License
+
+MIT. See [LICENSE](LICENSE).

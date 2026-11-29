@@ -1,0 +1,27 @@
+[project]
+name = "bastion-dlp"
+version = "0.1.0"
+description = "Bastion: Offline PII & DLP Scrubber. Redacts names, addresses, clients and project secrets without an LLM, fully offline."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Umashanker" }]
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.scripts]
+bastion = "bastion.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bastion"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+xfail_strict = true

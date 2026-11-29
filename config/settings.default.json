@@ -1,0 +1,9 @@
+{
+  "app_name": "Bastion",
+  "support_email": "support@example.com",
+  "default_strictness": "balanced",
+  "organization_label": "CLIENT_NAME",
+  "output_style": "labels",
+  "theme": "auto",
+  "guard_countdown_seconds": 5
+}
