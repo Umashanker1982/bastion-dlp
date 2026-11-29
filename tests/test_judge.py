@@ -214,3 +214,9 @@ def test_weak_suffix_match_inside_a_job_title_is_dropped():
     t = "She joined as a Senior Software Engineer."
     g = g_with(tech=["Senior Software Engineer"])
     assert kept(t, [span(t, "Senior Software", C, "pattern.org_suffix", 0.7)], g) == []
+
+
+@pytest.mark.parametrize("greeting", ["Hi", "Hello", "Thanks", "Dear"])
+def test_greeting_is_trimmed_from_a_name(greeting):
+    t = f"{greeting} Sarah, the deck is ready."
+    assert kept(t, [span(t, f"{greeting} Sarah", conf=0.9)]) == [("Sarah", N)]

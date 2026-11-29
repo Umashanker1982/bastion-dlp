@@ -163,3 +163,24 @@ def test_parse_linguist(tmp_path):
     yml.write_text("---\n# comment\nPython:\n  type: programming\n  aliases:\n  - python3\n"
                    "Jupyter Notebook:\n  type: markup\n\"Cap'n Proto\":\n  type: programming\nC++:\n  type: programming\n")
     assert bd.parse_linguist(yml) == ["C++", "Cap'n Proto", "Jupyter Notebook", "Python"]
+
+
+def test_parse_hunspell_keeps_only_lower_case_words(tmp_path):
+    dic = tmp_path / "en.dic"
+    dic.write_text("5\nmark/MDGS\ngrace/EDSMG\nRahul\nYork/M\nreading/M\n")
+    assert bd.parse_hunspell(dic) == {"mark", "grace", "reading"}
+
+
+def test_lowercase_safe_uses_the_dictionary(monkeypatch):
+    monkeypatch.setattr(bd, "_zipf", lambda w: {"high point": 5.3, "mark": 5.0}.get(w, 3.0))
+    lists = {
+        "first": [("rahul", "clear", "FK"), ("mark", "clear", "S")],
+        "last": [("sharma", "clear", "L")],
+        "place": [("hyderabad", "clear", "GI"), ("high point", "clear", "G"), ("reading", "clear", "GP")],
+        "company": [("infosys", "clear", "E"), ("oracle", "clear", "E")],
+        "place_population": {"hyderabad": 6_800_000, "high point": 112_000, "reading": 230_000},
+    }
+    seeds = {"first": set(), "last": set(), "place": {"jubilee hills"}, "company": set()}
+    out = bd.lowercase_safe(lists, seeds, {"mark", "reading", "oracle", "high", "point", "jubilee", "hills"})
+    assert set(out) == {("first", "rahul"), ("last", "sharma"), ("place", "hyderabad"),
+                        ("place", "jubilee hills"), ("company", "infosys")}

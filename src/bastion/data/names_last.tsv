@@ -1,5 +1,5 @@
 # Surnames. Built by scripts/build_data.py (pipeline v2). Columns: name, class, sources.
-# Sources: S=ssa, F=census2020_first, W=wikidata_given, D=wikidata_india, C=census2010_last, L=census2020_last, G=geonames_cities, I=geonames_india, P=geonames_postal_india, E=sec, B=wikidata_india_companies, O=onet, T=linguist
+# Sources: S=ssa, F=census2020_first, W=wikidata_given, D=wikidata_india, C=census2010_last, L=census2020_last, G=geonames_cities, I=geonames_india, P=geonames_postal_india, E=sec, B=wikidata_india_companies, O=onet, H=hunspell, T=linguist
 aab	clear	CL
 aaberg	clear	CL
 aaby	clear	CL

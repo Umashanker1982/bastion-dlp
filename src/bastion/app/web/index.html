@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Content-Security-Policy: the page may not load or send anything over the network.
+  Everything it needs is inside this one file. connect-src 'none' also blocks fetch,
+  XMLHttpRequest, WebSocket and beacons; form-action/frame-src/base-uri close the rest.
+-->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bastion</title>
+<style>/*__APP_CSS__*/</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2.5 4.5 6.8v8.4c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V6.8L16 2.5Z" class="logo-shield"/>
+      <path d="m10.8 16.2 3.6 3.6 7-7.4" class="logo-tick"/>
+    </svg>
+    <div>
+      <div class="brand-name">Bastion</div>
+      <div class="brand-sub">Offline PII &amp; DLP Scrubber · v__VERSION__</div>
+    </div>
+  </div>
+  <div class="bar-right">
+    <button class="pill pill-guard" id="guardPill" type="button" title="Open the Offline Guard">
+      <span class="dot"></span><span id="guardText">Offline Guard</span>
+    </button>
+    <span class="pill pill-model" id="modelPill"><span class="spinner" id="modelSpin"></span><span id="modelText">Loading model…</span></span>
+    <button class="icon-btn" id="themeBtn" type="button" title="Light / dark" aria-label="Switch light or dark appearance">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card" aria-labelledby="inTitle">
+    <div class="card-head">
+      <h2 id="inTitle">Your text</h2>
+      <div class="tools">
+        <button class="btn" id="sampleBtn" type="button">Brief sample</button>
+        <button class="btn" id="pasteBtn" type="button">Paste</button>
+        <button class="btn" id="clearBtn" type="button">Clear</button>
+      </div>
+    </div>
+    <textarea id="input" spellcheck="false" autocomplete="off"
+      placeholder="Type or paste text. It is redacted as you type, on this computer only."></textarea>
+    <div class="card-foot"><span id="inStats">0 words</span><span class="muted">Nothing leaves this computer</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="outTitle">
+    <div class="card-head">
+      <h2 id="outTitle">Redacted</h2>
+      <div class="tools">
+        <label class="switch" title="Show the original text inside each label">
+          <input type="checkbox" id="revealToggle"><span class="track"><span class="knob"></span></span>
+          <span>Show originals</span>
+        </label>
+        <button class="btn btn-primary" id="copyBtn" type="button">Copy</button>
+      </div>
+    </div>
+    <div id="output" class="output" aria-live="polite">
+      <div class="empty">Start typing. Redaction updates as you type.</div>
+    </div>
+    <div class="card-foot"><div id="legend" class="legend"></div></div>
+  </section>
+</main>
+
+<section class="speed" id="speed" hidden>
+  <button class="speed-main" id="speedBtn" type="button" aria-expanded="false" title="Show where the time went">
+    <span class="speed-ms" id="speedMs">0 ms</span>
+    <span class="speed-text"><span id="speedWords">0 words</span><span class="speed-fast" id="speedFast"></span></span>
+    <span class="speed-meter" aria-hidden="true"><span class="speed-fill" id="speedFill"></span><span class="speed-limit">1,000 ms limit</span></span>
+  </button>
+  <div class="stages" id="stages" hidden></div>
+</section>
+
+<footer class="credit">
+  Developed by <strong>Uma Shanker</strong> <span class="sep">·</span> Bastion v__VERSION__ <span class="sep">·</span> 100% offline, nothing leaves this computer
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<div class="sheet-wrap" id="guardSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="guardTitle">
+    <div class="sheet-head">
+      <h2 id="guardTitle">Offline Guard</h2>
+      <button class="icon-btn" id="guardClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="sheet-lead">Bastion is sealed from the network. Every DNS lookup, connection and packet
+      from inside Bastion is stopped before it leaves. Other apps on this computer stay online.</p>
+    <button class="btn btn-primary btn-wide" id="guardTest" type="button">Test the Guard</button>
+    <ul class="checks" id="checks"></ul>
+    <p class="sheet-foot" id="guardFoot">The test tries three reserved addresses that can never reach a real
+      service, so it is safe on any computer.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>/*__APP_JS__*/</script>
+</body>
+</html>

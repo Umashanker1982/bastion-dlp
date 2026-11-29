@@ -1,6 +1,6 @@
 {
   "pipeline": "v2 (DuckDB + Parquet)",
-  "built_at": "2026-11-29T16:39:51+00:00",
+  "built_at": "2026-11-29T18:59:56+00:00",
   "thresholds": {
     "drop_zipf": 6.0,
     "clear_zipf": 4.0,
@@ -96,6 +96,13 @@
       "enabled": true,
       "rows_read": 47278
     },
+    "hunspell": {
+      "letter": "H",
+      "licence": "SCOWL licence (permissive, attribution), Copyright 2000-2018 Kevin Atkinson",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en/index.dic",
+      "enabled": true,
+      "rows_read": 38419
+    },
     "linguist": {
       "letter": "T",
       "licence": "MIT, GitHub Linguist",
@@ -106,8 +113,8 @@
   },
   "outputs": {
     "names_first": {
-      "total": 93031,
-      "clear": 91584,
+      "total": 93023,
+      "clear": 91576,
       "ambiguous": 1447
     },
     "names_last": {
@@ -130,6 +137,9 @@
     },
     "tech_languages": {
       "total": 846
+    },
+    "lowercase_safe": {
+      "total": 278932
     }
   }
 }

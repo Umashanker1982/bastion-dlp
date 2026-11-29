@@ -60,6 +60,21 @@ POSITIVE = [
     ("Date of birth is 1990-03-12.", "1990-03-12", Label.DOB),
     ("Her birthday is March 12th, 1987.", "March 12th, 1987", Label.DOB),
     ("She was born in 1987.", "1987", Label.DOB),
+    # Money: pay is personal, deal values are company information
+    ("She accepted $145,000 base salary.", "$145,000", Label.SENSITIVE_INFO),
+    ("His new comp is $210K per year.", "$210K per year", Label.SENSITIVE_INFO),
+    ("Her CTC is 18 LPA from April.", "18 LPA", Label.SENSITIVE_INFO),
+    ("The hike is Rs. 2,50,000 per annum.", "Rs. 2,50,000 per annum", Label.SENSITIVE_INFO),
+    ("Contractors get $85/hour here.", "$85/hour", Label.SENSITIVE_INFO),
+    ("The $1.2 million contract is signed.", "$1.2 million", Label.COMPANY_INFO),
+    ("Q3 revenue was USD 4.5M overall.", "USD 4.5M", Label.COMPANY_INFO),
+    ("The invoice for €48,500 was paid.", "€48,500", Label.COMPANY_INFO),
+    # ID numbers
+    ("Her SSN is 123-45-6789 on file.", "123-45-6789", Label.SENSITIVE_INFO),
+    ("Card 4111 1111 1111 1111 was charged.", "4111 1111 1111 1111", Label.SENSITIVE_INFO),
+    ("Account number 004512349871 is closed.", "004512349871", Label.SENSITIVE_INFO),
+    ("PAN: ABCPK1234F for the TDS form.", "ABCPK1234F", Label.SENSITIVE_INFO),
+    ("Aadhaar 2345 6789 0124 is linked.", "2345 6789 0124", Label.SENSITIVE_INFO),
 ]
 
 
@@ -87,6 +102,13 @@ NEGATIVE = [
     "The Data Center team met.",                        # generic building phrase
     "Ask the Sales Group for numbers.",                 # internal department, not a client
     "Finance Systems will close the books.",            # internal department
+    "We grabbed coffee for $5 and parking was $12.",    # money without a pay or business word
+    "The order number is 123-456-7890.",                # a reference number, not a phone
+    "Ticket #512-555-0142 is resolved.",                # a reference number, not a phone
+    "Card 4111 1111 1111 1112 failed.",                 # fails the Luhn checksum: not a real card
+    "The SSN field format is 000-12-3456.",             # impossible SSN (000 area)
+    "The room seats 1200 people.",                      # a plain number
+    "Reference 2345 6789 0123 is closed.",              # Aadhaar shape, fails the Verhoeff checksum
 ]
 
 

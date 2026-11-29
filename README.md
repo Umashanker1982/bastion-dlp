@@ -4,7 +4,7 @@
 
 Bastion finds and redacts sensitive information in text (names, addresses, client companies, internal project names, job titles, handles and dates of birth) **without an LLM**, **fully offline**, in **under 1 second** for a full page.
 
-> **Status: Phase 6 of 12.** Patterns, name, place and company lists (built with DuckDB from 13 public datasets), safe business and software vocabulary (about 50,000 terms), and spaCy NER are in place; the judge weighs every candidate in context, and the brief's sample matches exactly. Accuracy and speed are measured on hand-labelled sentence sets ([docs/results](docs/results)). The [Offline Guard](docs/OFFLINE_GUARD.md) seals Bastion from the network: try `uv run bastion --guard-test`. This README is completed in phase 11.
+> **Status: Phase 7 of 12.** Patterns, name, place and company lists (built with DuckDB from 13 public datasets), safe business and software vocabulary (about 50,000 terms), and spaCy NER are in place; the judge weighs every candidate in context, and the brief's sample matches exactly. Accuracy and speed are measured on hand-labelled sentence sets ([docs/results](docs/results)). The [Offline Guard](docs/OFFLINE_GUARD.md) seals Bastion from the network: try `uv run bastion --guard-test`. The desktop app: `uv run bastion-app`. This README is completed in phase 11.
 
 ## Example (the brief's verification case)
 

@@ -80,6 +80,10 @@ SOURCES: dict[str, dict[str, str]] = {
     "onet": {"letter": "O", "kind": "job_title", "file": "onet_job_titles.csv",
              "url": "https://www.onetcenter.org/database.html (O*NET 31.0, Job Titles)",
              "licence": "CC BY 4.0, O*NET 31.0 Database, US Department of Labor", "how": "browser"},
+    "hunspell": {"letter": "H", "kind": "dictionary", "file": "hunspell_en_US.dic",
+                 "url": "https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en/index.dic",
+                 "licence": "SCOWL licence (permissive, attribution), Copyright 2000-2018 Kevin Atkinson",
+                 "how": "script"},
     "linguist": {"letter": "T", "kind": "tech", "file": "linguist_languages.yml",
                  "url": "https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml",
                  "licence": "MIT, GitHub Linguist", "how": "script"},
@@ -386,6 +390,17 @@ def parse_linguist(path: Path) -> list[str]:
     return sorted(set(names))
 
 
+def parse_hunspell(path: Path) -> set[str]:
+    """Hunspell .dic -> ordinary lower-case English words. Proper nouns are listed with a
+    capital letter ("Rahul", "York"), so they are not included: only "mark", "grace", ..."""
+    words = set()
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines()[1:]:
+        w = line.split("/", 1)[0].strip()
+        if w and w[0].islower() and w.isalpha():
+            words.add(w)
+    return words
+
+
 # =============================================================================== DuckDB compile
 
 def _zipf(word: str) -> float:
@@ -499,8 +514,108 @@ def compile_lists(rows: dict[str, list[tuple]]) -> dict[str, list[tuple[str, str
     out = {k: con.execute("SELECT key, cls, letters FROM name_lists WHERE kind = ? ORDER BY key", [k]).fetchall()
            for k in ("first", "last")}
     out["place"] = con.execute("SELECT key, cls, letters FROM place_lists ORDER BY key").fetchall()
+    out["place_population"] = dict(con.execute("SELECT key, population FROM place_lists").fetchall())
     out["company"] = con.execute("SELECT key, cls, letters FROM company_lists ORDER BY key").fetchall()
     return out
+
+
+# ---------------------------------------------------------------------------- lowercase-safe words
+#
+# People often type in lower case ("meet rahul at hyderabad"). Most lower-case words are
+# ordinary English, so an entry is matched in lower case only when it clearly is not one.
+# The main signal is a spell-checker dictionary (Hunspell en_US, from SCOWL), which lists
+# ordinary words in lower case ("mark", "grace", "reading") and proper nouns with a
+# capital ("Rahul", "York"). Word frequency and the number of sources are extra checks.
+# Without the dictionary the build falls back to word frequency alone (stricter).
+LC_NAME_ZIPF = 5.5           # with the dictionary: any name not an English word, unless very frequent text
+LC_NAME_FALLBACK_ZIPF = 3.0  # without the dictionary: only rare words ...
+LC_NAME_INDIAN_ZIPF = 3.7    # ... or rare-ish names from the Indian / curated lists
+LC_PLACE_ZIPF = 3.6
+LC_BIG_CITY_ZIPF = 5.5
+LC_PHRASE_ZIPF = 4.0         # multi-word places ("high point" is an English phrase: 5.3)
+LC_COMPANY_ZIPF = 3.0
+LC_COMPANY_PHRASE_ZIPF = 3.5
+# Chat words and abbreviations that are not in the dictionary but are not names either.
+LC_NEVER = {"lol", "omg", "pls", "plz", "thx", "thanx", "btw", "fyi", "imo", "imho", "idk", "ttyl", "brb",
+            "gonna", "wanna", "gotta", "kinda", "sorta", "yeah", "yep", "nope", "okay", "ok", "hmm",
+            "haha", "hehe", "bhai", "yaar", "acha", "achha", "kya", "hai", "nahi", "haan", "ji", "na",
+            "ur", "u", "r", "pm", "am", "eod", "eta", "asap", "wfh", "ooo", "pto", "etc", "aka", "vs", "via"}
+
+
+def lowercase_safe(lists: dict, seeds: dict[str, set[str]], dictionary: set[str] | None = None
+                   ) -> list[tuple[str, str]]:
+    """[(kind, key)] of entries that may be matched in lower case."""
+    out: list[tuple[str, str]] = []
+    have_dict = bool(dictionary)
+    english = dictionary or set()
+
+    def is_word(key: str) -> bool:
+        return key in english or key in LC_NEVER
+
+    for kind in ("first", "last"):
+        entries = {k: (c, l) for k, c, l in lists[kind]}
+        for key in seeds[kind]:
+            entries.setdefault(key, ("clear", "K"))
+        for key, (cls, letters) in entries.items():
+            if cls != "clear" or len(key) < 3 or " " in key or is_word(key):
+                continue
+            z = _zipf(key)
+            if have_dict:
+                ok = z < LC_NAME_ZIPF
+            else:
+                indian_or_curated = "D" in letters or "K" in letters or key in seeds[kind]
+                ok = z < LC_NAME_FALLBACK_ZIPF or (z < LC_NAME_INDIAN_ZIPF and indian_or_curated)
+            if ok:
+                out.append((kind, key))
+
+    pop = lists.get("place_population", {})
+    places = {k: (c, l) for k, c, l in lists["place"]}
+    for key in seeds["place"]:
+        cls, letters = places.get(key, ("clear", ""))
+        places[key] = (cls, "".join(sorted(set(letters) | {"K"})))
+    for key, (cls, letters) in places.items():
+        if cls != "clear" or len(key) < 3:
+            continue
+        z, p = _zipf(key), pop.get(key, 0) or 0
+        if " " in key:
+            ok = z < LC_PHRASE_ZIPF or p >= BIG_CITY or (have_dict and not all(is_word(w) for w in key.split()))
+        elif is_word(key):
+            ok = False
+        else:
+            ok = (p >= BIG_CITY and z < LC_BIG_CITY_ZIPF) or (z < LC_PLACE_ZIPF and len(set(letters)) >= 2) \
+                or (have_dict and z < LC_PLACE_ZIPF and "K" in letters)
+        if ok:
+            out.append(("place", key))
+
+    companies = {k: c for k, c, _ in lists["company"]}
+    for key in seeds["company"]:
+        companies.setdefault(key, "clear")
+    for key, cls in companies.items():
+        if cls != "clear" or len(key) < 4:
+            continue
+        z = _zipf(key)
+        if " " in key:
+            ok = z < LC_COMPANY_PHRASE_ZIPF or (have_dict and not all(is_word(w) for w in key.split()))
+        else:
+            ok = not is_word(key) and (z < LC_COMPANY_ZIPF or have_dict)
+        if ok:
+            out.append(("company", key))
+    return sorted(set(out))
+
+
+def read_seeds() -> dict[str, set[str]]:
+    def words(name: str, one_per_line: bool) -> set[str]:
+        path = OUT / name
+        if not path.exists():
+            return set()
+        items: set[str] = set()
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                items.update([line.lower()] if one_per_line else line.lower().split())
+        return items
+    return {"first": words("seed_first_names.txt", False), "last": words("seed_last_names.txt", False),
+            "place": words("seed_places.txt", True), "company": words("seed_companies.txt", True)}
 
 
 def write_tsv(path: Path, rows: list[tuple[str, str, str]], title: str) -> None:
@@ -611,6 +726,13 @@ def build(force: bool = False, disabled: set[str] | None = None, out: Path | Non
     write_tsv(OUT / "companies.tsv", lists["company"], "Companies")
     if titles:
         write_list(OUT / "job_titles.txt", titles, "Job titles from O*NET 31.0 (CC BY 4.0)")
+    english = (_safe("Hunspell dictionary", parse_hunspell, paths["hunspell"]) or set()) if paths["hunspell"] else set()
+    take("hunspell", len(english))
+    lower = lowercase_safe(lists, read_seeds(), english)
+    with (OUT / "lowercase.tsv").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("# Entries safe to match in lower case (rare as ordinary English words).\n"
+                 "# Built by scripts/build_data.py. Columns: kind, name.\n")
+        fh.write("\n".join(f"{k}\t{v}" for k, v in lower) + "\n")
     if languages:
         write_list(OUT / "tech_languages.txt", languages, "Programming languages and file formats from GitHub Linguist (MIT)")
 
@@ -629,7 +751,8 @@ def build(force: bool = False, disabled: set[str] | None = None, out: Path | Non
                         "enabled": k not in disabled, "rows_read": used.get(k, 0)} for k, v in SOURCES.items()},
         "outputs": {"names_first": counts(lists["first"]), "names_last": counts(lists["last"]),
                     "places": counts(lists["place"]), "companies": counts(lists["company"]),
-                    "job_titles": {"total": len(titles)}, "tech_languages": {"total": len(languages)}},
+                    "job_titles": {"total": len(titles)}, "tech_languages": {"total": len(languages)},
+                    "lowercase_safe": {"total": len(lower)}},
     }
     with (OUT / "manifest.json").open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(manifest, indent=2) + "\n")
@@ -639,7 +762,7 @@ def build(force: bool = False, disabled: set[str] | None = None, out: Path | Non
         extra = f"  (clear {c['clear']:,}, ambiguous {c['ambiguous']:,})" if "clear" in c else ""
         print(f"  {name:<14} {c['total']:>9,}{extra}")
     files = ["names_first.tsv", "names_last.tsv", "places.tsv", "companies.tsv", "job_titles.txt",
-             "tech_languages.txt"]
+             "tech_languages.txt", "lowercase.tsv"]
     size = sum((OUT / f).stat().st_size for f in files if (OUT / f).exists())
     print(f"  total size   {size / 1e6:.1f} MB")
     missing = [k for k in SOURCES if k not in used and k not in disabled]

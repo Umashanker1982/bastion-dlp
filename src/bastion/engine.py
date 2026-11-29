@@ -4,7 +4,7 @@ Each stage is timed in nanoseconds and reported, so every result carries a
 per-stage speed breakdown. The judge (judge.py) weighs the candidates in context.
 
 Detectors (in order): patterns (shapes), gazetteer (name and place lists),
-companies (company list), ner (spaCy model, used when installed).
+companies (company list), lowercase (lists, for text typed in lower case), ner (spaCy model, used when installed).
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from bastion import gazetteer as gz
 from bastion.detectors import Detector
 from bastion.detectors.companies import CompanyDetector
 from bastion.detectors.gazetteer import GazetteerDetector
+from bastion.detectors.lowercase import LowercaseDetector
 from bastion.detectors.ner import SpacyDetector, load_model
 from bastion.detectors.patterns import PatternDetector
 from bastion.judge import MIN_CONFIDENCE, drop_safe, judge, resolve  # noqa: F401  (re-exported)
@@ -39,7 +40,7 @@ def apply(text: str, spans: list[Span]) -> str:
 
 
 def default_detectors() -> list[Detector]:
-    detectors: list[Detector] = [PatternDetector(), GazetteerDetector(), CompanyDetector()]
+    detectors: list[Detector] = [PatternDetector(), GazetteerDetector(), CompanyDetector(), LowercaseDetector()]
     nlp = load_model()
     if nlp is not None:
         detectors.append(SpacyDetector(nlp))

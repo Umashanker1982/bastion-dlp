@@ -41,6 +41,7 @@ counts and thresholds are recorded in `src/bastion/data/manifest.json`.
 | E | [US SEC company tickers](https://www.sec.gov/files/company_tickers.json) | About 10,400 listed companies, legal suffix removed (*MICROSOFT CORP* → *Microsoft*) | Public domain (US Government work) |
 | B | [Wikidata](https://www.wikidata.org) businesses and companies in India (P17 = Q668) | Indian company names | CC0 1.0 |
 | O | [O*NET 31.0 Database](https://www.onetcenter.org/database.html), *Job Titles* | About 47,000 job titles (*Marketing Director*), used as **safe** vocabulary | CC BY 4.0 |
+| H | [Hunspell en_US dictionary](https://github.com/wooorm/dictionaries) (from SCOWL by Kevin Atkinson) | Ordinary lower-case English words, used **only while building** to decide which names, places and companies are safe to match in lower case | SCOWL licence (permissive, with attribution) |
 | T | [GitHub Linguist](https://github.com/github-linguist/linguist) `languages.yml` | About 850 programming languages and file formats (*Python*, *TypeScript*, *Jupyter Notebook*), used as **safe** vocabulary | MIT |
 | K | Curated by Bastion (`seed_*.txt`, `business_terms.txt`, `tech_terms.txt`) | About 320 names, 90 places, 100 companies, 450 business terms and corporate jargon, and about 3,000 software terms (see below) | MIT (this project) |
 | | [wordfreq](https://github.com/rspeer/wordfreq) | Word frequencies, used **only while building** to classify words | Apache 2.0 code, CC BY-SA 4.0 data |
@@ -50,6 +51,8 @@ Place data © GeoNames, licensed under CC BY 4.0.
 This product includes information from the O*NET 31.0 Database by the U.S. Department of
 Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence.
 USDOL/ETA has not approved, endorsed, or tested these modifications.
+The lower-case word list is derived from SCOWL and the Hunspell en_US dictionary,
+Copyright 2000-2018 by Kevin Atkinson, used under its permissive licence.
 
 ## How words are classified
 
@@ -63,6 +66,32 @@ Two cross-checks run when the app loads the lists:
 
 - A one-word place that is also a common first name (*Austin*, *Jordan*) is ambiguous as a place.
 - A company whose name is exactly a job title or business term (*Strategy*) is removed.
+
+## Lower-case text
+
+People type fast in chat: "meet rahul sharma at jubilee hills, hyderabad". The name, place
+and company detectors rely on capital letters, which keeps them precise, so a separate
+lower-case detector covers this case, but only for entries that are clearly not ordinary
+English words. Which ones is decided once, while building, and saved in `lowercase.tsv`:
+
+- **The main signal is a spell-checker dictionary** (Hunspell en_US, from SCOWL). It lists
+  ordinary words in lower case (*mark*, *grace*, *reading*, *target*, *oracle*) and proper
+  nouns with a capital (*Rahul*, *York*). An entry that is an ordinary word is never matched
+  in lower case.
+- Places also need a population of 1 million or more, or confirmation by two place lists
+  (or the curated list); multi-word places must not be a common English phrase
+  (*high point*, *long beach*).
+- A listed company followed by a legal suffix is matched even if its name is an ordinary
+  word (*oracle corporation*), and any 1-3 lower-case words ending in an unambiguous suffix
+  (*pvt ltd*, *private limited*, *inc*, *llc*, *llp*, *plc*, *gmbh*) are a company even if unknown.
+- A first name + surname pair needs at least one of the two to be safe on its own
+  (*rahul sharma* yes, *mark brown* no).
+- Chat words that are not in the dictionary (*lol*, *pls*, *bhai*, *asap*) and every safe
+  term (*python*, *kafka*) are excluded.
+
+The rule was found by testing the app by hand: an all-lower-case sentence leaked
+*oracle corporation*, *new york* and *hyderabad*. Those sentences and lower-case traps
+(*mark the date*, *hit the target*) are now in the dev set.
 
 ## Safe vocabulary
 
@@ -120,7 +149,7 @@ in `data_cache/` under these names:
 | `sec_company_tickers.json` | https://www.sec.gov/files/company_tickers.json |
 | `onet_job_titles.csv` | O*NET 31.0 Database, *Job Titles* (CSV) |
 
-GeoNames, Wikidata and GitHub Linguist are downloaded by the script itself.
+GeoNames, Wikidata, GitHub Linguist and the Hunspell dictionary are downloaded by the script itself.
 
 ```bash
 uv run python scripts/build_data.py                  # uses cached downloads in data_cache/
@@ -129,5 +158,5 @@ uv run python scripts/build_data.py --disable onet   # leave a source out
 ```
 
 The output (`src/bastion/data/names_first.tsv`, `names_last.tsv`, `places.tsv`,
-`companies.tsv`, `job_titles.txt`, `tech_languages.txt`, `manifest.json`) is committed, so nobody else needs
+`companies.tsv`, `job_titles.txt`, `tech_languages.txt`, `lowercase.tsv`, `manifest.json`) is committed, so nobody else needs
 to run the build.

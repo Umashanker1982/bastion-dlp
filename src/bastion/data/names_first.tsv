@@ -1,5 +1,5 @@
 # First names. Built by scripts/build_data.py (pipeline v2). Columns: name, class, sources.
-# Sources: S=ssa, F=census2020_first, W=wikidata_given, D=wikidata_india, C=census2010_last, L=census2020_last, G=geonames_cities, I=geonames_india, P=geonames_postal_india, E=sec, B=wikidata_india_companies, O=onet, T=linguist
+# Sources: S=ssa, F=census2020_first, W=wikidata_given, D=wikidata_india, C=census2010_last, L=census2020_last, G=geonames_cities, I=geonames_india, P=geonames_postal_india, E=sec, B=wikidata_india_companies, O=onet, H=hunspell, T=linguist
 a'isha	clear	W
 a'ja	clear	W
 a-dam	ambiguous	W
@@ -11243,7 +11243,6 @@ baatar	clear	W
 baay	clear	W
 baaz	clear	S
 bab	clear	W
-baba	clear	DFSW
 babacar	clear	FSW
 babafemi	clear	W
 babagana	clear	W
@@ -12148,7 +12147,6 @@ bastiaan	clear	FW
 bastiaen	clear	W
 bastian	clear	FSW
 bastiano	clear	W
-bastianus	clear	W
 bastien	clear	FSW
 bastijn	clear	W
 bastinus	clear	W
@@ -25898,7 +25896,6 @@ deveon	clear	FS
 dever	clear	F
 devera	clear	FS
 deveraux	clear	W
-devere	clear	FSW
 devereaux	clear	FS
 devereux	clear	W
 deverick	clear	FSW
@@ -39782,7 +39779,6 @@ imona	clear	S
 imoni	clear	FS
 imonie	clear	S
 imraan	clear	FS
-imran	clear	DFS
 imrana	clear	F
 imre	clear	FS
 imri	clear	SW
@@ -40446,7 +40442,6 @@ ismen	clear	W
 ismene	clear	F
 ismenia	clear	F
 ismerai	clear	FS
-ismet	clear	FW
 ismeta	clear	F
 ismete	clear	W
 ismije	clear	W
@@ -44810,7 +44805,6 @@ jingzhe	clear	W
 jingzhong	clear	W
 jingzong	clear	W
 jinhao	clear	W
-jinhee	clear	FW
 jinho	clear	FW
 jinhong	clear	F
 jinhua	clear	FW
@@ -47599,7 +47593,6 @@ kan	clear	FW
 kana	clear	FS
 kanaan	clear	FS
 kanae	clear	FSW
-kanai	clear	FSW
 kanaiyalal	clear	F
 kanak	clear	F
 kanaka	clear	DFW
@@ -62141,7 +62134,6 @@ mireyah	clear	S
 mireyda	clear	F
 mirha	clear	S
 mirha-soleil	clear	W
-miri	clear	FSW
 miria	clear	FS
 miriah	clear	FS
 miriam	clear	DFS

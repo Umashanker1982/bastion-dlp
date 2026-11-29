@@ -6,7 +6,7 @@ from bastion.redact import redact_detailed
 
 
 def test_version():
-    assert __version__ == "0.7.0"
+    assert __version__ == "0.8.2"
 
 
 def test_returns_text_unchanged_when_nothing_sensitive():

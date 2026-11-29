@@ -102,13 +102,16 @@ class Gazetteer:
     tech_terms: frozenset[str] = frozenset()      # lower case (curated + Linguist)
     name_collisions: frozenset[str] = frozenset()  # safe words that are also names
     tech_collisions: frozenset[str] = frozenset()  # tech words that are also names (Jenkins, Kafka)
+    # Entries safe to match in lower case ("rahul", "hyderabad", "infosys"), by kind.
+    lowercase: dict[str, frozenset[str]] = field(default_factory=dict)
 
     @property
     def sizes(self) -> dict[str, int]:
         return {"first_names": len(self.first_names), "last_names": len(self.last_names),
                 "places": len(self.places), "companies": len(self.companies),
                 "job_titles": len(self.job_titles), "business_terms": len(self.business_terms),
-                "tech_terms": len(self.tech_terms)}
+                "tech_terms": len(self.tech_terms),
+                "lowercase_safe": sum(len(v) for v in self.lowercase.values())}
 
     def safe_spans(self, text: str) -> list[tuple[int, int]]:
         """(start, end) of every safe phrase in the text, longest match first.
@@ -210,10 +213,23 @@ def load(data_dir: Path = DATA_DIR) -> Gazetteer:
         if key in job_titles or key in business_terms or key in tech_terms:
             del companies.entries[key]
 
+    lowercase: dict[str, set[str]] = {"first": set(), "last": set(), "place": set(), "company": set()}
+    lc_path = data_dir / "lowercase.tsv"
+    if lc_path.exists():
+        for line in lc_path.read_text(encoding="utf-8").splitlines():
+            if line and not line.startswith("#"):
+                kind, _, key = line.partition("\t")
+                if kind in lowercase and key:
+                    lowercase[kind].add(key)
+    # Never in lower case: anything that is also a safe word ("python", "spark", "kafka").
+    for kind in lowercase:
+        lowercase[kind] -= job_titles | business_terms | tech_terms | collisions
+
     max_words = max((k.count(" ") + 1 for k in places.entries), default=1)
     max_company = max((k.count(" ") + 1 for k in companies.entries), default=1)
     return Gazetteer(first, last, places, min(max_words, 4), companies, min(max_company, 6),
-                     job_titles, business_terms, tech_terms, collisions, tech_collisions)
+                     job_titles, business_terms, tech_terms, collisions, tech_collisions,
+                     {k: frozenset(v) for k, v in lowercase.items()})
 
 
 # ----------------------------------------------------------------------------- fast start-up cache
@@ -225,7 +241,7 @@ def load(data_dir: Path = DATA_DIR) -> Gazetteer:
 # lists, so the cache can only make start-up faster, never break it.
 # Set BASTION_NO_CACHE=1 to switch it off.
 
-CACHE_FORMAT = 2
+CACHE_FORMAT = 3
 
 
 def cache_dir() -> Path:

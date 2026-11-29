@@ -119,3 +119,24 @@ The Blue-Green Deployment to Azure Kubernetes Service is planned after the Sprin
 Will the new Rate Limiter handle the Black Friday traffic?
 Faith in the process is important.
 Hunter and Gatherer are the two roles in the game design.
+
+## lower case (added after app testing on 2026-11-29)
+[[Rahul|NAME]] is going to start his new job at [[oracle corporation|CLIENT_NAME]] at [[new york|ADDRESS]] office location also his lover is at [[hyderabad|ADDRESS]] location india his lover gmail is [[iloveyoupriya@yahoo.com|SENSITIVE_INFO]]
+meet [[rahul sharma|NAME]] and [[priya|NAME]] at [[jubilee hills|ADDRESS]] tomorrow, then call [[emily|NAME]]
+[[infosys|CLIENT_NAME]] and [[wipro|CLIENT_NAME]] sent the invoices, [[zentrix technologies pvt ltd|CLIENT_NAME]] paid
+we invoiced [[northwind traders llc|CLIENT_NAME]] and the company paid
+pls ask [[venkatesh|NAME]] to share the deck with [[goldman sachs|CLIENT_NAME]] by eod
+mark the date and grace the event, the high point is reading the report
+we hit the target, ate an apple and fixed the python and kafka jobs
+lol ok bhai, will do it asap, pls review the pr
+quick update: [[michael brown|NAME]] from [[infosys|CLIENT_NAME]] moved to [[new york|ADDRESS]] last week. he was born on [[03/12/1988|DOB]], his new email is [[mbrown@zentrix.in|SENSITIVE_INFO]] and he still owns [[project neptune|COMPANY_INFO]] on [[srv-mum-12|COMPANY_INFO]], so please loop him in before the Sprint Review.
+
+## money, US and ID numbers (added 2026-11-29)
+Hi [[Sarah|NAME]], [[Jennifer Lopez|NAME]] from [[Morgan Stanley|CLIENT_NAME]] accepted our offer of [[$145,000|SENSITIVE_INFO]] base salary plus a [[$20,000|SENSITIVE_INFO]] signing bonus.
+Please courier the signed papers to [[742 Evergreen Terrace, Austin, TX 78701|ADDRESS]]; for payroll her SSN is [[123-45-6789|SENSITIVE_INFO]] and her date of birth is [[07/14/1990|DOB]].
+fyi [[david miller|NAME]] moved to [[Chicago|ADDRESS]], his new comp is [[$210K per year|SENSITIVE_INFO]].
+The [[$1.2 million|COMPANY_INFO]] contract for [[Operation Bluebird|COMPANY_INFO]] runs on [[srv-chi-04|COMPANY_INFO]].
+His corporate card [[4111 1111 1111 1111|SENSITIVE_INFO]] and account number [[004512349871|SENSITIVE_INFO]] are on file.
+Thanks [[Priya|NAME]], her CTC is [[18 LPA|SENSITIVE_INFO]] and the hike is [[Rs. 2,50,000 per annum|SENSITIVE_INFO]].
+We grabbed coffee for $5 and the parking was $12.
+The order number is 123-456-7890 and the meeting room seats 1200 people.

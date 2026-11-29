@@ -177,6 +177,94 @@ DOB_RE = re.compile(
 )
 BORN_YEAR_RE = re.compile(r"\bborn\s+in\s+(?P<date>(?:19|20)\d{2})\b", re.IGNORECASE)
 
+# --------------------------------------------------------------------------- money and ID numbers
+
+_AMOUNT = r"\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+_SCALE = r"(?:\s?(?:k|K|M|mn|bn|B|million|billion|thousand|lakhs?|lacs?|crores?|cr|Cr|L)\b)?"
+_PERIOD = (r"(?:\s?(?:/|per|an?)\s?(?:year|yr|annum|month|mo|hour|hr|week|day)\b"
+           r"|\s?(?:LPA|lpa|PA|p\.a\.)(?![A-Za-z]))?")
+MONEY_RE = re.compile(
+    rf"(?:(?:US|CA|AU|S)?\$|₹|€|£|\b(?:USD|INR|EUR|GBP|CAD|AUD|SGD|Rs\.?|INR\.?))\s?(?:{_AMOUNT}){_SCALE}{_PERIOD}"
+    rf"|\b(?:{_AMOUNT})\s?(?:lakhs?|lacs?|crores?|LPA|lpa|USD|INR|dollars|rupees|bucks)\b{_PERIOD}"
+)
+# Pay words: a money amount near one of these is someone's pay (personal).
+SALARY_CLUES = re.compile(
+    r"\b(?:salar(?:y|ies)|pay(?:roll|check|cheque|slip)?|paid\s+(?:him|her|them)|compensation|comp|ctc|package|"
+    r"bonus(?:es)?|hike|raise|increment|stipend|wages?|earns?|earning|income|base|lpa|per\s+annum|"
+    r"offer(?:ed)?|rsus?|equity|take[-\s]home|in[-\s]hand|gross|net\s+pay|hourly|rate)\b",
+    re.IGNORECASE)
+# Business words: a money amount near one of these is a confidential company figure.
+DEAL_CLUES = re.compile(
+    r"\b(?:deal|contract|revenue|budget|invoice[ds]?|purchase\s+order|po|quote[ds]?|valuation|funding|"
+    r"arr|mrr|sow|bid|renewal|licen[cs]e|fees?|worth|spend|margin|profit|sales|payment|acv|tcv|"
+    r"pipeline|forecast|penalty|settlement)\b",
+    re.IGNORECASE)
+SSN_RE = re.compile(r"\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b")
+CARD_RE = re.compile(r"\b(?:\d[ \-]?){12,18}\d\b")
+BANK_ACCOUNT_RE = re.compile(
+    r"\b(?:account|acct|a/c)\.?\s*(?:no\.?|number|num|#)?\s*[:#\-]?\s*(?P<num>\d[\d\- ]{5,20}\d)\b",
+    re.IGNORECASE)
+PAN_RE = re.compile(r"\b[A-Z]{3}[ABCFGHLJPT][A-Z]\d{4}[A-Z]\b")        # Indian PAN (4th letter = holder type)
+AADHAAR_RE = re.compile(r"(?<![\d][ \-])(?<!\d)[2-9]\d{3}[ \-]\d{4}[ \-]\d{4}(?![ \-]?\d)")  # 4-4-4
+PAY_PERIOD_RE = re.compile(r"(?:/|per|an?)\s?(?:year|yr|annum|month|mo|hour|hr|week|day)\b|LPA|lpa|p\.a\.", re.IGNORECASE)
+
+# Verhoeff checksum, used by Aadhaar numbers: random 12-digit numbers fail it 9 times in 10.
+_VD = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 0, 6, 7, 8, 9, 5], [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+       [3, 4, 0, 1, 2, 8, 9, 5, 6, 7], [4, 0, 1, 2, 3, 9, 5, 6, 7, 8], [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+       [6, 5, 9, 8, 7, 1, 0, 4, 3, 2], [7, 6, 5, 9, 8, 2, 1, 0, 4, 3], [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+       [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]]
+_VP = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 5, 7, 6, 2, 8, 3, 0, 9, 4], [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+       [8, 9, 1, 6, 0, 4, 3, 5, 2, 7], [9, 4, 5, 3, 1, 2, 6, 8, 7, 0], [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+       [2, 7, 9, 3, 8, 0, 6, 4, 1, 5], [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]]
+
+
+def _verhoeff(digits: str) -> bool:
+    c = 0
+    for i, ch in enumerate(reversed(digits)):
+        c = _VD[c][_VP[i % 8][int(ch)]]
+    return c == 0
+
+
+def _refine_aadhaar(text: str, m: re.Match[str]) -> tuple[int, int, float] | None:
+    return (m.start(), m.end(), -1.0) if _verhoeff(re.sub(r"\D", "", m.group())) else None
+
+
+def _luhn(digits: str) -> bool:
+    total, alt = 0, False
+    for ch in reversed(digits):
+        d = int(ch)
+        if alt:
+            d = d * 2 - 9 if d > 4 else d * 2
+        total += d
+        alt = not alt
+    return total % 10 == 0
+
+
+def _money_context(text: str, m: re.Match[str]) -> str:
+    """The words around an amount, within the same sentence."""
+    left = text[max(0, m.start() - 70):m.start()]
+    left = re.split(r"[.!?;\n](?:\s|$)", left)[-1]
+    right = text[m.end():m.end() + 40]
+    right = re.split(r"[.!?;\n](?:\s|$)", right)[0]
+    return f"{left} {right}"
+
+
+def _refine_salary(text: str, m: re.Match[str]) -> tuple[int, int, float] | None:
+    """Pay: a pay word nearby, or the amount itself is a rate ("$85/hour", "18 LPA")."""
+    if PAY_PERIOD_RE.search(m.group()) or SALARY_CLUES.search(_money_context(text, m)):
+        return m.start(), m.end(), -1.0
+    return None
+
+
+def _refine_deal(text: str, m: re.Match[str]) -> tuple[int, int, float] | None:
+    return (m.start(), m.end(), -1.0) if DEAL_CLUES.search(_money_context(text, m)) else None
+
+
+def _refine_card(text: str, m: re.Match[str]) -> tuple[int, int, float] | None:
+    digits = re.sub(r"\D", "", m.group())
+    return (m.start(), m.end(), -1.0) if 13 <= len(digits) <= 19 and _luhn(digits) else None
+
+
 # --------------------------------------------------------------------------- rules
 
 Refine = Callable[[str, re.Match[str]], tuple[int, int, float] | None]
@@ -260,9 +348,18 @@ def _refine_server(text: str, m: re.Match[str]) -> tuple[int, int, float] | None
     return (m.start(), m.end(), -1.0) if parts & SERVER_ENV_WORDS else None
 
 
+# "order number 123-456-7890", "ticket #512-555-0142": a reference number, not a phone.
+REFERENCE_BEFORE = re.compile(
+    r"\b(?:order|invoice|ticket|ref|reference|po|tracking|case|serial|sku|id|incident|request|"
+    r"booking|confirmation|claim|policy|account)\s*(?:no\.?|number|num|#|id)?\s*(?:is|was|:|=|-)?\s*$",
+    re.IGNORECASE)
+
+
 def _refine_phone(text: str, m: re.Match[str]) -> tuple[int, int, float] | None:
     digits = sum(ch.isdigit() for ch in m.group())
-    return (m.start(), m.end(), -1.0) if 10 <= digits <= 15 else None
+    if not 10 <= digits <= 15 or REFERENCE_BEFORE.search(text[max(0, m.start() - 30):m.start()]):
+        return None
+    return m.start(), m.end(), -1.0
 
 
 RULES: tuple[Rule, ...] = (
@@ -286,6 +383,18 @@ RULES: tuple[Rule, ...] = (
     Rule("pattern.handle", Label.SENSITIVE_INFO, HANDLE_RE, 0.85, "Social or chat @handle"),
     *(Rule(f"pattern.phone_{i}", Label.SENSITIVE_INFO, rx, 0.85, "Phone number", refine=_refine_phone)
       for i, rx in enumerate(PHONE_RES)),
+    Rule("pattern.salary", Label.SENSITIVE_INFO, MONEY_RE, 0.9,
+         "Money amount next to a pay word (salary, CTC, bonus, offer...)", refine=_refine_salary),
+    Rule("pattern.deal_value", Label.COMPANY_INFO, MONEY_RE, 0.75,
+         "Money amount next to a business word (deal, revenue, invoice, budget...)", refine=_refine_deal),
+    Rule("pattern.ssn", Label.SENSITIVE_INFO, SSN_RE, 0.95, "US Social Security number format"),
+    Rule("pattern.card", Label.SENSITIVE_INFO, CARD_RE, 0.95,
+         "Payment card number (passes the Luhn checksum)", refine=_refine_card),
+    Rule("pattern.bank_account", Label.SENSITIVE_INFO, BANK_ACCOUNT_RE, 0.9,
+         "Number after 'account / acct / a/c'", group="num"),
+    Rule("pattern.pan", Label.SENSITIVE_INFO, PAN_RE, 0.9, "Indian PAN card number format"),
+    Rule("pattern.aadhaar", Label.SENSITIVE_INFO, AADHAAR_RE, 0.9,
+         "Indian Aadhaar number (4-4-4 digits, passes the Verhoeff checksum)", refine=_refine_aadhaar),
     Rule("pattern.dob", Label.DOB, DOB_RE, 0.95,
          "Date next to a birth clue (born, DOB, date of birth)", group="date"),
     Rule("pattern.born_year", Label.DOB, BORN_YEAR_RE, 0.7,

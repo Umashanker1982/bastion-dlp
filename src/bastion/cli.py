@@ -3,6 +3,7 @@
     bastion "text to redact"     redact a text
     bastion --demo               the brief's sample, with timings and reasons
     bastion --guard-test         prove the Offline Guard blocks the network
+    bastion --app                open the desktop app (same as bastion-app)
 """
 from __future__ import annotations
 
@@ -25,6 +26,10 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] in ("-V", "--version"):
         print(f"Bastion {__version__}")
         return 0
+    if args and args[0] == "--app":
+        from bastion.app.main import main as app_main
+
+        return app_main(args[1:])
     guard.arm(guard.default_log_path())  # before anything else is loaded
     if args and args[0] == "--guard-test":
         return guard_test()

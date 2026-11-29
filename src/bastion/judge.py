@@ -79,6 +79,8 @@ DEPARTMENT_TAILS = {"group", "team", "teams", "systems", "services", "solutions"
                     "division", "unit", "office", "ops", "operations", "org", "organisation",
                     "organization", "function", "practice", "desk", "cell", "squad", "pod", "guild"}
 WEEKDAYS = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+GREETINGS = {"hi", "hello", "hey", "dear", "thanks", "thank", "thx", "cheers", "regards", "welcome",
+             "congrats", "congratulations", "morning", "evening", "afternoon", "bye", "yo", "hiya", "greetings"}
 LIST_SEPARATORS = {",", "and", "or", "&", "/", ", and", ", or", "or the", "and the"}
 STREET_SOURCES = ("pattern.us_street", "pattern.indian_address", "pattern.building")
 ADDRESS_GAP_RE = re.compile(r"^[ \t]*,?[ \t]*$")
@@ -309,6 +311,13 @@ def apply_context(text: str, candidates: list[Span], g: gz.Gazetteer) -> list[Sp
                 and last + 1 < len(w.items) and w.word(last + 1).lower() in DETERMINERS
                 and w.gap(last, last + 1).strip() == ""):
             continue  # a verb at the start of an instruction: "Mark the date"
+
+        if first < last and s.label is Label.NAME and w.word(first).lower() in GREETINGS:
+            # "Hi Sarah", "Thanks Priya": the greeting is not part of the name.
+            s = _note(s, f'"{w.word(first)}" is a greeting, not part of the name', start=w.items[first + 1][0])
+            first += 1
+            if first == last and first in tools:
+                continue
 
         if (first < last and s.label is Label.NAME and starts_sentence
                 and w.word(first).lower() in IMPERATIVE_VERBS):
