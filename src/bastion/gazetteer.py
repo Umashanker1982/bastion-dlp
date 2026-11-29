@@ -102,6 +102,7 @@ class Gazetteer:
     tech_terms: frozenset[str] = frozenset()      # lower case (curated + Linguist)
     name_collisions: frozenset[str] = frozenset()  # safe words that are also names
     tech_collisions: frozenset[str] = frozenset()  # tech words that are also names (Jenkins, Kafka)
+    regions: frozenset[str] = frozenset()  # countries, continents, states: never an address alone
     # Entries safe to match in lower case ("rahul", "hyderabad", "infosys"), by kind.
     lowercase: dict[str, frozenset[str]] = field(default_factory=dict)
 
@@ -224,12 +225,16 @@ def load(data_dir: Path = DATA_DIR) -> Gazetteer:
     # Never in lower case: anything that is also a safe word ("python", "spark", "kafka").
     for kind in lowercase:
         lowercase[kind] -= job_titles | business_terms | tech_terms | collisions
+    regions = _read_phrases(data_dir / "regions.txt")
+    lowercase["place"] -= regions
 
     max_words = max((k.count(" ") + 1 for k in places.entries), default=1)
     max_company = max((k.count(" ") + 1 for k in companies.entries), default=1)
-    return Gazetteer(first, last, places, min(max_words, 4), companies, min(max_company, 6),
-                     job_titles, business_terms, tech_terms, collisions, tech_collisions,
-                     {k: frozenset(v) for k, v in lowercase.items()})
+    return Gazetteer(first, last, places, min(max_words, 4), companies=companies,
+                     max_company_words=min(max_company, 6), job_titles=job_titles,
+                     business_terms=business_terms, tech_terms=tech_terms, name_collisions=collisions,
+                     tech_collisions=tech_collisions, regions=regions,
+                     lowercase={k: frozenset(v) for k, v in lowercase.items()})
 
 
 # ----------------------------------------------------------------------------- fast start-up cache
@@ -241,7 +246,7 @@ def load(data_dir: Path = DATA_DIR) -> Gazetteer:
 # lists, so the cache can only make start-up faster, never break it.
 # Set BASTION_NO_CACHE=1 to switch it off.
 
-CACHE_FORMAT = 3
+CACHE_FORMAT = 4
 
 
 def cache_dir() -> Path:

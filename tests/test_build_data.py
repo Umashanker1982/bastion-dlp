@@ -121,6 +121,9 @@ def test_parse_geonames_postal_marks_urban_districts(tmp_path):
     ("JPMORGAN CHASE & CO", "Jpmorgan Chase"),
     ("Infosys Ltd", "Infosys"),
     ("3M CO", None),                     # too short to look up safely
+    ("BANK OF AMERICA CORP /DE/", "Bank of America"),   # state of incorporation stripped
+    ("WELLS FARGO & COMPANY/MN", "Wells Fargo"),
+    ("AIB Group plc/ADR", "Aib"),
     ("X", None),
 ])
 def test_normalize_company(title, expected):

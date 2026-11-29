@@ -140,3 +140,17 @@ His corporate card [[4111 1111 1111 1111|SENSITIVE_INFO]] and account number [[0
 Thanks [[Priya|NAME]], her CTC is [[18 LPA|SENSITIVE_INFO]] and the hike is [[Rs. 2,50,000 per annum|SENSITIVE_INFO]].
 We grabbed coffee for $5 and the parking was $12.
 The order number is 123-456-7890 and the meeting room seats 1200 people.
+
+## phase 10: mistake classes seen before (new sentences, not the test ones)
+[[Rohit Mehta|NAME]] will brief [[Cognizant|CLIENT_NAME]] on the new timeline next week.
+The kickoff with [[Infosys|CLIENT_NAME]] is set for Monday morning.
+[[Vikas|NAME]] fixed the login bug before the release.
+[[Swati|NAME]] is reviewing the integration tests with [[Kevin Hart|NAME]].
+Try Insomnia to check the response headers before the demo.
+The Kafka operator was upgraded on the shared cluster.
+Courier the contract to [[H.No. 12-3-45, Ameerpet, Hyderabad|ADDRESS]].
+She moved from [[bank of america|CLIENT_NAME]] to [[instagram|CLIENT_NAME]] last year.
+Our partners in America and Canada will join the call.
+the vendor is based in america but the team sits in [[pune|ADDRESS]]
+Our sales team works from [[Paris|ADDRESS]] and [[Madrid|ADDRESS]] this quarter.
+The auditors flew from [[London|ADDRESS]] and [[Austin|ADDRESS]] for the review.

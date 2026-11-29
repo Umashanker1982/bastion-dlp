@@ -95,3 +95,45 @@ Ola
 Byju's
 Freshworks
 Zoho
+# Consumer and technology brands people name in chat (often in lower case)
+Facebook
+Instagram
+WhatsApp
+YouTube
+LinkedIn
+Netflix
+Spotify
+TikTok
+Snapchat
+Pinterest
+Reddit
+Dropbox
+Shopify
+Twilio
+Okta
+Cloudflare
+Palantir
+Accenture
+Bank of America
+Wells Fargo
+American Express
+Capital One
+Charles Schwab
+Fidelity Investments
+Mastercard
+Visa Inc
+Walmart Labs
+Booking.com
+Expedia
+Airtel
+Myntra
+Nykaa
+PhonePe
+Razorpay
+Meesho
+CRED
+Dream11
+Ola Electric
+Tata Group
+Mahindra Group
+Infosys BPM

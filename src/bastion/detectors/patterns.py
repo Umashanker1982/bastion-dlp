@@ -366,7 +366,7 @@ RULES: tuple[Rule, ...] = (
     Rule("pattern.us_street", Label.ADDRESS, US_STREET_RE, 0.9,
          "Street number + name + street type (Ave, St, Terrace...)", refine=_refine_drop_full_stop),
     Rule("pattern.indian_address", Label.ADDRESS, INDIAN_ADDRESS_RE, 0.9,
-         "Indian address marker (Plot, Flat, H.No...) + locality"),
+         "Indian address marker (Plot, Flat, H.No...) + locality", refine=_refine_drop_full_stop),
     Rule("pattern.building", Label.ADDRESS, BUILDING_RE, 0.7,
          "Name ending in a building word (Tower, Tech Park, Plaza...)", refine=_refine_building),
     Rule("pattern.org_suffix", Label.CLIENT_NAME, ORG_RE, 0.8,

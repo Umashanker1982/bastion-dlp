@@ -1,6 +1,6 @@
 {
   "pipeline": "v2 (DuckDB + Parquet)",
-  "built_at": "2026-11-29T18:59:56+00:00",
+  "built_at": "2026-11-29T20:05:28+00:00",
   "thresholds": {
     "drop_zipf": 6.0,
     "clear_zipf": 4.0,
@@ -80,14 +80,14 @@
       "licence": "Public domain (US Government work)",
       "url": "https://www.sec.gov/files/company_tickers.json",
       "enabled": true,
-      "rows_read": 9138
+      "rows_read": 9976
     },
     "wikidata_india_companies": {
       "letter": "B",
       "licence": "CC0 1.0 (Wikidata)",
       "url": "https://query.wikidata.org/sparql",
       "enabled": true,
-      "rows_read": 2309
+      "rows_read": 2310
     },
     "onet": {
       "letter": "O",
@@ -113,8 +113,8 @@
   },
   "outputs": {
     "names_first": {
-      "total": 93023,
-      "clear": 91576,
+      "total": 93031,
+      "clear": 91584,
       "ambiguous": 1447
     },
     "names_last": {
@@ -128,9 +128,9 @@
       "ambiguous": 111990
     },
     "companies": {
-      "total": 9410,
-      "clear": 8351,
-      "ambiguous": 1059
+      "total": 9920,
+      "clear": 8792,
+      "ambiguous": 1128
     },
     "job_titles": {
       "total": 47278
@@ -139,7 +139,7 @@
       "total": 846
     },
     "lowercase_safe": {
-      "total": 278932
+      "total": 279882
     }
   }
 }

@@ -1,36 +1,36 @@
 {
-  "version": "0.6.0",
+  "version": "0.11.0",
   "sets": [
     {
       "set": "dev",
-      "examples": 106,
+      "examples": 135,
       "strict": {
         "all": {
-          "tp": 93,
-          "fp": 4,
+          "tp": 148,
+          "fp": 3,
           "fn": 0,
-          "precision": 0.9588,
+          "precision": 0.9801,
           "recall": 1.0,
-          "f1": 0.9789
+          "f1": 0.99
         },
         "ADDRESS": {
-          "tp": 20,
-          "fp": 1,
+          "tp": 32,
+          "fp": 0,
           "fn": 0,
-          "precision": 0.9524,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.9756
+          "f1": 1.0
         },
         "CLIENT_NAME": {
-          "tp": 17,
+          "tp": 29,
           "fp": 1,
           "fn": 0,
-          "precision": 0.9444,
+          "precision": 0.9667,
           "recall": 1.0,
-          "f1": 0.9714
+          "f1": 0.9831
         },
         "COMPANY_INFO": {
-          "tp": 11,
+          "tp": 16,
           "fp": 0,
           "fn": 0,
           "precision": 1.0,
@@ -38,7 +38,7 @@
           "f1": 1.0
         },
         "DOB": {
-          "tp": 5,
+          "tp": 7,
           "fp": 0,
           "fn": 0,
           "precision": 1.0,
@@ -46,15 +46,15 @@
           "f1": 1.0
         },
         "NAME": {
-          "tp": 34,
+          "tp": 48,
           "fp": 2,
           "fn": 0,
-          "precision": 0.9444,
+          "precision": 0.96,
           "recall": 1.0,
-          "f1": 0.9714
+          "f1": 0.9796
         },
         "SENSITIVE_INFO": {
-          "tp": 6,
+          "tp": 16,
           "fp": 0,
           "fn": 0,
           "precision": 1.0,
@@ -64,31 +64,31 @@
       },
       "lenient": {
         "all": {
-          "tp": 93,
-          "fp": 4,
+          "tp": 148,
+          "fp": 3,
           "fn": 0,
-          "precision": 0.9588,
+          "precision": 0.9801,
           "recall": 1.0,
-          "f1": 0.9789
+          "f1": 0.99
         },
         "ADDRESS": {
-          "tp": 20,
-          "fp": 1,
+          "tp": 32,
+          "fp": 0,
           "fn": 0,
-          "precision": 0.9524,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.9756
+          "f1": 1.0
         },
         "CLIENT_NAME": {
-          "tp": 17,
+          "tp": 29,
           "fp": 1,
           "fn": 0,
-          "precision": 0.9444,
+          "precision": 0.9667,
           "recall": 1.0,
-          "f1": 0.9714
+          "f1": 0.9831
         },
         "COMPANY_INFO": {
-          "tp": 11,
+          "tp": 16,
           "fp": 0,
           "fn": 0,
           "precision": 1.0,
@@ -96,7 +96,7 @@
           "f1": 1.0
         },
         "DOB": {
-          "tp": 5,
+          "tp": 7,
           "fp": 0,
           "fn": 0,
           "precision": 1.0,
@@ -104,15 +104,15 @@
           "f1": 1.0
         },
         "NAME": {
-          "tp": 34,
+          "tp": 48,
           "fp": 2,
           "fn": 0,
-          "precision": 0.9444,
+          "precision": 0.96,
           "recall": 1.0,
-          "f1": 0.9714
+          "f1": 0.9796
         },
         "SENSITIVE_INFO": {
-          "tp": 6,
+          "tp": 16,
           "fp": 0,
           "fn": 0,
           "precision": 1.0,
@@ -121,22 +121,13 @@
         }
       },
       "leak_rate": 0.0,
-      "sensitive_chars": 1168,
+      "sensitive_chars": 1767,
       "leaked_chars": 0,
-      "exact_sentences": 102,
-      "trap_sentences": 42,
-      "trap_false_alarms": 3,
-      "elapsed_ms": 161.96,
+      "exact_sentences": 132,
+      "trap_sentences": 50,
+      "trap_false_alarms": 2,
+      "elapsed_ms": 451.26,
       "errors": [
-        {
-          "line": 25,
-          "category": "meetings and email",
-          "text": "The offsite will be in Goa this year.",
-          "missed": [],
-          "extra": [
-            "Goa [ADDRESS]"
-          ]
-        },
         {
           "line": 44,
           "category": "engineering",
@@ -171,28 +162,28 @@
       "examples": 86,
       "strict": {
         "all": {
-          "tp": 74,
-          "fp": 7,
-          "fn": 4,
-          "precision": 0.9136,
-          "recall": 0.9487,
-          "f1": 0.9308
+          "tp": 78,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9873,
+          "recall": 1.0,
+          "f1": 0.9936
         },
         "ADDRESS": {
-          "tp": 15,
-          "fp": 4,
-          "fn": 1,
-          "precision": 0.7895,
-          "recall": 0.9375,
-          "f1": 0.8571
-        },
-        "CLIENT_NAME": {
           "tp": 16,
           "fp": 0,
-          "fn": 1,
+          "fn": 0,
           "precision": 1.0,
-          "recall": 0.9412,
-          "f1": 0.9697
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CLIENT_NAME": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
         },
         "COMPANY_INFO": {
           "tp": 7,
@@ -211,12 +202,12 @@
           "f1": 1.0
         },
         "NAME": {
-          "tp": 27,
-          "fp": 3,
-          "fn": 2,
-          "precision": 0.9,
-          "recall": 0.931,
-          "f1": 0.9153
+          "tp": 29,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9667,
+          "recall": 1.0,
+          "f1": 0.9831
         },
         "SENSITIVE_INFO": {
           "tp": 5,
@@ -229,28 +220,28 @@
       },
       "lenient": {
         "all": {
-          "tp": 75,
-          "fp": 6,
-          "fn": 3,
-          "precision": 0.9259,
-          "recall": 0.9615,
-          "f1": 0.9434
+          "tp": 78,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9873,
+          "recall": 1.0,
+          "f1": 0.9936
         },
         "ADDRESS": {
           "tp": 16,
-          "fp": 3,
+          "fp": 0,
           "fn": 0,
-          "precision": 0.8421,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.9143
+          "f1": 1.0
         },
         "CLIENT_NAME": {
-          "tp": 16,
+          "tp": 17,
           "fp": 0,
-          "fn": 1,
+          "fn": 0,
           "precision": 1.0,
-          "recall": 0.9412,
-          "f1": 0.9697
+          "recall": 1.0,
+          "f1": 1.0
         },
         "COMPANY_INFO": {
           "tp": 7,
@@ -269,12 +260,12 @@
           "f1": 1.0
         },
         "NAME": {
-          "tp": 27,
-          "fp": 3,
-          "fn": 2,
-          "precision": 0.9,
-          "recall": 0.931,
-          "f1": 0.9153
+          "tp": 29,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9667,
+          "recall": 1.0,
+          "f1": 0.9831
         },
         "SENSITIVE_INFO": {
           "tp": 5,
@@ -288,77 +279,162 @@
       "leak_rate": 0.0,
       "sensitive_chars": 846,
       "leaked_chars": 0,
-      "exact_sentences": 79,
+      "exact_sentences": 85,
       "trap_sentences": 28,
-      "trap_false_alarms": 2,
-      "elapsed_ms": 129.65,
+      "trap_false_alarms": 1,
+      "elapsed_ms": 268.21,
       "errors": [
-        {
-          "line": 5,
-          "category": "meetings and email",
-          "text": "Deepika Nair will present the migration plan to Capgemini on Wednesday.",
-          "missed": [
-            "Capgemini [CLIENT_NAME]"
-          ],
-          "extra": [
-            "Capgemini [ADDRESS]"
-          ]
-        },
-        {
-          "line": 23,
-          "category": "engineering",
-          "text": "Tejas merged the hotfix for the login bug into the release branch.",
-          "missed": [
-            "Tejas [NAME]"
-          ],
-          "extra": [
-            "Tejas [ADDRESS]"
-          ]
-        },
-        {
-          "line": 32,
-          "category": "engineering",
-          "text": "Divya is pairing with Mark Thompson on the React Native app.",
-          "missed": [
-            "Divya [NAME]"
-          ],
-          "extra": [
-            "Divya [ADDRESS]"
-          ]
-        },
-        {
-          "line": 33,
-          "category": "engineering",
-          "text": "Use Postman to test the new GraphQL endpoint before the demo.",
-          "missed": [],
-          "extra": [
-            "Use Postman [NAME]"
-          ]
-        },
-        {
-          "line": 37,
-          "category": "engineering",
-          "text": "Harsha Vardhan wrote the Helm chart for the Spark operator.",
-          "missed": [],
-          "extra": [
-            "Spark [NAME]"
-          ]
-        },
-        {
-          "line": 45,
-          "category": "addresses",
-          "text": "Deliver the servers to H.No. 8-2-293, Banjara Hills, Hyderabad.",
-          "missed": [
-            "H.No. 8-2-293, Banjara Hills, Hyderabad [ADDRESS]"
-          ],
-          "extra": [
-            "H.No. 8-2-293, Banjara Hills, Hyderabad. [ADDRESS]"
-          ]
-        },
         {
           "line": 89,
           "category": "traps (nothing to redact)",
           "text": "Grace will be given for late submissions this week.",
+          "missed": [],
+          "extra": [
+            "Grace [NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "test2",
+      "examples": 53,
+      "strict": {
+        "all": {
+          "tp": 54,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9643,
+          "recall": 1.0,
+          "f1": 0.9818
+        },
+        "ADDRESS": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CLIENT_NAME": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524
+        },
+        "COMPANY_INFO": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAME": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        },
+        "SENSITIVE_INFO": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "lenient": {
+        "all": {
+          "tp": 54,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9643,
+          "recall": 1.0,
+          "f1": 0.9818
+        },
+        "ADDRESS": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CLIENT_NAME": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524
+        },
+        "COMPANY_INFO": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAME": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        },
+        "SENSITIVE_INFO": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "leak_rate": 0.0,
+      "sensitive_chars": 592,
+      "leaked_chars": 0,
+      "exact_sentences": 51,
+      "trap_sentences": 19,
+      "trap_false_alarms": 2,
+      "elapsed_ms": 161.79,
+      "errors": [
+        {
+          "line": 25,
+          "category": "engineering",
+          "text": "Use Postman to replay the failing request against the staging API.",
+          "missed": [],
+          "extra": [
+            "API [CLIENT_NAME]"
+          ]
+        },
+        {
+          "line": 61,
+          "category": "traps (nothing to redact)",
+          "text": "Grace periods apply to late invoices.",
           "missed": [],
           "extra": [
             "Grace [NAME]"

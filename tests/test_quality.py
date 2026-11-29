@@ -18,6 +18,7 @@ BUDGETS = {
     #        strict F1  leak rate  trap false alarms
     "dev":  (0.95,      0.01,      3),
     "test": (0.88,      0.02,      4),
+    "test2": (0.90,     0.03,      3),
 }
 
 
@@ -26,7 +27,7 @@ def engine():
     return default_engine()
 
 
-@pytest.mark.parametrize("name", ["dev", "test"])
+@pytest.mark.parametrize("name", ["dev", "test", "test2"])
 def test_accuracy_budget(engine, name):
     min_f1, max_leak, max_false_alarms = BUDGETS[name]
     rep = evaluate(engine, load_set(EVAL / f"{name}.txt"), name)

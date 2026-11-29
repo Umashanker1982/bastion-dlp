@@ -1,6 +1,6 @@
 [project]
 name = "bastion-dlp"
-version = "0.10.0"
+version = "0.11.0"
 description = "Bastion: Offline PII & DLP Scrubber. Redacts names, addresses, clients and project secrets without an LLM, fully offline."
 readme = "README.md"
 license = "MIT"
@@ -30,6 +30,9 @@ build = [
     "openpyxl>=3.1.5",
     "pyarrow>=26.0.1",
     "wordfreq>=3.1",
+]
+research = [
+    "presidio-analyzer>=2.2",
 ]
 
 [tool.uv]

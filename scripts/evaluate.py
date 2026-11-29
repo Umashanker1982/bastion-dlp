@@ -24,14 +24,14 @@ RESULTS = ROOT / "docs" / "results"
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--set", choices=["dev", "test", "all"], default="dev")
+    ap.add_argument("--set", choices=["dev", "test", "test2", "all"], default="dev")
     ap.add_argument("--save", action="store_true", help="write docs/results/accuracy.{md,json}")
     ap.add_argument("--quiet", action="store_true", help="do not list individual mistakes")
     a = ap.parse_args()
 
     engine = default_engine()
     engine.run("warm up")
-    names = ["dev", "test"] if a.set == "all" else [a.set]
+    names = ["dev", "test", "test2"] if a.set == "all" else [a.set]
     reports = [evaluate(engine, load_set(EVAL / f"{n}.txt"), n) for n in names]
 
     for rep in reports:
@@ -46,8 +46,11 @@ def main() -> int:
         RESULTS.mkdir(parents=True, exist_ok=True)
         md = [f"# Accuracy (Bastion {__version__})", "",
               "Measured by `uv run python scripts/evaluate.py --set all --save` on the hand-labelled",
-              "sets in `eval/` (see `eval/README.md` for the labelling policy). The **test** set was",
-              "written before Bastion was run on it and is never used to tune rules.", ""]
+              "sets in `eval/` (see `eval/README.md` for the labelling policy and history).",
+              "- **dev**: used to develop the rules.",
+              "- **test**: written before Bastion was run on it; first scored in v0.6 (93.7% strict F1),",
+              "  its mistakes were later fixed through new dev examples, so it is now *seen*.",
+              "- **test2**: blind set written before the phase 10 changes and never used for tuning.", ""]
         md += [to_markdown(r) + "\n" for r in reports]
         (RESULTS / "accuracy.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
         (RESULTS / "accuracy.json").write_text(

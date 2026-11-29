@@ -4,6 +4,7 @@ Hand-labelled sentences used to measure Bastion's accuracy.
 
 | File | Purpose | Rule |
 |---|---|---|
+| `test2.txt` | Blind test set 2 | Written on 2026-11-29 before the phase 10 changes; scored once, reported as-is. Two items (lower-case "bank of america", "facebook") were known from hand testing, so they are not truly blind. |
 | `dev.txt` | Development set | Mistakes on it may be studied and used to improve Bastion. |
 | `test.txt` | Held-out test set | Written before Bastion was run on it. Scored once per release and reported as-is; **never** used to tune rules. |
 
@@ -42,3 +43,4 @@ Labels: `NAME`, `ADDRESS`, `CLIENT_NAME`, `COMPANY_INFO`, `DOB`, `SENSITIVE_INFO
 |---|---|---|
 | 2026-11-29 | dev | Goa is a state, not an address; "our Chennai team": Chennai is a city (address); "221B Baker Street, London" is one address. |
 | 2026-11-29 | test | "our Austin office": Austin is a city (address); "10 Downing Street, London" is one address. Corrected after the first scoring run, before any rule change. |
+| 2026-11-29 | test2 | After its single scoring run: "The Pune office", "Our Dallas team": a city is an address (same policy slip as "our Austin office" in test). Scores before and after this correction are both reported in docs/RESEARCH.md. |

@@ -1,0 +1,68 @@
+# Bastion blind test set 2. Written on 2026-11-29 BEFORE the phase 10 changes and before
+# Bastion was run on it. Scored once at the end of phase 10 and reported as-is.
+# NEVER tune rules on these sentences.
+
+## meetings and email
+[[Anirudh Bhat|NAME]] will walk [[Natalie Brooks|NAME]] through the renewal terms on Thursday.
+Please cc [[Rekha Pillai|NAME]] on the escalation to [[Accenture|CLIENT_NAME]].
+[[Gopal Krishnan|NAME]] confirmed that [[Wipro|CLIENT_NAME]] will send the revised SOW tomorrow.
+[[Megan O'Brien|NAME]] is the new account lead for [[Pfizer|CLIENT_NAME]].
+Thanks [[Hemant|NAME]], the vendor review is complete.
+The quarterly review with [[Citibank|CLIENT_NAME]] moved to the second week of January.
+Please ask Ms. [[Desai|NAME]] to approve the travel request.
+[[Yusuf Ali|NAME]] and [[Chloe Martin|NAME]] are presenting at the Town Hall.
+Our Delivery Manager will share the status report after the Steering Committee.
+[[Raghav|NAME]] from [[HCL Technologies|CLIENT_NAME]] asked for the latest dashboards.
+
+## engineering
+[[Pranav|NAME]] rolled back the release on [[prod-web-04|COMPANY_INFO]] after the error rate spiked.
+The [[Vega v5|COMPANY_INFO]] migration needs a new Terraform module for the VPC.
+[[Project Kestrel|COMPANY_INFO]] will move its event bus to Apache Kafka next sprint.
+We run Jenkins, Docker and Grafana on the shared cluster.
+[[Shalini|NAME]] added Prometheus alerts for the checkout service.
+Please open a ticket in Jira before touching [[db-uat-02|COMPANY_INFO]].
+The postmortem for the outage is linked from [[wiki.acme.corp/kestrel|COMPANY_INFO]].
+Use Postman to replay the failing request against the staging API.
+[[Daniel Reyes|NAME]] owns the Helm charts for the Spark cluster.
+The Blue-Green Deployment finished in under ten minutes.
+
+## addresses
+Ship the badges to [[1200 Market St, San Francisco, CA 94102|ADDRESS]].
+The [[Pune|ADDRESS]] office has moved to [[Plot 7, Hinjewadi, Pune - 411057|ADDRESS]].
+[[Kiran|NAME]] lives near [[Koramangala|ADDRESS]] in [[Bengaluru|ADDRESS]].
+Our [[Dallas|ADDRESS]] team works from [[2100 Ross Ave, Dallas, TX 75201|ADDRESS]].
+We are hiring in [[Hyderabad|ADDRESS]], [[Chennai|ADDRESS]] and [[Noida|ADDRESS]].
+The training will be held in [[Seattle|ADDRESS]] next month.
+Our India and UK teams will join remotely.
+
+## hr, money and ID numbers
+[[Ritu Agarwal|NAME]] was born on [[2 February 1993|DOB]].
+Her offer is [[$128,000|SENSITIVE_INFO]] base with a [[$15,000|SENSITIVE_INFO]] joining bonus.
+His CTC was revised to [[24 LPA|SENSITIVE_INFO]] after the appraisal.
+The SSN on the form is [[219-09-9999|SENSITIVE_INFO]].
+Please call [[(206) 555-0187|SENSITIVE_INFO]] to confirm the interview slot.
+Send the payslip to [[ritu.a@zentrix.in|SENSITIVE_INFO]] by Friday.
+The [[$3.5 million|COMPANY_INFO]] contract with [[Northstar Logistics LLC|CLIENT_NAME]] was signed today.
+We grabbed lunch for $18 after the workshop.
+The ticket number is 512-555-0101 in ServiceNow.
+
+## lower case chat
+fyi [[karthik reddy|NAME]] from [[infosys|CLIENT_NAME]] will join the call
+[[neha|NAME]] moved from [[mumbai|ADDRESS]] to [[gurugram|ADDRESS]] last week
+the deal with [[bluewave analytics pvt ltd|CLIENT_NAME]] is closed
+pls send the invoice to [[accounts@bluewave.in|SENSITIVE_INFO]]
+he joined [[bank of america|CLIENT_NAME]] after leaving [[facebook|CLIENT_NAME]]
+mark the release date and review the plan with the team
+we use slack and jira for the sprint board
+
+## traps (nothing to redact)
+The Product Owner will demo the feature at the Sprint Review.
+Monday is a holiday, so the standup moves to Tuesday.
+Grace periods apply to late invoices.
+Please review the Pull Request before the Code Freeze.
+Our Customer Success team is in the Main Conference Room.
+The Engineering Manager approved the Change Request.
+Will the Rate Limiter handle the traffic spike?
+Summer interns start in June.
+The Help Desk closed 90 tickets.
+Read Section 4.2 of the Runbook.

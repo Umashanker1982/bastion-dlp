@@ -1,0 +1,513 @@
+# Countries, continents, regions and states: never an address on their own ("our India team").
+# Countries from ISO 3166-1 (via pycountry, LGPL; the names are facts), plus common short forms,
+# regions, US states and Indian states. New York and Washington are left out: they are also cities.
+# City-states (Singapore, Monaco, Luxembourg, Kuwait, ...) are left out: they are also cities.
+APAC
+ASEAN
+Afghanistan
+Africa
+Albania
+Algeria
+America
+American Samoa
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Arab Republic of Egypt
+Argentina
+Argentine Republic
+Armenia
+Aruba
+Asia
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivarian Republic of Venezuela
+Bolivia
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+Britain
+British Indian Ocean Territory
+British Virgin Islands
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Burundi
+Cabo Verde
+Cambodia
+Cameroon
+Canada
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Colombia
+Commonwealth of Dominica
+Commonwealth of the Bahamas
+Commonwealth of the Northern Mariana Islands
+Comoros
+Congo
+Cook Islands
+Costa Rica
+Croatia
+Cuba
+Curaçao
+Cyprus
+Czech Republic
+Czechia
+Côte d'Ivoire
+Democratic People's Republic of Korea
+Democratic Republic of Sao Tome and Principe
+Democratic Republic of Timor-Leste
+Democratic Socialist Republic of Sri Lanka
+Denmark
+Dominica
+Dominican Republic
+EMEA
+EU
+Eastern Republic of Uruguay
+Ecuador
+Egypt
+El Salvador
+England
+Equatorial Guinea
+Eritrea
+Estonia
+Eswatini
+Ethiopia
+Europe
+European Union
+Faroe Islands
+Federal Democratic Republic of Ethiopia
+Federal Democratic Republic of Nepal
+Federal Republic of Germany
+Federal Republic of Nigeria
+Federal Republic of Somalia
+Federated States of Micronesia
+Federative Republic of Brazil
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Republic
+French Southern Territories
+GCC
+Gabon
+Gabonese Republic
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Grand Duchy of Luxembourg
+Great Britain
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guernsey
+Guinea
+Guinea-Bissau
+Gulf
+Guyana
+Haiti
+Hashemite Kingdom of Jordan
+Heard Island and McDonald Islands
+Hellenic Republic
+Holland
+Honduras
+Hong Kong
+Hong Kong Special Administrative Region of China
+Hungary
+Iceland
+Independent State of Papua New Guinea
+Independent State of Samoa
+India
+Indonesia
+Iran
+Iraq
+Ireland
+Islamic Republic of Afghanistan
+Islamic Republic of Iran
+Islamic Republic of Mauritania
+Islamic Republic of Pakistan
+Isle of Man
+Israel
+Italian Republic
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kingdom of Bahrain
+Kingdom of Belgium
+Kingdom of Bhutan
+Kingdom of Cambodia
+Kingdom of Denmark
+Kingdom of Eswatini
+Kingdom of Lesotho
+Kingdom of Morocco
+Kingdom of Norway
+Kingdom of Saudi Arabia
+Kingdom of Spain
+Kingdom of Sweden
+Kingdom of Thailand
+Kingdom of Tonga
+Kingdom of the Netherlands
+Kiribati
+Korea
+Kyrgyz Republic
+Kyrgyzstan
+LATAM
+Lao People's Democratic Republic
+Laos
+Latin America
+Latvia
+Lebanese Republic
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Macao
+Macao Special Administrative Region of China
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Middle East
+Moldova
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+North America
+North Korea
+North Macedonia
+Northern Ireland
+Northern Mariana Islands
+Norway
+Oceania
+Oman
+Pakistan
+Palau
+Papua New Guinea
+Paraguay
+People's Democratic Republic of Algeria
+People's Republic of Bangladesh
+People's Republic of China
+Peru
+Philippines
+Pitcairn
+Plurinational State of Bolivia
+Poland
+Portugal
+Portuguese Republic
+Principality of Andorra
+Principality of Liechtenstein
+Principality of Monaco
+Puerto Rico
+Qatar
+Republic of Albania
+Republic of Angola
+Republic of Armenia
+Republic of Austria
+Republic of Azerbaijan
+Republic of Belarus
+Republic of Benin
+Republic of Bosnia and Herzegovina
+Republic of Botswana
+Republic of Bulgaria
+Republic of Burundi
+Republic of Cabo Verde
+Republic of Cameroon
+Republic of Chad
+Republic of Chile
+Republic of Colombia
+Republic of Costa Rica
+Republic of Croatia
+Republic of Cuba
+Republic of Cyprus
+Republic of Côte d'Ivoire
+Republic of Djibouti
+Republic of Ecuador
+Republic of El Salvador
+Republic of Equatorial Guinea
+Republic of Estonia
+Republic of Fiji
+Republic of Finland
+Republic of Ghana
+Republic of Guatemala
+Republic of Guinea
+Republic of Guinea-Bissau
+Republic of Guyana
+Republic of Haiti
+Republic of Honduras
+Republic of Iceland
+Republic of India
+Republic of Indonesia
+Republic of Iraq
+Republic of Kazakhstan
+Republic of Kenya
+Republic of Kiribati
+Republic of Latvia
+Republic of Liberia
+Republic of Lithuania
+Republic of Madagascar
+Republic of Malawi
+Republic of Maldives
+Republic of Mali
+Republic of Malta
+Republic of Mauritius
+Republic of Moldova
+Republic of Mozambique
+Republic of Myanmar
+Republic of Namibia
+Republic of Nauru
+Republic of Nicaragua
+Republic of North Macedonia
+Republic of Palau
+Republic of Panama
+Republic of Paraguay
+Republic of Peru
+Republic of Poland
+Republic of San Marino
+Republic of Senegal
+Republic of Serbia
+Republic of Seychelles
+Republic of Sierra Leone
+Republic of Singapore
+Republic of Slovenia
+Republic of South Africa
+Republic of South Sudan
+Republic of Suriname
+Republic of Tajikistan
+Republic of Trinidad and Tobago
+Republic of Tunisia
+Republic of Türkiye
+Republic of Uganda
+Republic of Uzbekistan
+Republic of Vanuatu
+Republic of Yemen
+Republic of Zambia
+Republic of Zimbabwe
+Republic of the Congo
+Republic of the Gambia
+Republic of the Marshall Islands
+Republic of the Niger
+Republic of the Philippines
+Republic of the Sudan
+Romania
+Russia
+Russian Federation
+Rwanda
+Rwandese Republic
+Réunion
+Saint Barthélemy
+Saint Kitts and Nevis
+Saint Lucia
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+Sao Tome and Principe
+Saudi Arabia
+Scandinavia
+Scotland
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Slovak Republic
+Slovakia
+Slovenia
+Socialist Republic of Viet Nam
+Solomon Islands
+Somalia
+South Africa
+South America
+South Georgia and the South Sandwich Islands
+South Korea
+South Sudan
+Spain
+Sri Lanka
+State of Israel
+State of Kuwait
+State of Qatar
+Sudan
+Sultanate of Oman
+Suriname
+Svalbard and Jan Mayen
+Sweden
+Swiss Confederation
+Switzerland
+Syria
+Syrian Arab Republic
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Togolese Republic
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Türkiye
+U.K.
+U.S.
+U.S.A.
+UAE
+UK
+US
+USA
+Uganda
+Ukraine
+Union of the Comoros
+United Arab Emirates
+United Kingdom
+United Kingdom of Great Britain and Northern Ireland
+United Mexican States
+United Republic of Tanzania
+United States
+United States Minor Outlying Islands
+United States of America
+Uruguay
+Uzbekistan
+Vanuatu
+Venezuela
+Viet Nam
+Vietnam
+Virgin Islands of the United States
+Wales
+Wallis and Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+the Americas
+the State of Eritrea
+the State of Palestine
+Åland Islands
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+Delaware
+Florida
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+North Carolina
+North Dakota
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+Vermont
+Virginia
+Washington State
+West Virginia
+Wisconsin
+Wyoming
+Andhra Pradesh
+Arunachal Pradesh
+Assam
+Bihar
+Chhattisgarh
+Goa
+Gujarat
+Haryana
+Himachal Pradesh
+Jammu and Kashmir
+Jharkhand
+Karnataka
+Kerala
+Ladakh
+Madhya Pradesh
+Maharashtra
+Manipur
+Meghalaya
+Mizoram
+Nagaland
+Odisha
+Punjab
+Rajasthan
+Sikkim
+Tamil Nadu
+Telangana
+Tripura
+Uttar Pradesh
+Uttarakhand
+West Bengal

@@ -347,15 +347,20 @@ def parse_geonames_postal(path: Path) -> dict[str, bool]:
 
 def normalize_company(title: str) -> str | None:
     """'MICROSOFT CORP' -> 'Microsoft'; 'Meta Platforms, Inc.' -> 'Meta Platforms'."""
-    t = title.strip()
+    # "BANK OF AMERICA CORP /DE/", "WELLS FARGO & COMPANY/MN", "AIB Group plc/ADR": the SEC adds the
+    # state of incorporation or listing type. Before this was stripped, 567 companies were lost.
+    t = re.sub(r"(?:\s*/[A-Za-z]{2,4}/?)+\s*$", "", title.strip())
     for _ in range(4):  # strip stacked suffixes: "Holdings, Inc."
         new = COMPANY_SUFFIX_RE.sub("", t).strip(" ,.&")
         if new == t:
             break
         t = new
     if t.isupper() or t.islower():
-        t = " ".join(w if len(w) <= 3 and w.isupper() and w.isalpha() and len(t.split()) > 1 else w.capitalize()
-                     for w in t.split())
+        small = {"of", "and", "the", "for", "de", "la", "du", "da", "del", "in", "on", "at", "&"}
+        t = " ".join(w.lower() if w.lower() in small and i > 0
+                     else w if len(w) <= 3 and w.isupper() and w.isalpha() and len(t.split()) > 1
+                     else w.capitalize()
+                     for i, w in enumerate(t.split()))
     t = re.sub(r"\s+", " ", t)
     if len(t) < 3 or not re.match(r"^[A-Za-z][A-Za-z0-9&.'\- ]+$", t) or t.count(" ") > 4:
         return None
@@ -591,10 +596,10 @@ def lowercase_safe(lists: dict, seeds: dict[str, set[str]], dictionary: set[str]
     for key in seeds["company"]:
         companies.setdefault(key, "clear")
     for key, cls in companies.items():
-        if cls != "clear" or len(key) < 4:
+        if len(key) < 4 or (cls != "clear" and " " not in key):
             continue
         z = _zipf(key)
-        if " " in key:
+        if " " in key:  # "bank of america": a common phrase only if every word is ordinary English
             ok = z < LC_COMPANY_PHRASE_ZIPF or (have_dict and not all(is_word(w) for w in key.split()))
         else:
             ok = not is_word(key) and (z < LC_COMPANY_ZIPF or have_dict)

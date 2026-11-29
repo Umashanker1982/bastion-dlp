@@ -59,6 +59,10 @@ TECH_NOUNS = {
     "hub", "registry", "daemon", "desktop", "engine", "cloud", "connector", "connectors", "bot", "bots",
     "webhook", "webhooks", "token", "tokens", "secret", "secrets", "key", "keys", "job's", "partition",
     "partitions", "cache", "index", "indexes", "notebook", "notebooks", "runner", "runners", "task", "tasks",
+    "operator", "operators", "chart", "charts", "controller", "controllers", "driver", "drivers", "executor",
+    "executors", "streaming", "sql", "ui", "shell", "session", "sessions", "worker", "workers", "master", "plugin's",
+    "pod", "pods", "deployment's", "provider", "providers", "module", "modules", "playbook", "playbooks", "collection",
+    "collections", "workflow", "workflows", "trigger", "triggers", "endpoint", "endpoints", "request", "requests",
 }
 # A tool name right after one of these is the tool ("we use Docker", "deploy via Helm").
 TECH_VERBS = {
@@ -73,7 +77,16 @@ TECH_VERBS = {
 TECH_PREPOSITIONS = {"on", "in", "into", "via", "over", "through"}  # not "to"/"from": "send it to Jenkins"
 # Verbs that start an instruction and are also first names ("Ping Rahul ...").
 IMPERATIVE_VERBS = {"ping", "message", "call", "email", "mail", "text", "ask", "tell", "cc", "dm",
-                    "remind", "invite", "thank", "meet", "contact", "page", "loop", "tag", "notify"}
+                    "remind", "invite", "thank", "meet", "contact", "page", "loop", "tag", "notify",
+                    "use", "try", "run", "open", "check", "install", "restart", "deploy", "update", "upgrade"}
+# "in Tejas" is a place; "Tejas merged the fix" is a person.
+# ("to" and "from" are left out: "send it to Priya", "Neha from Infosys".)
+PLACE_BEFORE = {"in", "at", "near", "around", "across", "visit", "visiting", "visited", "based", "office", "offices",
+                "branch", "city", "towards", "outside", "inside", "relocated", "relocating", "moved"}
+# A word that usually follows a person who is the subject: "Tejas merged", "Divya is pairing".
+SUBJECT_VERBS = {"is", "was", "will", "has", "had", "can", "could", "would", "should", "said", "says", "joined", "merged", "fixed", "asked", "sent", "wrote", "owns", "approved", "added", "pushed",
+                 "rolled", "shared", "presented", "reviewed", "confirmed", "called", "emailed", "replied", "agreed",
+                 "left", "leads", "led", "manages", "managed", "built", "deployed", "found", "raised", "reported"}
 # "Sales Group", "Finance Systems", "Platform Team": internal departments.
 DEPARTMENT_TAILS = {"group", "team", "teams", "systems", "services", "solutions", "department", "dept",
                     "division", "unit", "office", "ops", "operations", "org", "organisation",
@@ -296,36 +309,104 @@ def apply_context(text: str, candidates: list[Span], g: gz.Gazetteer) -> list[Sp
             out.append(s)
             continue
         first, last = idx
+        starts_sentence = _sentence_initial(text, s.start)
 
+        # 1. Trim words that are not part of a name: "Hi Sarah", "Ping Rahul", "Use Postman".
+        if first < last and s.label is Label.NAME and w.word(first).lower() in GREETINGS:
+            s = _note(s, f'"{w.word(first)}" is a greeting, not part of the name', start=w.items[first + 1][0])
+            first += 1
+        elif (first < last and s.label is Label.NAME and starts_sentence
+                and w.word(first).lower() in IMPERATIVE_VERBS):
+            s = _note(s, f'"{w.word(first)}" is an instruction, not part of the name', start=w.items[first + 1][0])
+            first += 1
+
+        # 2. A title makes it a person: "Mr. Jenkins", "Dr. Kafka".
         if first == last and _has_honorific(w, first):
             if s.label is not Label.NAME:
                 s = replace(s, label=Label.NAME)
             out.append(_note(s, f'after the title "{w.word(first - 1)}"', confidence=max(s.confidence, 0.9)))
             continue
 
-        if first == last and first in tools:
-            continue  # a tool here, not a person: "the Jenkins pipeline"
+        # 3. A tool here, not a person: "the Jenkins pipeline", "Use Postman".
+        if first == last and (first in tools or (
+                w.word(first).lower() in g.tech_collisions and first > 0
+                and w.word(first - 1).lower() in IMPERATIVE_VERBS | TECH_VERBS)):
+            continue
 
-        starts_sentence = _sentence_initial(text, s.start)
+        # 4. A verb at the start of an instruction: "Mark the date".
         if (first == last and s.label is Label.NAME and starts_sentence
                 and last + 1 < len(w.items) and w.word(last + 1).lower() in DETERMINERS
                 and w.gap(last, last + 1).strip() == ""):
-            continue  # a verb at the start of an instruction: "Mark the date"
-
-        if first < last and s.label is Label.NAME and w.word(first).lower() in GREETINGS:
-            # "Hi Sarah", "Thanks Priya": the greeting is not part of the name.
-            s = _note(s, f'"{w.word(first)}" is a greeting, not part of the name', start=w.items[first + 1][0])
-            first += 1
-            if first == last and first in tools:
-                continue
-
-        if (first < last and s.label is Label.NAME and starts_sentence
-                and w.word(first).lower() in IMPERATIVE_VERBS):
-            # "Ping Rahul on Slack": the first word is an instruction, not a first name.
-            s = _note(s, f'"{w.word(first)}" is an instruction, not part of the name',
-                      start=w.items[first + 1][0])
+            continue
 
         out.append(s)
+    return out
+
+
+def _place_context(w: _Words, first: int) -> bool:
+    return first > 0 and w.word(first - 1).lower() in PLACE_BEFORE
+
+
+def _subject_context(w: _Words, last: int) -> bool:
+    return (last + 1 < len(w.items) and w.gap(last, last + 1).strip() == ""
+            and w.word(last + 1).lower() in SUBJECT_VERBS)
+
+
+def drop_regions(text: str, candidates: list[Span], regions: frozenset[str]) -> list[Span]:
+    """A country, continent or state alone is not an address ("our India team")."""
+    return [s for s in candidates if s.label is not Label.ADDRESS or s.source.startswith("pattern.")
+            or " ".join(text[s.start:s.end].split()).lower() not in regions]
+
+
+def _name_or_place(w: _Words, group: list[Span]) -> tuple[Label, str]:
+    """Same words found as a name and as a place. In order:
+    1. a place word before it ("in Tejas") -> place;
+    2. a verb right after it ("Tejas merged", "Divya is") -> person;
+    3. a list hit beats a guess by the model alone ("access to Priyadarshini": name list vs model);
+    4. if both are backed by lists, follow the model's vote; otherwise the higher confidence."""
+    idx = w.index_of(group[0])
+    if idx is not None and _place_context(w, idx[0]):
+        return Label.ADDRESS, "a place here (after a place word)"
+    if idx is not None and _subject_context(w, idx[1]):
+        return Label.NAME, "a person here (followed by a verb)"
+    listed = {s.label for s in group if s.source.startswith("gazetteer.")}
+    if len(listed & {Label.NAME, Label.ADDRESS}) == 1:
+        label = next(iter(listed & {Label.NAME, Label.ADDRESS}))
+        return label, "the word list outweighs the model's guess"
+    model = {s.label for s in group if s.source.startswith("ner.")} & {Label.NAME, Label.ADDRESS}
+    if len(model) == 1:
+        return next(iter(model)), "the language model's reading of the sentence"
+    best = max((s for s in group if s.label in (Label.NAME, Label.ADDRESS)), key=lambda s: s.confidence)
+    return best.label, "the stronger evidence"
+
+
+def settle_label_conflicts(text: str, candidates: list[Span]) -> list[Span]:
+    """Same words, different labels:
+    * a known company beats the model's place guess ("Capgemini" is a client, not a city);
+    * a name or a place is decided by context: "in Tejas" is a place, "Tejas merged" a person."""
+    w = _Words(text)
+    by_bounds: dict[tuple[int, int], list[Span]] = {}
+    for s in candidates:
+        by_bounds.setdefault((s.start, s.end), []).append(s)
+    out: list[Span] = []
+    for (start, end), group in by_bounds.items():
+        labels = {s.label for s in group}
+        if len(labels) > 1:
+            if any(s.source == "gazetteer.company" for s in group):
+                group = [s for s in group if not (s.label is Label.ADDRESS and s.source.startswith("ner."))]
+            labels = {s.label for s in group}
+            if labels >= {Label.NAME, Label.ADDRESS}:
+                keep, why = _name_or_place(w, group)
+                # Safety net: never choose a label too weak to be redacted over one that is not,
+                # or a context rule could turn a redaction into a leak.
+                strength = {lab: max(s.confidence for s in group if s.label is lab)
+                            for lab in (Label.NAME, Label.ADDRESS)}
+                other = Label.ADDRESS if keep is Label.NAME else Label.NAME
+                if strength[keep] < MIN_CONFIDENCE <= strength[other]:
+                    keep, why = other, "the only reading strong enough to act on"
+                group = [_note(s, why) if s.label is keep else s for s in group if s.label is keep
+                         or s.label not in (Label.NAME, Label.ADDRESS)]
+        out.extend(group)
     return out
 
 
@@ -394,7 +475,9 @@ def judge(text: str, candidates: list[Span], g: gz.Gazetteer) -> list[Span]:
     spans = drop_safe(text, spans, g.is_safe_phrase, g.safe_spans(text))
     spans = drop_departments(text, spans)
     spans = drop_weak_model_spans(text, spans)
+    spans = drop_regions(text, spans, g.regions)
     spans = apply_context(text, spans, g)
+    spans = settle_label_conflicts(text, spans)
     spans = combine_agreement(spans)
     spans = resolve(spans)
     return merge_addresses(text, spans)

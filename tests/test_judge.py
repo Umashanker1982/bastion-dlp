@@ -220,3 +220,55 @@ def test_weak_suffix_match_inside_a_job_title_is_dropped():
 def test_greeting_is_trimmed_from_a_name(greeting):
     t = f"{greeting} Sarah, the deck is ready."
     assert kept(t, [span(t, f"{greeting} Sarah", conf=0.9)]) == [("Sarah", N)]
+
+
+# ------------------------------------------------------------------ phase 10 rules (found on the dev set)
+
+A = Label.ADDRESS
+
+
+def g_regions():
+    g = g_with(collisions=["Postman"])
+    g.regions = frozenset({"india", "america", "united kingdom", "texas"})
+    return g
+
+
+@pytest.mark.parametrize("text,word", [("Our India team joins.", "India"), ("Partners in America called.", "America")])
+def test_countries_alone_are_not_addresses(text, word):
+    assert kept(text, [span(text, word, A, "ner.gpe", 0.7)], g_regions()) == []
+
+
+def test_a_known_company_beats_the_model_place_guess():
+    t = "Deepika will present to Capgemini on Wednesday."
+    cands = [span(t, "Capgemini", A, "ner.gpe", 0.7), span(t, "Capgemini", C, "gazetteer.company", 0.65)]
+    assert kept(t, cands) == [("Capgemini", C)]
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Tejas merged the hotfix.", N),          # a verb after it: a person
+    ("Divya is pairing with Mark.", N),
+    ("The workshop is in Tejas next week.", A),  # a place word before it: a place
+])
+def test_name_or_place_by_context(text, expected):
+    cands = [span(text, "Tejas" if "Tejas" in text else "Divya", N, "gazetteer.name", 0.75),
+             span(text, "Tejas" if "Tejas" in text else "Divya", A, "ner.gpe", 0.7),
+             span(text, "Tejas" if "Tejas" in text else "Divya", A, "gazetteer.place", 0.35)]
+    assert [lab for _, lab in kept(text, cands)] == [expected]
+
+
+def test_list_beats_a_model_only_guess():
+    t = "Hand over access to Priyadarshini."
+    cands = [span(t, "Priyadarshini", N, "gazetteer.name", 0.75), span(t, "Priyadarshini", A, "ner.gpe", 0.7)]
+    assert kept(t, cands) == [("Priyadarshini", N)]
+
+
+def test_instruction_then_tool_is_not_a_name():
+    t = "Use Postman to replay the request."
+    assert kept(t, [span(t, "Use Postman", N, "gazetteer.name", 0.9)], g_regions()) == []
+
+
+def test_context_never_turns_a_redaction_into_a_leak():
+    """A weak name guess must not beat a strong place guess: 'from Berlin and Dublin'."""
+    t = "Our team works from Berlin and Dublin."
+    cands = [span(t, "Berlin", N, "gazetteer.name", 0.3), span(t, "Berlin", A, "ner.gpe", 0.7)]
+    assert kept(t, cands) == [("Berlin", A)]
