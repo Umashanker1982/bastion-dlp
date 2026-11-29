@@ -60,6 +60,7 @@ function schedule(delay) {
 
 $("input").addEventListener("input", () => {
   updateInStats();
+  markEdited();
   const n = $("input").value.length;
   schedule(n < 20000 ? 30 : n < 200000 ? 120 : 300);  // longer texts: wait for a pause
 });
@@ -187,11 +188,13 @@ output.addEventListener("scroll", () => { tip.hidden = true; });
 
 // ------------------------------------------------------------------ buttons
 $("sampleBtn").addEventListener("click", async () => {
+  closeFile();
   $("input").value = await api.sample();
   updateInStats();
   schedule(0);
 });
 $("clearBtn").addEventListener("click", () => {
+  closeFile();
   $("input").value = "";
   updateInStats();
   renderEmpty();
@@ -200,6 +203,7 @@ $("clearBtn").addEventListener("click", () => {
 $("pasteBtn").addEventListener("click", async () => {
   try {
     const t = await navigator.clipboard.readText();
+    closeFile();
     $("input").value = t;
     updateInStats();
     schedule(0);
@@ -221,6 +225,7 @@ $("copyBtn").addEventListener("click", async () => {
     ta.remove();
   }
   toast("Redacted text copied");
+  api.record_export("copied");
 });
 
 // ------------------------------------------------------------------ theme
@@ -238,7 +243,10 @@ function closeGuard() { $("guardSheet").hidden = true; }
 $("guardPill").addEventListener("click", openGuard);
 $("guardClose").addEventListener("click", closeGuard);
 $("guardSheet").addEventListener("click", (e) => { if (e.target === $("guardSheet")) closeGuard(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeGuard(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  for (const id of ["guardSheet", "benchSheet", "historySheet", "saveSheet"]) $(id).hidden = true;
+});
 
 function checkRow(name, target) {
   const li = el("li", "check wait");
@@ -283,7 +291,7 @@ $("guardTest").addEventListener("click", async () => {
 // ------------------------------------------------------------------ no navigation away from the app
 document.addEventListener("click", (e) => { if (e.target.closest("a")) e.preventDefault(); });
 window.open = () => null;
-for (const ev of ["dragover", "drop"]) document.addEventListener(ev, (e) => e.preventDefault());
+// (drag and drop of files is handled below; anything else dropped is ignored)
 
 // ------------------------------------------------------------------ helpers
 function el(tag, cls, text) {
@@ -301,4 +309,161 @@ function toast(msg) {
   t.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+}
+
+// ------------------------------------------------------------------ files: open, drop, save
+let file = null;   // {name, kind, edited}
+const TEXT_LIMIT = 1_000_000;
+
+$("openBtn").addEventListener("click", () => $("fileInput").click());
+$("fileInput").addEventListener("change", (e) => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (f) openFile(f);
+});
+
+async function openFile(f) {
+  if (f.size > 25 * 1024 * 1024) { toast("Files up to 25 MB can be opened"); return; }
+  toast(`Opening ${f.name}…`);
+  const b64 = await readBase64(f);
+  const r = await api.open_file(f.name, b64);
+  if (r.error) { toast(r.error); return; }
+  if (r.chars > TEXT_LIMIT) { toast("This file has more text than the window can show"); return; }
+  file = { name: r.name, kind: r.kind, edited: false, canDocx: r.can_save_docx };
+  $("input").value = r.text;
+  $("fileName").textContent = r.name;
+  const pages = r.pages ? `${r.pages} page${r.pages === 1 ? "" : "s"} · ` : "";
+  $("fileInfo").textContent = `${pages}${r.kind === "docx" ? "Word layout kept when saving" : r.kind.toUpperCase()}`;
+  $("fileBar").hidden = false;
+  updateInStats();
+  schedule(0);
+  if (r.note) toast(r.note);
+}
+
+function readBase64(f) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",", 2)[1] || "");
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(f);  // read locally in the window: nothing is uploaded anywhere
+  });
+}
+
+function markEdited() {
+  if (file && !file.edited) {
+    file.edited = true;
+    $("fileInfo").textContent = "Edited, so it will be saved as text";
+    api.forget_file();
+  }
+}
+
+function closeFile() {
+  if (!file) return;
+  file = null;
+  $("fileBar").hidden = true;
+  api.forget_file();
+}
+$("fileClose").addEventListener("click", () => { closeFile(); toast("File closed. The text stays in the box"); });
+
+// drag and drop onto the input card
+const inCard = $("input").closest(".card");
+let dragDepth = 0;
+inCard.addEventListener("dragenter", (e) => { e.preventDefault(); dragDepth++; $("drop").hidden = false; });
+inCard.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; $("drop").hidden = true; } });
+document.addEventListener("dragover", (e) => e.preventDefault());
+document.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dragDepth = 0;
+  $("drop").hidden = true;
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) openFile(f);
+});
+
+$("saveBtn").addEventListener("click", () => {
+  if (!last) { toast("Nothing to save yet"); return; }
+  if (file && file.canDocx && !file.edited) { $("saveSheet").hidden = false; return; }
+  doSave(false);
+});
+$("saveDocx").addEventListener("click", () => { $("saveSheet").hidden = true; doSave(true); });
+$("saveTxt").addEventListener("click", () => { $("saveSheet").hidden = true; doSave(false); });
+$("saveClose").addEventListener("click", () => { $("saveSheet").hidden = true; });
+
+async function doSave(asDocx) {
+  const r = await api.save($("input").value, asDocx);
+  if (r.cancelled) return;
+  if (r.error) { toast(r.error); return; }
+  toast(`Saved: ${r.path}`);
+}
+
+// ------------------------------------------------------------------ redact 100 pages
+$("benchBtn").addEventListener("click", () => { $("benchSheet").hidden = false; runBench(); });
+$("benchRun").addEventListener("click", runBench);
+$("benchClose").addEventListener("click", () => { $("benchSheet").hidden = true; });
+
+async function runBench() {
+  $("benchRun").disabled = true;
+  $("benchVerdict").hidden = true;
+  setBench({ done: 0, total: 100, elapsed_ms: 0, found: 0 });
+  let s = await api.benchmark_start(100);
+  while (s.running || s.done === undefined) {
+    await sleep(80);
+    s = await api.benchmark_status();
+    setBench(s);
+  }
+  setBench(s);
+  if (s.error) { toast(s.error); }
+  else {
+    const v = $("benchVerdict");
+    v.textContent = `${s.total} pages in ${(s.elapsed_ms / 1000).toFixed(2)} s. The brief allows 1,000 ms per ` +
+      `500-word page (${(s.limit_ms / 1000).toFixed(0)} s for all ${s.total}): ${s.times_faster}× faster.`;
+    v.hidden = false;
+  }
+  $("benchRun").disabled = false;
+}
+
+function setBench(s) {
+  const total = s.total || 100;
+  $("benchPages").textContent = s.done || 0;
+  $("benchFill").style.width = `${((s.done || 0) / total) * 100}%`;
+  $("benchTime").textContent = `${((s.elapsed_ms || 0) / 1000).toFixed(2)} s`;
+  const secs = (s.elapsed_ms || 0) / 1000;
+  $("benchRate").textContent = secs > 0 ? ((s.done || 0) / secs).toFixed(1) : "0";
+  $("benchPer").textContent = s.done ? `${fmtMs(s.elapsed_ms / s.done)} ms` : "0 ms";
+  $("benchFound").textContent = (s.found || 0).toLocaleString();
+}
+
+// ------------------------------------------------------------------ history
+$("historyBtn").addEventListener("click", async () => { $("historySheet").hidden = false; showHistory(await api.history_list()); });
+$("historyClose").addEventListener("click", () => { $("historySheet").hidden = true; });
+$("historyClear").addEventListener("click", async () => { showHistory(await api.history_clear()); toast("History cleared"); });
+$("historyToggle").addEventListener("change", async (e) => { showHistory(await api.history_enable(e.target.checked)); });
+
+function showHistory(h) {
+  $("historyToggle").checked = h.enabled;
+  const list = $("historyList");
+  list.replaceChildren();
+  if (!h.entries.length) {
+    list.append(el("li", "empty", h.enabled ? "Nothing yet. Copied or saved redactions appear here."
+                                             : "History is off. Nothing is being kept."));
+    return;
+  }
+  for (const e of h.entries) {
+    const li = el("li");
+    const meta = el("div", "h-meta");
+    meta.append(el("span", "", `${e.time} · ${e.action} · ${e.source}`),
+                el("span", "", `${e.words.toLocaleString()} words · ${e.found} redacted · ${fmtMs(e.elapsed_ms)} ms`));
+    const copy = el("button", "btn", "Copy");
+    copy.type = "button";
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(e.redacted); toast("Copied from history"); }
+      catch (err) { toast("Could not copy"); }
+    });
+    const actions = el("div", "h-actions");
+    actions.append(copy);
+    li.append(meta, el("div", "h-text", e.redacted), actions);
+    list.append(li);
+  }
+}
+for (const id of ["benchSheet", "historySheet", "saveSheet"]) {
+  $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).hidden = true; });
 }

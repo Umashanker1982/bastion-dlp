@@ -177,6 +177,40 @@ textarea::placeholder { color: var(--muted); }
 .verdict.ok { color: var(--green); background: var(--green-soft); }
 .verdict.bad { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
 
+/* ---------------------------------------------------------------- phase 8: files, benchmark, history */
+.pill-bench { cursor: pointer; color: var(--blue); background: var(--blue-soft); border-color: transparent; font-weight: 600; }
+.pill-bench svg { width: 14px; height: 14px; fill: currentColor; }
+.pill-bench:hover { filter: brightness(.96); }
+.card { position: relative; }
+.filebar { display: flex; align-items: center; gap: 8px; margin: 0 20px 6px; padding: 8px 10px 8px 12px; border-radius: 12px;
+  background: var(--soft); font-size: 13px; }
+.filebar svg { width: 16px; height: 16px; fill: none; stroke: var(--blue); stroke-width: 1.8; flex: none; }
+.filebar #fileName { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filebar .muted { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon-btn.small { width: 24px; height: 24px; font-size: 11px; }
+.drop { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; text-align: center; font-size: 17px;
+  font-weight: 600; color: var(--blue); background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 2px dashed var(--blue); border-radius: var(--radius); }
+.drop .muted { font-size: 13px; font-weight: 400; }
+.bench-count { font-size: 44px; font-weight: 700; letter-spacing: -.03em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.bench-count .muted { font-size: 17px; font-weight: 500; letter-spacing: 0; }
+.bench-bar { height: 8px; border-radius: 999px; background: var(--soft); overflow: hidden; margin: 8px 0 18px; }
+.bench-bar span { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 999px; transition: width .15s linear; }
+.bench-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.bench-grid > div { padding: 12px; border-radius: 12px; background: var(--soft); }
+.bench-num { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bench-grid .muted { font-size: 12px; }
+#benchVerdict { margin: 0 0 14px; }
+.sheet-tall { max-height: 82vh; display: flex; flex-direction: column; }
+.history-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.history { list-style: none; margin: 0; padding: 0; overflow: auto; display: grid; gap: 8px; }
+.history li { padding: 12px 14px; border-radius: 12px; background: var(--soft); font-size: 13px; }
+.history .h-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); margin-bottom: 4px; }
+.history .h-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 4.8em; overflow: hidden; }
+.history .h-actions { margin-top: 8px; }
+.history .empty { color: var(--muted); background: none; padding: 6px 0; }
+.save-choices { display: grid; gap: 8px; }
+
 /* ---------------------------------------------------------------- switch, toast */
 .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
 .switch input { position: absolute; opacity: 0; pointer-events: none; }

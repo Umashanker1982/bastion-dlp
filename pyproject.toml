@@ -1,6 +1,6 @@
 [project]
 name = "bastion-dlp"
-version = "0.8.2"
+version = "0.9.0"
 description = "Bastion: Offline PII & DLP Scrubber. Redacts names, addresses, clients and project secrets without an LLM, fully offline."
 readme = "README.md"
 license = "MIT"
@@ -10,6 +10,8 @@ dependencies = [
     "spacy>=3.8,<3.9",
     "en-core-web-md",
     "pywebview>=5.3",
+    "python-docx>=1.1",
+    "pypdf>=5",
 ]
 
 [project.scripts]

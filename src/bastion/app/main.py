@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
 
     api = Api()
     api.start_loading()
-    webview.create_window(
+    api._window = webview.create_window(
         f"Bastion {__version__}",
         html=build_html(),
         js_api=api,

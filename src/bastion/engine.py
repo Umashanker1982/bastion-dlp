@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from bastion import gazetteer as gz
 from bastion.detectors import Detector
@@ -21,6 +21,9 @@ from bastion.detectors.ner import SpacyDetector, load_model
 from bastion.detectors.patterns import PatternDetector
 from bastion.judge import MIN_CONFIDENCE, drop_safe, judge, resolve  # noqa: F401  (re-exported)
 from bastion.types import Span
+
+
+LONG_CHUNK = 20_000  # characters per chunk for whole documents
 
 
 @dataclass
@@ -114,6 +117,33 @@ class Engine:
             r.timings_ms = {k: v / n for k, v in stage_ms.items()}
             r.elapsed_ms = total_ms / n
         return results
+
+
+    def run_long(self, text: str, chunk_chars: int = LONG_CHUNK) -> RedactionResult:
+        """Redact a long text (a whole document) in paragraph-sized chunks, batched.
+
+        Splitting happens only at line breaks, so no name or address is cut in two,
+        and the results are stitched back into one result for the whole text."""
+        if len(text) <= chunk_chars:
+            return self.run(text)
+        t0 = time.perf_counter_ns()
+        chunks: list[tuple[int, str]] = []
+        start = 0
+        while start < len(text):
+            end = min(len(text), start + chunk_chars)
+            if end < len(text):
+                cut = text.rfind("\n", start + chunk_chars // 2, end)
+                end = cut + 1 if cut != -1 else end
+            chunks.append((start, text[start:end]))
+            start = end
+        results = self.run_many([c for _, c in chunks])
+        spans: list[Span] = []
+        timings: dict[str, float] = {}
+        for (offset, _), r in zip(chunks, results):
+            spans.extend(replace(s, start=s.start + offset, end=s.end + offset) for s in r.spans)
+            for k, v in r.timings_ms.items():
+                timings[k] = timings.get(k, 0.0) + v
+        return RedactionResult(apply(text, spans), spans, timings, (time.perf_counter_ns() - t0) / 1e6)
 
 
 _default_engine: Engine | None = None

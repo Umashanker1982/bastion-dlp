@@ -6,11 +6,14 @@ ready-made segments: plain text pieces and redaction chips.
 """
 from __future__ import annotations
 
+import base64
+import binascii
 import threading
 import time
+from pathlib import Path, PurePath
 from typing import Any
 
-from bastion import __version__, guard
+from bastion import __version__, guard, history
 from bastion.types import Span
 
 LIMIT_MS = 1000.0
@@ -42,6 +45,11 @@ class Api:
         self._error: str | None = None
         self._started = time.perf_counter()
         self._ready_ms: float | None = None
+        self._window: Any = None            # set by main.py; private, so it is not exposed to the page
+        self._doc: Any = None               # the opened document (in memory only)
+        self._last: dict[str, Any] | None = None
+        self._last_source = "typed"
+        self._bench: dict[str, Any] = {"running": False}
 
     # ------------------------------------------------------------------ start-up
     def start_loading(self) -> None:
@@ -89,11 +97,13 @@ class Api:
         if self._engine is None:
             return {"request_id": request_id, "error": self._error or "Engine not available"}
         with self._lock:
-            result = self._engine.run(text)
+            result = self._engine.run_long(text)
         counts: dict[str, int] = {}
         for s in result.spans:
             counts[s.label.value] = counts.get(s.label.value, 0) + 1
         words = len(text.split())
+        self._last = {"redacted": result.text, "words": words, "found": len(result.spans), "counts": counts,
+                      "elapsed_ms": result.elapsed_ms}
         return {
             "request_id": request_id,
             "redacted": result.text,
@@ -125,3 +135,121 @@ class Api:
             "log": str(guard.default_log_path()),
             "blocked_total": len(guard.blocked_attempts()),
         }
+
+    # ------------------------------------------------------------------ files
+    def open_file(self, name: str, data_b64: str) -> dict[str, Any]:
+        """Read a dropped or chosen file. Its bytes come from the window as base64."""
+        from bastion.documents import DocumentError, read_document
+
+        try:
+            data = base64.b64decode(data_b64, validate=True)
+            doc = read_document(str(name), data)
+        except (DocumentError, binascii.Error, ValueError) as exc:
+            return {"error": str(exc) if isinstance(exc, DocumentError) else "The file could not be read."}
+        self._doc = doc
+        self._last_source = f"{doc.kind} file"
+        return {"name": doc.name, "kind": doc.kind, "text": doc.text, "pages": doc.pages,
+                "note": doc.note, "chars": len(doc.text), "can_save_docx": doc.kind == "docx"}
+
+    def forget_file(self) -> None:
+        """The user typed over or cleared the text: it is no longer the opened file."""
+        self._doc = None
+        self._last_source = "typed"
+
+    def save(self, text: str, as_docx: bool = False) -> dict[str, Any]:
+        """Ask where to save (native dialog), then write the redacted copy."""
+        if self._window is None:
+            return {"error": "Saving needs the app window."}
+        import webview
+
+        stem = PurePath(self._doc.name).stem if self._doc else "text"
+        suffix = ".docx" if as_docx else ".txt"
+        types = ("Word document (*.docx)",) if as_docx else ("Text file (*.txt)",)
+        chosen = self._window.create_file_dialog(webview.FileDialog.SAVE, save_filename=f"{stem}-redacted{suffix}",
+                                                file_types=types)
+        if not chosen:
+            return {"cancelled": True}
+        path = chosen if isinstance(chosen, str) else chosen[0]
+        return self._save_to(path, text, as_docx)
+
+    def _save_to(self, path: str, text: str, as_docx: bool = False) -> dict[str, Any]:
+        from bastion.documents import DocumentError, redact_docx
+
+        self._ready.wait()
+        target = Path(path)
+        try:
+            if as_docx:
+                if self._doc is None or self._doc.kind != "docx":
+                    return {"error": "Open a .docx file first to save a redacted Word copy."}
+                if target.suffix.lower() != ".docx":
+                    target = target.with_suffix(".docx")
+                with self._lock:
+                    data, found = redact_docx(self._doc.data, self._engine)
+                target.write_bytes(data)
+                result = self.redact(self._doc.text)
+            else:
+                result = self.redact(text)
+                if "error" in result:
+                    return result
+                target.write_text(result["redacted"], encoding="utf-8", newline="")
+                found = result["found"]
+        except (OSError, DocumentError) as exc:
+            return {"error": f"Could not save: {exc}"}
+        self.record_export("saved")
+        return {"saved": True, "path": str(target), "found": found, "kind": "docx" if as_docx else "txt"}
+
+    # ------------------------------------------------------------------ history
+    def record_export(self, action: str = "copied") -> dict[str, Any] | None:
+        if not self._last:
+            return None
+        return history.add(self._last["redacted"], action=action, source=self._last_source,
+                           words=self._last["words"], found=self._last["found"], counts=self._last["counts"],
+                           elapsed_ms=self._last["elapsed_ms"])
+
+    def history_list(self) -> dict[str, Any]:
+        return {"enabled": history.enabled(), "entries": history.entries(), "path": str(history.history_path())}
+
+    def history_clear(self) -> dict[str, Any]:
+        history.clear()
+        return self.history_list()
+
+    def history_enable(self, on: bool) -> dict[str, Any]:
+        history.set_enabled(bool(on))
+        return self.history_list()
+
+    # ------------------------------------------------------------------ redact 100 pages
+    def benchmark_start(self, pages: int = 100) -> dict[str, Any]:
+        if self._bench.get("running"):
+            return self._bench
+        pages = max(1, min(int(pages), 1000))
+        self._bench = {"running": True, "done": 0, "total": pages, "words": 0, "found": 0, "elapsed_ms": 0.0}
+        threading.Thread(target=self._benchmark, args=(pages,), name="bastion-bench", daemon=True).start()
+        return self._bench
+
+    def _benchmark(self, pages: int) -> None:
+        from bastion.bench import pages as make_pages
+
+        self._ready.wait()
+        book = make_pages(pages)
+        b = self._bench
+        try:
+            t0 = time.perf_counter()
+            for i in range(0, pages, 10):  # batches of 10, so the window can show progress
+                chunk = book[i:i + 10]
+                with self._lock:
+                    results = self._engine.run_many(chunk)
+                b["done"] = min(pages, i + len(chunk))
+                b["words"] += sum(len(p.split()) for p in chunk)
+                b["found"] += sum(len(r.spans) for r in results)
+                b["elapsed_ms"] = (time.perf_counter() - t0) * 1000
+            secs = b["elapsed_ms"] / 1000
+            b.update(pages_per_second=round(pages / secs, 1), words_per_second=round(b["words"] / secs),
+                     ms_per_page=round(b["elapsed_ms"] / pages, 2),
+                     limit_ms=pages * LIMIT_MS, times_faster=round(pages * LIMIT_MS / b["elapsed_ms"]))
+        except Exception as exc:  # noqa: BLE001
+            b["error"] = f"{type(exc).__name__}: {exc}"
+        finally:
+            b["running"] = False
+
+    def benchmark_status(self) -> dict[str, Any]:
+        return dict(self._bench)

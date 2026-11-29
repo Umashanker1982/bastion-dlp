@@ -26,6 +26,12 @@
     </div>
   </div>
   <div class="bar-right">
+    <button class="pill pill-bench" id="benchBtn" type="button" title="Redact 100 pages of realistic text, now">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>Redact 100 pages
+    </button>
+    <button class="icon-btn" id="historyBtn" type="button" title="History" aria-label="History">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.62 2.62A8.97 8.97 0 0 0 12 3Zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H11Z"/></svg>
+    </button>
     <button class="pill pill-guard" id="guardPill" type="button" title="Open the Offline Guard">
       <span class="dot"></span><span id="guardText">Offline Guard</span>
     </button>
@@ -41,13 +47,22 @@
     <div class="card-head">
       <h2 id="inTitle">Your text</h2>
       <div class="tools">
+        <button class="btn" id="openBtn" type="button" title="Open a .txt, .docx or .pdf file">Open file…</button>
+        <input type="file" id="fileInput" hidden
+          accept=".txt,.md,.csv,.tsv,.log,.json,.xml,.html,.htm,.yaml,.yml,.eml,.rtf,.ini,.cfg,.sql,.py,.js,.ts,.java,.cs,.docx,.pdf">
         <button class="btn" id="sampleBtn" type="button">Brief sample</button>
         <button class="btn" id="pasteBtn" type="button">Paste</button>
         <button class="btn" id="clearBtn" type="button">Clear</button>
       </div>
     </div>
+    <div class="filebar" id="fileBar" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6V2Zm7 1.5V9h5.5"/></svg>
+      <span id="fileName"></span><span class="muted" id="fileInfo"></span>
+      <button class="icon-btn small" id="fileClose" type="button" aria-label="Close file" title="Close file">✕</button>
+    </div>
+    <div class="drop" id="drop" hidden><div>Drop a .txt, .docx or .pdf file<br><span class="muted">It is read on this computer only</span></div></div>
     <textarea id="input" spellcheck="false" autocomplete="off"
-      placeholder="Type or paste text. It is redacted as you type, on this computer only."></textarea>
+      placeholder="Type or paste text, or drop a file here. It is redacted as you type, on this computer only."></textarea>
     <div class="card-foot"><span id="inStats">0 words</span><span class="muted">Nothing leaves this computer</span></div>
   </section>
 
@@ -59,6 +74,7 @@
           <input type="checkbox" id="revealToggle"><span class="track"><span class="knob"></span></span>
           <span>Show originals</span>
         </label>
+        <button class="btn" id="saveBtn" type="button">Save…</button>
         <button class="btn btn-primary" id="copyBtn" type="button">Copy</button>
       </div>
     </div>
@@ -96,6 +112,58 @@
     <ul class="checks" id="checks"></ul>
     <p class="sheet-foot" id="guardFoot">The test tries three reserved addresses that can never reach a real
       service, so it is safe on any computer.</p>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="benchSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="benchTitle">
+    <div class="sheet-head">
+      <h2 id="benchTitle">Redact 100 pages</h2>
+      <button class="icon-btn" id="benchClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="sheet-lead">100 pages of 500 words each (50,000 words of realistic work text),
+      redacted on this computer right now.</p>
+    <div class="bench-count"><span id="benchPages">0</span><span class="muted"> / 100 pages</span></div>
+    <div class="bench-bar"><span id="benchFill"></span></div>
+    <div class="bench-grid" id="benchGrid">
+      <div><div class="bench-num" id="benchTime">0.0 s</div><div class="muted">total time</div></div>
+      <div><div class="bench-num" id="benchRate">0</div><div class="muted">pages per second</div></div>
+      <div><div class="bench-num" id="benchPer">0 ms</div><div class="muted">per page</div></div>
+      <div><div class="bench-num" id="benchFound">0</div><div class="muted">items redacted</div></div>
+    </div>
+    <div class="verdict ok" id="benchVerdict" hidden></div>
+    <button class="btn btn-primary btn-wide" id="benchRun" type="button">Run again</button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="historySheet" hidden>
+  <div class="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="sheet-head">
+      <h2 id="historyTitle">History</h2>
+      <button class="icon-btn" id="historyClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="sheet-lead">Redactions you copied or saved. Only the redacted text is kept, never the
+      original, and it stays on this computer.</p>
+    <div class="history-tools">
+      <label class="switch"><input type="checkbox" id="historyToggle"><span class="track"><span class="knob"></span></span><span>Keep history</span></label>
+      <button class="btn" id="historyClear" type="button">Clear history</button>
+    </div>
+    <ul class="history" id="historyList"></ul>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="saveSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+    <div class="sheet-head">
+      <h2 id="saveTitle">Save redacted copy</h2>
+      <button class="icon-btn" id="saveClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="sheet-lead">The opened Word file can be saved as a redacted Word document that keeps its
+      headings, tables and styles, or as plain text.</p>
+    <div class="save-choices">
+      <button class="btn btn-primary btn-wide" id="saveDocx" type="button">Word document (.docx)</button>
+      <button class="btn btn-wide" id="saveTxt" type="button">Plain text (.txt)</button>
+    </div>
   </div>
 </div>
 
