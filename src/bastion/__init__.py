@@ -1,6 +1,6 @@
 """Bastion: Offline PII & DLP Scrubber."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __author__ = "Umashanker"
 
 from bastion.redact import redact, redact_detailed  # noqa: E402

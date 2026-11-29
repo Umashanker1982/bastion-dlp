@@ -1,4 +1,4 @@
-"""Minimal command line for phase 1. A full CLI (Typer + Rich) comes in phase 9."""
+"""Minimal command line. A full CLI (Typer + Rich) comes in phase 9."""
 from __future__ import annotations
 
 import sys
@@ -20,8 +20,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     text = " ".join(args) if args and args[0] != "--demo" else SAMPLE
     result = redact_detailed(text)
-    print(f"Bastion {__version__}  (phase 1: detection not built yet)")
+    print(f"Bastion {__version__}")
     print("Input : " + text)
     print("Output: " + result.text)
-    print(f"Time  : {result.elapsed_ms:.2f} ms")
+    print()
+    print(f"Found {len(result.spans)}:")
+    for s in result.spans:
+        print(f"  {s.label.tag:<16} {text[s.start:s.end]!r:<32} {s.source} ({s.confidence:.2f})")
+    stages = " · ".join(f"{k} {v:.3f}" for k, v in result.timings_ms.items())
+    print(f"\nTime  : {result.elapsed_ms:.3f} ms  ({stages})")
     return 0
