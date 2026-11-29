@@ -1,4 +1,4 @@
-"""Minimal command line. A full CLI (Typer + Rich) comes in phase 9.
+"""Command line.
 
     bastion "text to redact"     redact a text
     bastion --demo               the brief's sample, with timings and reasons

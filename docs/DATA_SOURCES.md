@@ -12,7 +12,7 @@ raw downloads (data_cache/)  ->  DuckDB: clean, combine, score with SQL
 ```
 
 DuckDB is an in-process analytics database (no server). It combines several hundred
-thousand rows from a dozen sources, keeps one row per word with every source that
+thousand rows from fourteen sources, keeps one row per word with every source that
 listed it, and classifies each word, in about 3 seconds. Word frequencies are
 computed once per distinct word in Python and joined in SQL; an earlier version that
 called Python from inside each SQL row took 160 seconds for the same result.

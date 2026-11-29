@@ -26,7 +26,7 @@ Two things make this harder than general named-entity recognition:
 ```
 text ─┬─ patterns     shapes: addresses, emails, phones, SSN, cards (Luhn), Aadhaar (Verhoeff),
       │               salaries, code names, servers, dates of birth            ~1 ms / 500 words
-      ├─ gazetteer    name and place lists (13 public datasets, 420,000 entries) ~1 ms
+      ├─ gazetteer    name and place lists (public datasets, 420,000 entries)   ~1 ms
       ├─ companies    company list (SEC, Wikidata India, curated)               ~1 ms
       ├─ lowercase    the same lists, for text typed without capitals           ~2 ms
       └─ ner          spaCy en_core_web_md, NER component only                 ~18 ms
@@ -52,7 +52,7 @@ text ─┬─ patterns     shapes: addresses, emails, phones, SSN, cards (Luhn)
 
 ## 3. Data
 
-Thirteen public datasets are combined once, at build time, with DuckDB (about 5 s); the
+Fourteen public datasets are combined once, at build time, with DuckDB (about 5 s); the
 app reads the compact result. See [DATA_SOURCES.md](DATA_SOURCES.md) for every source and
 licence. Three ideas matter:
 
