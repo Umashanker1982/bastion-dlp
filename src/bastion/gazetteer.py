@@ -27,7 +27,6 @@ import hashlib
 import os
 import pickle
 import re
-import sys
 import tempfile
 from dataclasses import dataclass, field
 from importlib import resources
@@ -230,12 +229,9 @@ CACHE_FORMAT = 2
 
 
 def cache_dir() -> Path:
-    if sys.platform == "win32":
-        base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
-        return base / "Bastion" / "cache"
-    if sys.platform == "darwin":
-        return Path.home() / "Library" / "Caches" / "Bastion"
-    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "bastion"
+    from bastion.paths import cache_dir as _cache_dir
+
+    return _cache_dir()
 
 
 def _fingerprint(data_dir: Path) -> str:

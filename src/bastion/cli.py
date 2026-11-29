@@ -1,11 +1,16 @@
-"""Minimal command line. A full CLI (Typer + Rich) comes in phase 9."""
+"""Minimal command line. A full CLI (Typer + Rich) comes in phase 9.
+
+    bastion "text to redact"     redact a text
+    bastion --demo               the brief's sample, with timings and reasons
+    bastion --guard-test         prove the Offline Guard blocks the network
+"""
 from __future__ import annotations
 
 import sys
 import time
 
 from bastion import __version__
-from bastion import gazetteer
+from bastion import gazetteer, guard
 from bastion.engine import default_engine
 
 SAMPLE = (
@@ -20,6 +25,9 @@ def main(argv: list[str] | None = None) -> int:
     if args and args[0] in ("-V", "--version"):
         print(f"Bastion {__version__}")
         return 0
+    guard.arm(guard.default_log_path())  # before anything else is loaded
+    if args and args[0] == "--guard-test":
+        return guard_test()
     text = " ".join(args) if args and args[0] != "--demo" else SAMPLE
 
     t = time.perf_counter()
@@ -32,6 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Bastion {__version__}")
     print(f"Detectors: {', '.join(engine.detector_names)}  ·  start-up {startup_ms:.0f} ms "
           f"(lists from {gazetteer.load_source})")
+    print(f"Offline  : guard armed, {len(guard.blocked_attempts())} network attempts blocked so far")
     print("Lists    : " + ", ".join(f"{k.replace('_', ' ')} {v:,}" for k, v in sizes.items()))
     print()
     print("Input : " + text)
@@ -44,3 +53,18 @@ def main(argv: list[str] | None = None) -> int:
     stages = " · ".join(f"{k} {v:.2f}" for k, v in result.timings_ms.items())
     print(f"\nTime  : {result.elapsed_ms:.2f} ms  ({stages})")
     return 0
+
+
+def guard_test() -> int:
+    print(f"Bastion {__version__}: Offline Guard self-test")
+    print("Trying three reserved test addresses (none can reach a real service):\n")
+    results = guard.self_test()
+    for r in results:
+        mark = "BLOCKED" if r.blocked else "NOT BLOCKED"
+        print(f"  {mark:<12} {r.name:<36} {r.target:<32} {r.ms:>6.2f} ms")
+        print(f"  {'':<12} {r.detail}")
+    ok = all(r.blocked for r in results)
+    print("\n" + ("PASS: Bastion cannot reach the network. Other programs on this computer are not affected."
+                  if ok else "FAIL: at least one attempt was not blocked by the guard."))
+    print(f"Log: {guard.default_log_path()}")
+    return 0 if ok else 1
