@@ -23,6 +23,7 @@ function boot() {
   if (api) return;
   api = window.pywebview.api;
   pollStatus();
+  loadSettings();
   $("input").focus();
 }
 window.addEventListener("pywebviewready", boot);
@@ -235,6 +236,7 @@ $("themeBtn").addEventListener("click", () => {
     ? root.dataset.theme === "dark"
     : matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = dark ? "light" : "dark";
+  api.settings_set({ theme: root.dataset.theme });
 });
 
 // ------------------------------------------------------------------ Offline Guard sheet
@@ -245,7 +247,8 @@ $("guardClose").addEventListener("click", closeGuard);
 $("guardSheet").addEventListener("click", (e) => { if (e.target === $("guardSheet")) closeGuard(); });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  for (const id of ["guardSheet", "benchSheet", "historySheet", "saveSheet"]) $(id).hidden = true;
+  for (const id of ["guardSheet", "benchSheet", "historySheet", "saveSheet", "settingsSheet", "missSheet",
+                    "chipMenu"]) $(id).hidden = true;
 });
 
 function checkRow(name, target) {
@@ -396,7 +399,11 @@ async function doSave(asDocx) {
 }
 
 // ------------------------------------------------------------------ redact 100 pages
-$("benchBtn").addEventListener("click", () => { $("benchSheet").hidden = false; runBench(); });
+$("benchBtn").addEventListener("click", () => {
+  $("settingsSheet").hidden = true;
+  $("benchSheet").hidden = false;
+  runBench();
+});
 $("benchRun").addEventListener("click", runBench);
 $("benchClose").addEventListener("click", () => { $("benchSheet").hidden = true; });
 
@@ -439,6 +446,15 @@ $("historyClear").addEventListener("click", async () => { showHistory(await api.
 $("historyToggle").addEventListener("change", async (e) => { showHistory(await api.history_enable(e.target.checked)); });
 
 function showHistory(h) {
+  if (h.locked) {
+    const li = el("li", "empty", `History is locked. Unlock with your ${h.method}.`);
+    const b = el("button", "btn btn-primary", "Unlock");
+    b.type = "button";
+    b.addEventListener("click", async () => { if (await unlockFlow()) showHistory(await api.history_list()); });
+    li.append(" ", b);
+    $("historyList").replaceChildren(li);
+    return;
+  }
   $("historyToggle").checked = h.enabled;
   const list = $("historyList");
   list.replaceChildren();
@@ -467,3 +483,233 @@ function showHistory(h) {
 for (const id of ["benchSheet", "historySheet", "saveSheet"]) {
   $(id).addEventListener("click", (e) => { if (e.target === $(id)) $(id).hidden = true; });
 }
+
+// ------------------------------------------------------------------ settings, vault lock
+let vaultState = null;
+let lastActivity = Date.now();
+let lastTouch = 0;
+
+async function loadSettings() {
+  const st = await api.settings_get();
+  vaultState = st.vault;
+  if (st.theme !== "auto") document.documentElement.dataset.theme = st.theme;
+  else delete document.documentElement.dataset.theme;
+  return st;
+}
+
+async function unlockFlow() {
+  const r = await api.vault_unlock();
+  vaultState = r;
+  if (r.result === "verified") { toast("Unlocked"); return true; }
+  if (r.result === "cancelled") toast("Unlock cancelled");
+  else if (r.result === "unavailable") toast(r.detail || "This computer cannot verify its owner");
+  else toast("Could not verify. Try again");
+  return false;
+}
+
+function lockWindow() {
+  for (const id of ["historySheet", "settingsSheet", "chipMenu", "missSheet"]) $(id).hidden = true;
+  tip.hidden = true;
+  $("lockText").textContent = `Unlock with your ${vaultState ? vaultState.method : "computer's sign-in"}.`;
+  $("lockScreen").hidden = false;
+}
+
+$("unlockBtn").addEventListener("click", async () => {
+  if (await unlockFlow()) { $("lockScreen").hidden = true; lastActivity = Date.now(); }
+});
+
+for (const ev of ["mousemove", "keydown", "click", "wheel", "touchstart"]) {
+  document.addEventListener(ev, () => {
+    if (!$("lockScreen").hidden) return;
+    lastActivity = Date.now();
+    if (lastActivity - lastTouch > 30000) { lastTouch = lastActivity; api.vault_touch(); }
+  }, { passive: true });
+}
+setInterval(async () => {
+  if (!vaultState || !vaultState.protecting || !vaultState.lock_minutes || !$("lockScreen").hidden) return;
+  if (Date.now() - lastActivity > vaultState.lock_minutes * 60000) {
+    vaultState = await api.vault_lock();
+    lockWindow();
+  }
+}, 5000);
+
+$("settingsBtn").addEventListener("click", openSettings);
+$("helpLink").addEventListener("click", async () => { await openSettings(); $("supportSection").scrollIntoView(); });
+$("settingsClose").addEventListener("click", () => { $("settingsSheet").hidden = true; });
+$("settingsSheet").addEventListener("click", (e) => { if (e.target === $("settingsSheet")) $("settingsSheet").hidden = true; });
+
+async function openSettings() {
+  $("settingsSheet").hidden = false;
+  renderSettings(await loadSettings());
+  renderHealth(await api.health());
+  const sup = await api.support_info();
+  $("supportEmail").textContent = sup.email;
+  $("report").textContent = sup.report;
+}
+
+function renderSettings(st) {
+  const v = st.vault;
+  let text;
+  if (!v.available) text = `Not protecting: ${v.detail}`;
+  else if (!v.enabled) text = `Off. History and the window are not protected.`;
+  else text = `On. History, and the window after ${v.lock_minutes ? `${v.lock_minutes} idle minute${v.lock_minutes === 1 ? "" : "s"}` : "unlocking"}, need your ${v.method}. Bastion never sees it.`;
+  $("vaultText").textContent = text;
+  $("vaultText").className = v.available ? "muted" : "warn";
+  $("vaultToggle").checked = v.enabled;
+  $("vaultToggle").disabled = !v.available;
+  const sel = $("lockSelect");
+  sel.replaceChildren(...st.lock_choices.map((m) => {
+    const o = el("option", "", m ? `${m} minute${m === 1 ? "" : "s"}` : "Never (lock only when I choose)");
+    o.value = String(m);
+    o.selected = m === st.lock_minutes;
+    return o;
+  }));
+  sel.disabled = !v.available || !v.enabled;
+  $("lockNow").disabled = !v.protecting;
+  $("setHistory").checked = st.keep_history;
+  $("themeSelect").value = st.theme;
+  const list = $("allowList");
+  list.replaceChildren();
+  if (st.allow_list === null) {
+    const li = el("li", "empty", "Locked. ");
+    const b = el("button", "link-btn", "Unlock to see");
+    b.type = "button";
+    b.addEventListener("click", async () => { if (await unlockFlow()) renderSettings(await loadSettings()); });
+    li.append(b);
+    list.append(li);
+  } else if (!st.allow_list.length) {
+    list.append(el("li", "empty", "Nothing yet."));
+  } else {
+    for (const phrase of st.allow_list) {
+      const li = el("li", "", phrase);
+      const x = el("button", "icon-btn small", "✕");
+      x.type = "button";
+      x.title = "Redact this again";
+      x.addEventListener("click", async () => {
+        const r = await api.feedback_remove_allowed(phrase);
+        if (r.locked) { if (await unlockFlow()) renderSettings(await loadSettings()); return; }
+        renderSettings(r);
+        schedule(0);
+      });
+      li.append(x);
+      list.append(li);
+    }
+  }
+}
+
+function renderHealth(h) {
+  const box = $("health");
+  const cell = (num, label) => { const d = el("div"); d.append(el("div", "bench-num", num), el("div", "muted", label)); return d; };
+  box.replaceChildren(
+    cell(h.redactions.toLocaleString(), `redactions since ${h.since}`),
+    cell(`${fmtMs(h.avg_ms)} ms`, "average time"),
+    cell(`${fmtMs(h.p95_ms)} ms`, "95% finish within"),
+    cell(`${fmtMs(h.max_ms)} ms`, "slowest"),
+    cell(String(h.guard_blocked), "network attempts blocked"),
+    cell(String(h.errors), "errors"),
+  );
+}
+
+async function changeSetting(changes) {
+  let r = await api.settings_set(changes);
+  if (r.locked) {
+    if (!(await unlockFlow())) { renderSettings(await loadSettings()); return; }
+    r = await api.settings_set(changes);
+  }
+  vaultState = r.vault;
+  renderSettings(r);
+}
+$("vaultToggle").addEventListener("change", (e) => changeSetting({ vault_enabled: e.target.checked }));
+$("lockSelect").addEventListener("change", (e) => changeSetting({ lock_minutes: Number(e.target.value) }));
+$("setHistory").addEventListener("change", (e) => changeSetting({ keep_history: e.target.checked }));
+$("themeSelect").addEventListener("change", async (e) => {
+  await changeSetting({ theme: e.target.value });
+  await loadSettings();
+});
+$("lockNow").addEventListener("click", async () => {
+  vaultState = await api.vault_lock();
+  $("settingsSheet").hidden = true;
+  lockWindow();
+});
+$("copyEmail").addEventListener("click", () => copyText($("supportEmail").textContent, "Email address copied"));
+$("copyReport").addEventListener("click", () => copyText($("report").textContent, "Report copied. Paste it into an email"));
+
+async function copyText(text, message) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = el("textarea");
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  toast(message);
+}
+
+// ------------------------------------------------------------------ feedback on labels
+const menu = $("chipMenu");
+let menuChip = null;
+output.addEventListener("click", (e) => {
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  e.stopPropagation();
+  menuChip = c;
+  tip.hidden = true;
+  $("chipMenuTitle").textContent = `[${c.dataset.label}] ${c.dataset.orig}`;
+  $("menuLabels").hidden = true;
+  menu.hidden = false;
+  const b = c.getBoundingClientRect();
+  menu.style.left = `${Math.min(b.left, window.innerWidth - menu.offsetWidth - 8)}px`;
+  const y = b.bottom + 6;
+  menu.style.top = `${y + menu.offsetHeight > window.innerHeight ? b.top - menu.offsetHeight - 6 : y}px`;
+});
+document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
+
+$("menuNever").addEventListener("click", async () => {
+  const phrase = menuChip.dataset.orig;
+  menu.hidden = true;
+  await api.feedback_never_redact(phrase);
+  toast(`"${phrase}" will not be redacted again (Settings to undo)`);
+  schedule(0);
+});
+$("menuWrong").addEventListener("click", () => {
+  const box = $("menuLabels");
+  box.replaceChildren(...labelButtons(menuChip.dataset.label, async (label) => {
+    const r = await api.feedback_report("wrong_label", label, menuChip.dataset.source, menuChip.dataset.orig);
+    menu.hidden = true;
+    toast(`Thanks. Saved as "${r.shape}" only, not the text`);
+  }));
+  box.hidden = false;
+});
+
+function labelButtons(exclude, onPick) {
+  return LABELS.filter((l) => l !== exclude).map((l) => {
+    const b = el("button", `chip ${l}`, l);
+    b.type = "button";
+    b.addEventListener("click", () => onPick(l));
+    return b;
+  });
+}
+
+// report a miss: select text on the left, then click the link that appears
+const input = $("input");
+function selectedText() { return input.value.slice(input.selectionStart, input.selectionEnd).trim(); }
+for (const ev of ["select", "keyup", "mouseup"]) {
+  input.addEventListener(ev, () => {
+    const has = selectedText().length > 0;
+    $("missBtn").hidden = !has;
+    $("inNote").hidden = has;
+  });
+}
+$("missBtn").addEventListener("click", () => {
+  const text = selectedText();
+  if (!text) return;
+  $("missLabels").replaceChildren(...labelButtons(null, async (label) => {
+    const r = await api.feedback_report("missed", label, "user", text);
+    $("missSheet").hidden = true;
+    toast(`Thanks. Saved as "${r.shape}" only, not the text`);
+  }));
+  $("missSheet").hidden = false;
+});
+$("missClose").addEventListener("click", () => { $("missSheet").hidden = true; });

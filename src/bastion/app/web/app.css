@@ -211,6 +211,49 @@ textarea::placeholder { color: var(--muted); }
 .history .empty { color: var(--muted); background: none; padding: 6px 0; }
 .save-choices { display: grid; gap: 8px; }
 
+/* ---------------------------------------------------------------- phase 9: settings, lock, feedback */
+.link-btn { border: 0; background: none; padding: 0; color: var(--blue); font: inherit; cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+.credit .link-btn { font-size: 12px; }
+.menu { position: fixed; z-index: 25; min-width: 210px; padding: 6px; border-radius: 12px; background: var(--card);
+  border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.18); display: grid; }
+.menu-title { padding: 6px 10px; font-size: 12px; color: var(--muted); max-width: 280px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.menu button { text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; cursor: pointer; }
+.menu button:hover, .menu button:focus-visible { background: var(--soft); }
+.menu-labels, .label-choices { display: grid; gap: 4px; padding: 4px; }
+.label-choices { grid-template-columns: 1fr 1fr; gap: 8px; }
+.label-choices .chip, .menu-labels .chip { cursor: pointer; text-align: center; padding: 8px; border: 0; font-size: 12.5px; }
+.settings { overflow: auto; display: grid; gap: 4px; padding-right: 4px; }
+.settings section { padding: 14px 0; border-top: 1px solid var(--line); }
+.settings section:first-child { border-top: 0; padding-top: 4px; }
+.settings h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.settings p { margin: 4px 0 8px; font-size: 13px; }
+.settings .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; font-size: 13.5px; }
+.settings select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--soft); color: var(--text); }
+.settings .warn { color: var(--red); }
+.allow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.allow li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 999px;
+  background: var(--soft); font-size: 12.5px; }
+.allow li.empty { padding: 0; background: none; color: var(--muted); }
+.health { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.health > div { padding: 10px 12px; border-radius: 12px; background: var(--soft); }
+.health .bench-num { font-size: 16px; }
+.health .muted { font-size: 11.5px; }
+.report { max-height: 160px; overflow: auto; padding: 10px 12px; border-radius: 12px; background: var(--soft);
+  font: 11.5px/1.5 ui-monospace, "SF Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lock { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%); }
+.lock-card { width: min(380px, 90vw); padding: 28px; border-radius: 22px; background: var(--card); text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+.lock-card .logo { width: 52px; height: 52px; }
+.lock-card h2 { margin: 10px 0 4px; }
+.lock-card p { margin: 0 0 18px; }
+.logo-lock { fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.output .chip { cursor: pointer; }
+
 /* ---------------------------------------------------------------- switch, toast */
 .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
 .switch input { position: absolute; opacity: 0; pointer-events: none; }

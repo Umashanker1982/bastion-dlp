@@ -26,11 +26,11 @@
     </div>
   </div>
   <div class="bar-right">
-    <button class="pill pill-bench" id="benchBtn" type="button" title="Redact 100 pages of realistic text, now">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>Redact 100 pages
-    </button>
     <button class="icon-btn" id="historyBtn" type="button" title="History" aria-label="History">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.62 2.62A8.97 8.97 0 0 0 12 3Zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H11Z"/></svg>
+    </button>
+    <button class="icon-btn" id="settingsBtn" type="button" title="Settings, health and support" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.3 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
     </button>
     <button class="pill pill-guard" id="guardPill" type="button" title="Open the Offline Guard">
       <span class="dot"></span><span id="guardText">Offline Guard</span>
@@ -63,7 +63,9 @@
     <div class="drop" id="drop" hidden><div>Drop a .txt, .docx or .pdf file<br><span class="muted">It is read on this computer only</span></div></div>
     <textarea id="input" spellcheck="false" autocomplete="off"
       placeholder="Type or paste text, or drop a file here. It is redacted as you type, on this computer only."></textarea>
-    <div class="card-foot"><span id="inStats">0 words</span><span class="muted">Nothing leaves this computer</span></div>
+    <div class="card-foot"><span id="inStats">0 words</span>
+      <button class="link-btn" id="missBtn" type="button" hidden>Report selection as missed</button>
+      <span class="muted" id="inNote">Nothing leaves this computer</span></div>
   </section>
 
   <section class="card" aria-labelledby="outTitle">
@@ -96,6 +98,7 @@
 
 <footer class="credit">
   Developed by <strong>Uma Shanker</strong> <span class="sep">·</span> Bastion v__VERSION__ <span class="sep">·</span> 100% offline, nothing leaves this computer
+  <span class="sep">·</span> <button class="link-btn" id="helpLink" type="button">Help &amp; support</button>
 </footer>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
@@ -164,6 +167,81 @@
       <button class="btn btn-primary btn-wide" id="saveDocx" type="button">Word document (.docx)</button>
       <button class="btn btn-wide" id="saveTxt" type="button">Plain text (.txt)</button>
     </div>
+  </div>
+</div>
+
+<div class="menu" id="chipMenu" role="menu" hidden>
+  <div class="menu-title" id="chipMenuTitle"></div>
+  <button type="button" role="menuitem" id="menuNever">Never redact this</button>
+  <button type="button" role="menuitem" id="menuWrong">Wrong label…</button>
+  <div class="menu-labels" id="menuLabels" hidden></div>
+</div>
+
+<div class="sheet-wrap" id="missSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="missTitle">
+    <div class="sheet-head"><h2 id="missTitle">Report a miss</h2>
+      <button class="icon-btn" id="missClose" type="button" aria-label="Close">✕</button></div>
+    <p class="sheet-lead">What should the selected text have been? Only its shape is saved (for example
+      “Xx Xx” for a two-word name), never the text itself.</p>
+    <div class="label-choices" id="missLabels"></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="settingsSheet" hidden>
+  <div class="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-head"><h2 id="settingsTitle">Settings</h2>
+      <button class="icon-btn" id="settingsClose" type="button" aria-label="Close">✕</button></div>
+    <div class="settings">
+      <section>
+        <h3>Vault Lock</h3>
+        <p class="muted" id="vaultText"></p>
+        <div class="row"><label class="switch"><input type="checkbox" id="vaultToggle"><span class="track"><span class="knob"></span></span><span>Protect history with my computer's sign-in</span></label></div>
+        <div class="row"><span>Lock the window after</span>
+          <select id="lockSelect" aria-label="Lock after"></select></div>
+        <div class="row"><button class="btn" id="lockNow" type="button">Lock now</button></div>
+      </section>
+      <section>
+        <h3>History</h3>
+        <div class="row"><label class="switch"><input type="checkbox" id="setHistory"><span class="track"><span class="knob"></span></span><span>Keep copied and saved redactions (redacted text only)</span></label></div>
+      </section>
+      <section>
+        <h3>Appearance</h3>
+        <div class="row"><span>Theme</span>
+          <select id="themeSelect" aria-label="Theme"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      </section>
+      <section>
+        <h3>Never redact</h3>
+        <p class="muted">Phrases you marked as not sensitive. Click a label in the result to add one.</p>
+        <ul class="allow" id="allowList"></ul>
+      </section>
+      <section>
+        <h3>Health</h3>
+        <div class="health" id="health"></div>
+        <div class="row"><span class="muted">See how fast Bastion is on this computer: 100 pages of 500 words.</span>
+          <button class="btn" id="benchBtn" type="button">Run speed test (100 pages)</button></div>
+      </section>
+      <section id="supportSection">
+        <h3>Help &amp; support</h3>
+        <p>Questions or problems? Email <strong id="supportEmail"></strong>
+          <button class="btn" id="copyEmail" type="button">Copy email</button></p>
+        <p class="muted">The report below helps fix problems. It contains version, system and speed numbers,
+          never your text. Bastion never sends it: copy it into an email yourself.</p>
+        <pre class="report" id="report"></pre>
+        <button class="btn btn-primary" id="copyReport" type="button">Copy report</button>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="lock" id="lockScreen" hidden>
+  <div class="lock-card">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2.5 4.5 6.8v8.4c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V6.8L16 2.5Z" class="logo-shield"/>
+      <path d="M12 15v-2.5a4 4 0 0 1 8 0V15m-9.5 0h11v7h-11z" class="logo-lock"/>
+    </svg>
+    <h2>Bastion is locked</h2>
+    <p class="muted" id="lockText">Unlock with your computer's sign-in.</p>
+    <button class="btn btn-primary btn-wide" id="unlockBtn" type="button">Unlock</button>
   </div>
 </div>
 

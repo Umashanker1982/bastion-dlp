@@ -55,6 +55,8 @@ class Engine:
                  gazetteer: gz.Gazetteer | None = None) -> None:
         self.detectors: list[Detector] = detectors if detectors is not None else default_detectors()
         self.gz = gazetteer if gazetteer is not None else gz.default()
+        # Phrases the user marked "never redact this" (Settings > feedback), lower case.
+        self.user_allow: frozenset[str] = frozenset()
 
     @property
     def detector_names(self) -> list[str]:
@@ -73,7 +75,7 @@ class Engine:
             timings[det.name] = (time.perf_counter_ns() - t) / 1e6
 
         t = time.perf_counter_ns()
-        spans = judge(text, candidates, self.gz)
+        spans = self._allowed(text, judge(text, candidates, self.gz))
         timings["judge"] = (time.perf_counter_ns() - t) / 1e6
 
         t = time.perf_counter_ns()
@@ -81,6 +83,11 @@ class Engine:
         timings["apply"] = (time.perf_counter_ns() - t) / 1e6
 
         return RedactionResult(redacted, spans, timings, (time.perf_counter_ns() - t_total) / 1e6)
+
+    def _allowed(self, text: str, spans: list[Span]) -> list[Span]:
+        if not self.user_allow:
+            return spans
+        return [s for s in spans if " ".join(text[s.start:s.end].split()).lower() not in self.user_allow]
 
     def run_many(self, texts: list[str]) -> list[RedactionResult]:
         """Redact many texts (pages of a document). Same results as calling run() on
@@ -104,7 +111,7 @@ class Engine:
         judge_ms = apply_ms = 0.0
         for text, candidates in zip(texts, per_text):
             t = time.perf_counter_ns()
-            spans = judge(text, candidates, self.gz)
+            spans = self._allowed(text, judge(text, candidates, self.gz))
             t2 = time.perf_counter_ns()
             redacted = apply(text, spans)
             t3 = time.perf_counter_ns()

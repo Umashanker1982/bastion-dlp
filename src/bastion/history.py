@@ -32,25 +32,16 @@ def history_path() -> Path:
     return _dir() / "history.jsonl"
 
 
-def settings_path() -> Path:
-    return _dir() / "settings.json"
-
-
-def _read_settings() -> dict[str, Any]:
-    try:
-        return json.loads(settings_path().read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-
-
 def enabled() -> bool:
-    return bool(_read_settings().get("keep_history", True))
+    from bastion import settings
+
+    return bool(settings.get("keep_history"))
 
 
 def set_enabled(on: bool) -> None:
-    s = _read_settings()
-    s["keep_history"] = bool(on)
-    _write_atomic(settings_path(), json.dumps(s, indent=2))
+    from bastion import settings
+
+    settings.update(keep_history=bool(on))
 
 
 def _write_atomic(path: Path, content: str) -> None:

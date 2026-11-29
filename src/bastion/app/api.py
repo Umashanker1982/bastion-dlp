@@ -13,10 +13,11 @@ import time
 from pathlib import Path, PurePath
 from typing import Any
 
-from bastion import __version__, guard, history
+from bastion import __version__, feedback, guard, history, metrics, settings, vault
 from bastion.types import Span
 
 LIMIT_MS = 1000.0
+SUPPORT_EMAIL = "singamsettishanker@gmail.com"
 MAX_CHARS = 1_000_000  # about 150,000 words: beyond this the app asks to use a file instead
 
 
@@ -50,6 +51,8 @@ class Api:
         self._last: dict[str, Any] | None = None
         self._last_source = "typed"
         self._bench: dict[str, Any] = {"running": False}
+        self._vault = vault.Vault()
+        self._vault_availability: vault.Availability | None = None
 
     # ------------------------------------------------------------------ start-up
     def start_loading(self) -> None:
@@ -61,9 +64,11 @@ class Api:
             from bastion.engine import default_engine
 
             self._engine = default_engine()
+            self._engine.user_allow = frozenset(feedback.allow_list())
             self._ready_ms = (time.perf_counter() - self._started) * 1000
         except Exception as exc:  # noqa: BLE001  (shown in the window, not a crash)
             self._error = f"{type(exc).__name__}: {exc}"
+            metrics.error(f"start-up: {type(exc).__name__}")
         finally:
             self._ready.set()
 
@@ -102,6 +107,7 @@ class Api:
         for s in result.spans:
             counts[s.label.value] = counts.get(s.label.value, 0) + 1
         words = len(text.split())
+        metrics.record(result.elapsed_ms, words, len(result.spans))
         self._last = {"redacted": result.text, "words": words, "found": len(result.spans), "counts": counts,
                       "elapsed_ms": result.elapsed_ms}
         return {
@@ -145,6 +151,7 @@ class Api:
             data = base64.b64decode(data_b64, validate=True)
             doc = read_document(str(name), data)
         except (DocumentError, binascii.Error, ValueError) as exc:
+            metrics.error(f"open file: {type(exc).__name__}")
             return {"error": str(exc) if isinstance(exc, DocumentError) else "The file could not be read."}
         self._doc = doc
         self._last_source = f"{doc.kind} file"
@@ -194,6 +201,7 @@ class Api:
                 target.write_text(result["redacted"], encoding="utf-8", newline="")
                 found = result["found"]
         except (OSError, DocumentError) as exc:
+            metrics.error(f"save: {type(exc).__name__}")
             return {"error": f"Could not save: {exc}"}
         self.record_export("saved")
         return {"saved": True, "path": str(target), "found": found, "kind": "docx" if as_docx else "txt"}
@@ -207,15 +215,148 @@ class Api:
                            elapsed_ms=self._last["elapsed_ms"])
 
     def history_list(self) -> dict[str, Any]:
+        if not self._vault_open():
+            return {"locked": True, **self.vault_status()}
         return {"enabled": history.enabled(), "entries": history.entries(), "path": str(history.history_path())}
 
     def history_clear(self) -> dict[str, Any]:
+        if not self._vault_open():
+            return {"locked": True, **self.vault_status()}
         history.clear()
         return self.history_list()
 
     def history_enable(self, on: bool) -> dict[str, Any]:
+        if not self._vault_open():
+            return {"locked": True, **self.vault_status()}
         history.set_enabled(bool(on))
         return self.history_list()
+
+    # ------------------------------------------------------------------ vault lock
+    def _availability(self) -> vault.Availability:
+        if self._vault_availability is None or not self._vault_availability.available:
+            self._vault_availability = vault.availability()
+        return self._vault_availability
+
+    def _protecting(self) -> bool:
+        """The vault protects only when it is on AND the system can verify the owner.
+        (If it cannot, a locked history could never be opened again.)"""
+        return bool(settings.get("vault_enabled")) and self._availability().available
+
+    def _vault_open(self) -> bool:
+        if not self._protecting():
+            return True
+        return self._vault.is_unlocked(settings.get("lock_minutes"))
+
+    def vault_status(self) -> dict[str, Any]:
+        s = settings.load()
+        a = self._availability()
+        return {"enabled": s["vault_enabled"], "available": a.available, "method": a.method, "detail": a.detail,
+                "protecting": self._protecting(), "unlocked": self._vault_open(), "lock_minutes": s["lock_minutes"]}
+
+    def vault_unlock(self) -> dict[str, Any]:
+        """Ask the operating system to confirm the owner (PIN or password). Bastion never sees it."""
+        s = settings.load()
+        if not s["vault_enabled"]:
+            return {"result": "verified", **self.vault_status()}
+        if not self._availability().available:
+            return {"result": "unavailable", **self.vault_status()}
+        result = self._vault.unlock(s["lock_minutes"])
+        return {"result": result.value, **self.vault_status()}
+
+    def vault_lock(self) -> dict[str, Any]:
+        self._vault.lock()
+        return self.vault_status()
+
+    def vault_touch(self) -> bool:
+        self._vault.touch(settings.get("lock_minutes"))
+        return self._vault_open()
+
+    # ------------------------------------------------------------------ settings
+    def settings_get(self) -> dict[str, Any]:
+        return {**settings.load(), "lock_choices": list(settings.LOCK_CHOICES), "vault": self.vault_status(),
+                "allow_list": sorted(feedback.allow_list()) if self._vault_open() else None}
+
+    def settings_set(self, changes: dict[str, Any]) -> dict[str, Any]:
+        changes = dict(changes or {})
+        # Turning the vault off, or making it lock less often, needs the owner first.
+        current = settings.load()
+        new_minutes = changes.get("lock_minutes", current["lock_minutes"])
+        try:
+            new_minutes = int(new_minutes)
+        except (TypeError, ValueError):
+            new_minutes = current["lock_minutes"]
+        weakening = ("vault_enabled" in changes and not changes["vault_enabled"]) or (
+            new_minutes != current["lock_minutes"]
+            and (new_minutes == 0 or (current["lock_minutes"] and new_minutes > current["lock_minutes"])))
+        if weakening and not self._vault_open():
+            return {"locked": True, **self.settings_get()}
+        if "lock_minutes" in changes:
+            try:
+                changes["lock_minutes"] = int(changes["lock_minutes"])
+            except (TypeError, ValueError):
+                changes.pop("lock_minutes")
+        settings.update(**changes)
+        return self.settings_get()
+
+    # ------------------------------------------------------------------ feedback
+    def feedback_never_redact(self, phrase: str) -> dict[str, Any]:
+        items = feedback.never_redact(str(phrase))
+        if self._engine is not None:
+            self._engine.user_allow = frozenset(items)
+        return {"allow_list": len(items)}
+
+    def feedback_remove_allowed(self, phrase: str) -> dict[str, Any]:
+        if not self._vault_open():
+            return {"locked": True}
+        items = feedback.remove_allowed(str(phrase))
+        if self._engine is not None:
+            self._engine.user_allow = frozenset(items)
+        return self.settings_get()
+
+    def feedback_report(self, kind: str, label: str, source: str, text: str) -> dict[str, Any]:
+        if kind not in ("wrong_label", "missed"):
+            return {"error": "Unknown feedback"}
+        entry = feedback.report(kind, str(label), str(source), str(text))
+        return {"saved": True, "shape": entry["shape"]}
+
+    # ------------------------------------------------------------------ health and support
+    def health(self) -> dict[str, Any]:
+        return {**metrics.snapshot(), "guard_blocked": len(guard.blocked_attempts()), "feedback": feedback.summary()}
+
+    def support_info(self) -> dict[str, Any]:
+        return {"email": SUPPORT_EMAIL, "report": self.support_report()}
+
+    def support_report(self) -> str:
+        """A diagnostic report for the user to paste into an email. Numbers and settings
+        only: no redacted or original text. Error messages are redacted first."""
+        import os
+        import platform
+
+        from bastion import gazetteer
+
+        h = metrics.snapshot()
+        scrub = (lambda m: self._engine.run(m).text) if self._engine is not None else (lambda m: "[hidden]")
+        st = self.status()
+        lines = [
+            f"Bastion {__version__} diagnostic report",
+            f"Created: {time.strftime('%Y-%m-%d %H:%M')}",
+            f"System: {platform.system()} {platform.release()} ({platform.machine()}), {os.cpu_count()} CPUs",
+            f"Python: {platform.python_version()}",
+            f"Engine: ready={st['ready']}, start-up {st['ready_ms']} ms, detectors {', '.join(st['detectors'])}",
+            f"Lists: {gazetteer.default().sizes if st['ready'] else 'not loaded'} (from {st['lists_from']})",
+            f"Offline Guard: armed={guard.is_armed()}, blocked attempts {len(guard.blocked_attempts())}",
+            f"Vault Lock: {self.vault_status()}",
+            f"Settings: {settings.load()}",
+            f"Health since {h['since']}: {h['redactions']} redactions, {h['words']} words, avg {h['avg_ms']} ms, "
+            f"p95 {h['p95_ms']} ms, slowest {h['max_ms']} ms, errors {h['errors']}",
+            f"Feedback: {feedback.summary()}",
+            "Recent errors (redacted):",
+            *([f"  {scrub(e)}" for e in h["recent_errors"]] or ["  none"]),
+            "",
+            "This report contains no text you redacted. Bastion never sends it: you choose whether to email it.",
+        ]
+        return "\n".join(lines)
+
 
     # ------------------------------------------------------------------ redact 100 pages
     def benchmark_start(self, pages: int = 100) -> dict[str, Any]:
