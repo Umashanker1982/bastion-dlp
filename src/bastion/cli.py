@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import sys
+import time
 
 from bastion import __version__
-from bastion.redact import redact_detailed
+from bastion import gazetteer
+from bastion.engine import default_engine
 
 SAMPLE = (
     "During yesterday's sync at 450 Lexington Ave, New York, Rahul Sharma and Emily Carter "
@@ -19,14 +21,24 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Bastion {__version__}")
         return 0
     text = " ".join(args) if args and args[0] != "--demo" else SAMPLE
-    result = redact_detailed(text)
+
+    t = time.perf_counter()
+    engine = default_engine()
+    engine.run("warm up")
+    startup_ms = (time.perf_counter() - t) * 1000
+    sizes = gazetteer.default().sizes
+
+    result = engine.run(text)
     print(f"Bastion {__version__}")
+    print(f"Detectors: {', '.join(engine.detector_names)}  ·  start-up {startup_ms:.0f} ms")
+    print("Lists    : " + ", ".join(f"{k.replace('_', ' ')} {v:,}" for k, v in sizes.items()))
+    print()
     print("Input : " + text)
     print("Output: " + result.text)
     print()
     print(f"Found {len(result.spans)}:")
     for s in result.spans:
-        print(f"  {s.label.tag:<16} {text[s.start:s.end]!r:<32} {s.source} ({s.confidence:.2f})")
-    stages = " · ".join(f"{k} {v:.3f}" for k, v in result.timings_ms.items())
-    print(f"\nTime  : {result.elapsed_ms:.3f} ms  ({stages})")
+        print(f"  {s.label.tag:<16} {text[s.start:s.end]!r:<32} {s.source:<26} {s.confidence:.2f}")
+    stages = " · ".join(f"{k} {v:.2f}" for k, v in result.timings_ms.items())
+    print(f"\nTime  : {result.elapsed_ms:.2f} ms  ({stages})")
     return 0

@@ -4,7 +4,7 @@
 
 Bastion finds and redacts sensitive information in text (names, addresses, client companies, internal project names, job titles, handles and dates of birth) **without an LLM**, **fully offline**, in **under 1 second** for a full page.
 
-> **Status: Phase 1 of 12 (project setup).** Detection is built in phases 2 to 4. This README is completed in phase 11.
+> **Status: Phase 3 of 12.** Patterns, name and place lists, and spaCy NER are in place; the judge (phase 4) makes the sample match exactly. This README is completed in phase 11.
 
 ## Example (the brief's verification case)
 
@@ -25,6 +25,10 @@ uv run bastion --demo   # redact the sample text
 ```
 
 Or use the run scripts: `run.bat` (Windows) or `./run.sh` (macOS / Linux).
+
+## Data
+
+Name and place lists come from public, openly licensed datasets. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
 ## Rules this project follows
 

@@ -1,0 +1,95 @@
+# Curated places, written for Bastion. One per line. Always "clear".
+# Indian cities and well-known urban localities
+Hyderabad
+Secunderabad
+Bengaluru
+Bangalore
+Chennai
+Mumbai
+Delhi
+New Delhi
+Kolkata
+Pune
+Ahmedabad
+Jaipur
+Lucknow
+Kochi
+Coimbatore
+Visakhapatnam
+Vijayawada
+Noida
+Gurugram
+Gurgaon
+Navi Mumbai
+Thane
+Mysuru
+Mysore
+Indore
+Nagpur
+Chandigarh
+Bhubaneswar
+Jubilee Hills
+Banjara Hills
+Hitech City
+HITEC City
+Gachibowli
+Madhapur
+Kondapur
+Kukatpally
+Begumpet
+Ameerpet
+Somajiguda
+Manikonda
+Koramangala
+Indiranagar
+Whitefield
+Electronic City
+Jayanagar
+Malleshwaram
+HSR Layout
+Marathahalli
+Andheri
+Bandra
+Powai
+Worli
+Juhu
+Lower Parel
+Connaught Place
+Saket
+Vasant Kunj
+Dwarka
+Salt Lake
+Anna Nagar
+T Nagar
+Adyar
+Velachery
+Hinjewadi
+Kharadi
+Baner
+Viman Nagar
+# US and world cities often seen in business text
+New York
+New York City
+San Francisco
+Los Angeles
+Chicago
+Seattle
+Austin
+Boston
+Dallas
+Houston
+Atlanta
+Denver
+Miami
+Mountain View
+Palo Alto
+San Jose
+Washington
+London
+Singapore
+Dubai
+Toronto
+Sydney
+Berlin
+Paris
+Tokyo

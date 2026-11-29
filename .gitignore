@@ -8,3 +8,4 @@ build/
 .env
 # local runtime data (logs, metrics, feedback) is never committed
 userdata/
+data_cache/

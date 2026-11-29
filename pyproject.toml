@@ -1,18 +1,29 @@
 [project]
 name = "bastion-dlp"
-version = "0.2.0"
+version = "0.3.0"
 description = "Bastion: Offline PII & DLP Scrubber. Redacts names, addresses, clients and project secrets without an LLM, fully offline."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Umashanker" }]
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "spacy>=3.8,<3.9",
+    "en-core-web-md",
+]
 
 [project.scripts]
 bastion = "bastion.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8.3"]
+# Used only by scripts/build_data.py (one-time dataset build), never by the app.
+build = ["wordfreq>=3.1"]
+
+[tool.uv]
+default-groups = ["dev", "build"]
+
+[tool.uv.sources]
+en-core-web-md = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl" }
 
 [build-system]
 requires = ["hatchling"]
@@ -20,6 +31,9 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/bastion"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

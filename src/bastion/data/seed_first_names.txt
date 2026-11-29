@@ -1,0 +1,17 @@
+# Curated first names (Indian and Western), written for Bastion. Always "clear".
+# The full lists are built by scripts/build_data.py from public datasets.
+Aarav Aditi Aditya Ajay Akash Akshay Amit Amitabh Ananya Anand Anil Anita Anjali Ankit Ankita Anup Anusha
+Arjun Arun Aruna Arvind Asha Ashok Ayesha Bhavana Bhavya Chandra Chitra Deepa Deepak Deepika Dev Devika
+Dinesh Divya Durga Gaurav Geeta Gita Gopal Harish Harsha Hema Ishaan Jaya Jayant Kalpana Kamal Karan
+Karthik Kavitha Kavya Keerthi Kiran Krishna Kumar Lakshmi Lalitha Madhav Madhavi Mahesh Manish Manoj
+Meena Meera Mohan Mukesh Murali Nagaraj Naveen Neha Nikhil Nisha Padma Pallavi Pooja Pradeep Prakash
+Pranav Prasad Praveen Priya Priyadarshini Priyanka Rahul Raj Raja Rajesh Rajiv Rakesh Ramesh Ravi Rekha
+Rohan Rohit Sachin Sai Sameer Sandeep Sanjay Santosh Saranya Sarita Satish Shalini Shankar Sharmila
+Shilpa Shiva Shreya Shruti Siddharth Smita Sneha Sonia Sowmya Sridhar Srinivas Sudha Sudhir Sumit Sunil
+Sunita Suresh Swati Tanvi Uma Umashanker Usha Varun Vasanth Venkat Venkatesh Vidya Vijay Vikram Vinay
+Vinod Vishal Vivek Yash Yogesh
+Aaron Adam Alice Austin Jordan Amanda Amy Andrew Anna Anthony Ashley Barbara Benjamin Brian Carol Catherine Charles
+Christopher Daniel David Deborah Donald Elizabeth Emily Emma Eric Ethan Frank Gary George Hannah Helen
+James Jason Jennifer Jessica John Jonathan Joseph Joshua Karen Kevin Laura Linda Lisa Margaret Maria
+Mark Mary Matthew Megan Melissa Michael Michelle Nancy Nicholas Olivia Patricia Paul Rachel Rebecca
+Richard Robert Ryan Samantha Sandra Sarah Scott Sophia Stephanie Steven Susan Thomas Timothy William

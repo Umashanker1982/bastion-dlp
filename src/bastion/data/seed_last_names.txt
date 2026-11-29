@@ -1,0 +1,9 @@
+# Curated surnames (Indian and Western), written for Bastion. Always "clear".
+Agarwal Ahuja Arora Banerjee Bhat Bhatt Bose Chakraborty Chatterjee Chaudhary Chopra Das Desai Deshpande
+Dubey Dutta Gandhi Ghosh Goswami Gowda Gupta Iyengar Iyer Jain Joshi Kapoor Khan Khanna Kulkarni Kumar
+Malhotra Mehta Menon Mishra Mukherjee Murthy Naidu Nair Narayanan Pandey Patel Patil Pillai Prasad Rajan
+Rao Rathore Reddy Saxena Sen Sethi Shah Sharma Shetty Singh Sinha Srinivasan Subramaniam Swamy Thakur
+Tiwari Trivedi Varma Verma Yadav
+Anderson Baker Brown Campbell Carter Clark Collins Davis Edwards Evans Garcia Green Hall Harris Jenkins
+Johnson Jones Lee Lewis Martin Martinez Miller Mitchell Moore Nelson Parker Perez Phillips Roberts
+Robinson Rodriguez Smith Taylor Thomas Thompson Turner Walker White Williams Wilson Wright
