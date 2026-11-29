@@ -1,0 +1,370 @@
+{
+  "version": "0.6.0",
+  "sets": [
+    {
+      "set": "dev",
+      "examples": 106,
+      "strict": {
+        "all": {
+          "tp": 93,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.9588,
+          "recall": 1.0,
+          "f1": 0.9789
+        },
+        "ADDRESS": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9524,
+          "recall": 1.0,
+          "f1": 0.9756
+        },
+        "CLIENT_NAME": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        },
+        "COMPANY_INFO": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAME": {
+          "tp": 34,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        },
+        "SENSITIVE_INFO": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "lenient": {
+        "all": {
+          "tp": 93,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.9588,
+          "recall": 1.0,
+          "f1": 0.9789
+        },
+        "ADDRESS": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9524,
+          "recall": 1.0,
+          "f1": 0.9756
+        },
+        "CLIENT_NAME": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        },
+        "COMPANY_INFO": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAME": {
+          "tp": 34,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        },
+        "SENSITIVE_INFO": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "leak_rate": 0.0,
+      "sensitive_chars": 1168,
+      "leaked_chars": 0,
+      "exact_sentences": 102,
+      "trap_sentences": 42,
+      "trap_false_alarms": 3,
+      "elapsed_ms": 161.96,
+      "errors": [
+        {
+          "line": 25,
+          "category": "meetings and email",
+          "text": "The offsite will be in Goa this year.",
+          "missed": [],
+          "extra": [
+            "Goa [ADDRESS]"
+          ]
+        },
+        {
+          "line": 44,
+          "category": "engineering",
+          "text": "Grafana dashboards for the checkout API are owned by Sarah Jenkins.",
+          "missed": [],
+          "extra": [
+            "API [CLIENT_NAME]"
+          ]
+        },
+        {
+          "line": 107,
+          "category": "traps (nothing to redact)",
+          "text": "Grace period for the payment is 30 days.",
+          "missed": [],
+          "extra": [
+            "Grace [NAME]"
+          ]
+        },
+        {
+          "line": 121,
+          "category": "traps (nothing to redact)",
+          "text": "Hunter and Gatherer are the two roles in the game design.",
+          "missed": [],
+          "extra": [
+            "Hunter [NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "test",
+      "examples": 86,
+      "strict": {
+        "all": {
+          "tp": 74,
+          "fp": 7,
+          "fn": 4,
+          "precision": 0.9136,
+          "recall": 0.9487,
+          "f1": 0.9308
+        },
+        "ADDRESS": {
+          "tp": 15,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.7895,
+          "recall": 0.9375,
+          "f1": 0.8571
+        },
+        "CLIENT_NAME": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9412,
+          "f1": 0.9697
+        },
+        "COMPANY_INFO": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAME": {
+          "tp": 27,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.9,
+          "recall": 0.931,
+          "f1": 0.9153
+        },
+        "SENSITIVE_INFO": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "lenient": {
+        "all": {
+          "tp": 75,
+          "fp": 6,
+          "fn": 3,
+          "precision": 0.9259,
+          "recall": 0.9615,
+          "f1": 0.9434
+        },
+        "ADDRESS": {
+          "tp": 16,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.8421,
+          "recall": 1.0,
+          "f1": 0.9143
+        },
+        "CLIENT_NAME": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9412,
+          "f1": 0.9697
+        },
+        "COMPANY_INFO": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAME": {
+          "tp": 27,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.9,
+          "recall": 0.931,
+          "f1": 0.9153
+        },
+        "SENSITIVE_INFO": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "leak_rate": 0.0,
+      "sensitive_chars": 846,
+      "leaked_chars": 0,
+      "exact_sentences": 79,
+      "trap_sentences": 28,
+      "trap_false_alarms": 2,
+      "elapsed_ms": 129.65,
+      "errors": [
+        {
+          "line": 5,
+          "category": "meetings and email",
+          "text": "Deepika Nair will present the migration plan to Capgemini on Wednesday.",
+          "missed": [
+            "Capgemini [CLIENT_NAME]"
+          ],
+          "extra": [
+            "Capgemini [ADDRESS]"
+          ]
+        },
+        {
+          "line": 23,
+          "category": "engineering",
+          "text": "Tejas merged the hotfix for the login bug into the release branch.",
+          "missed": [
+            "Tejas [NAME]"
+          ],
+          "extra": [
+            "Tejas [ADDRESS]"
+          ]
+        },
+        {
+          "line": 32,
+          "category": "engineering",
+          "text": "Divya is pairing with Mark Thompson on the React Native app.",
+          "missed": [
+            "Divya [NAME]"
+          ],
+          "extra": [
+            "Divya [ADDRESS]"
+          ]
+        },
+        {
+          "line": 33,
+          "category": "engineering",
+          "text": "Use Postman to test the new GraphQL endpoint before the demo.",
+          "missed": [],
+          "extra": [
+            "Use Postman [NAME]"
+          ]
+        },
+        {
+          "line": 37,
+          "category": "engineering",
+          "text": "Harsha Vardhan wrote the Helm chart for the Spark operator.",
+          "missed": [],
+          "extra": [
+            "Spark [NAME]"
+          ]
+        },
+        {
+          "line": 45,
+          "category": "addresses",
+          "text": "Deliver the servers to H.No. 8-2-293, Banjara Hills, Hyderabad.",
+          "missed": [
+            "H.No. 8-2-293, Banjara Hills, Hyderabad [ADDRESS]"
+          ],
+          "extra": [
+            "H.No. 8-2-293, Banjara Hills, Hyderabad. [ADDRESS]"
+          ]
+        },
+        {
+          "line": 89,
+          "category": "traps (nothing to redact)",
+          "text": "Grace will be given for late submissions this week.",
+          "missed": [],
+          "extra": [
+            "Grace [NAME]"
+          ]
+        }
+      ]
+    }
+  ]
+}

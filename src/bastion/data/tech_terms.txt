@@ -46,6 +46,7 @@ Podman
 Redis
 Mongo
 Cassandra
+Databricks
 Kafka Topic
 Jenkins Job
 Jenkins Build

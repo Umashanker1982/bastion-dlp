@@ -151,7 +151,7 @@ VERSIONED_RE = re.compile(
 SERVER_RE = re.compile(r"\b(?=[a-z0-9\-]*\d)[a-z][a-z0-9]*(?:-[a-z0-9]+){1,5}\b")
 INTERNAL_HOST_RE = re.compile(
     r"\b(?:https?://)?[a-z0-9][a-z0-9.\-]*\.(?:internal|corp|local|lan|intranet|intra)\b"
-    r"(?:[/:][^\s,;)\]]*)?"
+    r"(?:[/:][^\s,;)\]]*[^\s,;)\].!?:'\"])?"   # a path, but not a sentence's final "."
 )
 
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b")

@@ -30,7 +30,8 @@ def main(argv: list[str] | None = None) -> int:
 
     result = engine.run(text)
     print(f"Bastion {__version__}")
-    print(f"Detectors: {', '.join(engine.detector_names)}  ·  start-up {startup_ms:.0f} ms")
+    print(f"Detectors: {', '.join(engine.detector_names)}  ·  start-up {startup_ms:.0f} ms "
+          f"(lists from {gazetteer.load_source})")
     print("Lists    : " + ", ".join(f"{k.replace('_', ' ')} {v:,}" for k, v in sizes.items()))
     print()
     print("Input : " + text)

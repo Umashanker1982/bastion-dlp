@@ -57,8 +57,15 @@ class SpacyDetector:
         self.nlp = nlp
 
     def detect(self, text: str) -> list[Span]:
+        return self._spans(text, self.nlp(text))
+
+    def detect_many(self, texts: list[str]) -> list[list[Span]]:
+        """All texts through the model in batches (faster than one at a time)."""
+        return [self._spans(t, doc) for t, doc in zip(texts, self.nlp.pipe(texts, batch_size=64))]
+
+    def _spans(self, text: str, doc: Any) -> list[Span]:
         spans: list[Span] = []
-        for ent in self.nlp(text).ents:
+        for ent in doc.ents:
             mapped = LABEL_MAP.get(ent.label_)
             if mapped is None:
                 continue

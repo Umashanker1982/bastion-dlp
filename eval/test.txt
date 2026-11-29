@@ -1,0 +1,100 @@
+# Bastion held-out test set. Written before Bastion was run on it.
+# NEVER tune rules on these sentences: score once per release and report as-is.
+
+## meetings and email
+[[Deepika Nair|NAME]] will present the migration plan to [[Capgemini|CLIENT_NAME]] on Wednesday.
+Thanks [[Suresh|NAME]], the vendor onboarding form is complete.
+[[Robert Anderson|NAME]] from [[Morgan Stanley|CLIENT_NAME]] asked for the latest SLA report.
+Please add [[Harini Subramanian|NAME]] to the weekly sync invite.
+[[Nikhil Joshi|NAME]] and [[Pooja Sharma|NAME]] are covering the support rotation.
+I have shared the deck with [[Laura Chen|NAME]] at [[laura.chen@northwind.com|SENSITIVE_INFO]].
+[[Cognizant|CLIENT_NAME]] requested a change in the payment terms.
+Can [[Manoj|NAME]] join the client call with [[Barclays|CLIENT_NAME]] at 4 PM?
+The kickoff with [[Mahindra|CLIENT_NAME]] is moved to next Tuesday.
+[[Gayathri Raman|NAME]] approved the leave request for [[Varun|NAME]].
+Please reply to [[Jennifer Lopez|NAME]] before the escalation reaches the Leadership Team.
+Our account manager [[Brian O'Connor|NAME]] will visit [[Chicago|ADDRESS]] next month.
+[[Srinivas Rao|NAME]] said the [[Axis Bank|CLIENT_NAME]] team is happy with the dashboard.
+Ms. [[Fernandes|NAME]] will chair the Audit Committee meeting.
+Prof. [[Raghavan|NAME]] is reviewing our research proposal.
+Please share the minutes with everyone who attended the Town Hall.
+
+## engineering
+[[Tejas|NAME]] merged the hotfix for the login bug into the release branch.
+The canary deployment of [[Atlas v4|COMPANY_INFO]] failed on two pods.
+Restart [[api-gw-2|COMPANY_INFO]] if the health check keeps failing.
+[[Project Hermes|COMPANY_INFO]] will use Kafka Streams for the event pipeline.
+The Jenkins build broke after [[Kiran Kumar|NAME]] bumped the Gradle version.
+We need more Prometheus alerts on the checkout service.
+[[Neil|NAME]] owns the Terraform modules for the VPC and subnets.
+Our Selenium suite runs nightly on BrowserStack.
+The postmortem for the outage on [[prod-cache-01|COMPANY_INFO]] is in Confluence.
+[[Divya|NAME]] is pairing with [[Mark Thompson|NAME]] on the React Native app.
+Use Postman to test the new GraphQL endpoint before the demo.
+Ask [[Sanjay|NAME]] for access to [[jira.acme.corp|COMPANY_INFO]].
+The roadmap for [[Initiative Polaris|COMPANY_INFO]] is still in draft.
+Docker images are pushed to Artifactory after every merge.
+[[Harsha Vardhan|NAME]] wrote the Helm chart for the Spark operator.
+Kafka, Redis and Elasticsearch are running on the same node pool.
+The SRE team will run a Game Day on Thursday.
+Please rotate the secrets in Vault before the audit.
+Tag [[@devops_priya|SENSITIVE_INFO]] on the incident channel.
+The [[Mercury 2.5|COMPANY_INFO]] build is blocked by a failing unit test.
+
+## addresses
+Deliver the servers to [[H.No. 8-2-293, Banjara Hills, Hyderabad|ADDRESS]].
+The registered office is at [[55 Park Street, Kolkata|ADDRESS]].
+Our [[Austin|ADDRESS]] office is at [[500 W 2nd St, Austin, TX 78701|ADDRESS]].
+[[Neha|NAME]] commutes from [[Thane|ADDRESS]] to [[Andheri|ADDRESS]] every day.
+The workshop will be held in [[Mysuru|ADDRESS]].
+We are opening a new center in [[Coimbatore|ADDRESS]] next year.
+Mail the cheque to [[10 Downing Street, London|ADDRESS]].
+The disaster recovery site is in [[Noida|ADDRESS]].
+The client visited our campus in [[Whitefield|ADDRESS]], [[Bengaluru|ADDRESS]].
+Our European team works from [[Berlin|ADDRESS]] and [[Dublin|ADDRESS]].
+
+## hr and personal
+[[Shreya Patil|NAME]] was born on [[5 June 1994|DOB]].
+DOB: [[21/08/1985|DOB]]
+[[Abdul Rahman|NAME]]'s date of birth is [[1979-11-02|DOB]].
+[[Kavitha|NAME]] was born in [[1992|DOB]] in [[Madurai|ADDRESS]].
+Reach me on [[98765 12345|SENSITIVE_INFO]] after 6 PM.
+The candidate [[Lucas Miller|NAME]] accepted the offer letter.
+Payroll for [[Ramesh Babu|NAME]] was processed late this month.
+Contact [[recruiting@zentrix.in|SENSITIVE_INFO]] for interview slots.
+[[Aisha Khan|NAME]] is on maternity leave until August.
+Call [[+1 415 555 0199|SENSITIVE_INFO]] to reach the US help desk.
+
+## clients and finance
+[[Infosys|CLIENT_NAME]] and [[HCL Technologies|CLIENT_NAME]] both bid for the contract.
+The renewal with [[Kotak Mahindra Bank|CLIENT_NAME]] is due in Q1.
+[[Oracle|CLIENT_NAME]] sent a revised licence quote.
+We received the PO from [[Asian Paints|CLIENT_NAME]] yesterday.
+[[Bluepeak Analytics Pvt Ltd|CLIENT_NAME]] delayed the payment again.
+[[Adobe|CLIENT_NAME]] invited us to their partner summit.
+The pilot for [[State Bank of India|CLIENT_NAME]] starts in January.
+[[Swiggy|CLIENT_NAME]] wants weekly delivery reports.
+[[Pfizer|CLIENT_NAME]] approved the validation protocol.
+The deal with [[Meridian Health Systems Inc.|CLIENT_NAME]] closed this week.
+
+## traps (nothing to redact)
+The Scrum Master will facilitate the retrospective.
+Please update the Risk Register before the Steering Committee.
+The Head Office will be closed on Friday.
+Our Engineering Manager approved the PTO request.
+Update the KPIs in the Annual Report.
+The Kubernetes upgrade is scheduled for the next maintenance window.
+Merge the feature branch after the Code Review.
+The release candidate passed regression testing.
+Grace will be given for late submissions this week.
+Summer is the busiest season for the Support team.
+Rose petals were used to decorate the stage.
+We should Bill the client for the extra hours.
+Run the Smoke Test in the QA Environment.
+Our Product Owner prioritised the backlog.
+Python, Java and Kotlin are supported.
+The Chief Technology Officer will speak at the Town Hall.
+Iteration Planning starts at 10 AM.
+Monday is a public holiday in India.
+The Help Desk resolved 120 tickets last week.
+Price changes take effect in April.

@@ -1,0 +1,121 @@
+# Bastion development set. May be studied and used to improve rules (see README.md).
+
+## brief
+During yesterday's sync at [[450 Lexington Ave, New York|ADDRESS]], [[Rahul Sharma|NAME]] and [[Emily Carter|NAME]] confirmed that [[Acme Global Corp|CLIENT_NAME]] signed the contract for [[Project Chronos|COMPANY_INFO]]. The engineering team in [[Hyderabad|ADDRESS]] will migrate the [[Titan v2|COMPANY_INFO]] database before handing over access to [[Priyadarshini|NAME]].
+
+## meetings and email
+Hi team, [[Ananya Iyer|NAME]] will lead the Sprint Review tomorrow while [[Karthik|NAME]] is on leave.
+Please loop in [[Michael Brown|NAME]] from [[Deloitte|CLIENT_NAME]] before we share the Statement of Work.
+[[Sarah Johnson|NAME]] confirmed the renewal with [[Northwind Traders LLC|CLIENT_NAME]] last Friday.
+Minutes: [[Vikram Reddy|NAME]] presented the Q3 roadmap; action items are with [[Neha Gupta|NAME]].
+Can you forward the invoice to [[priya.menon@zentrix.in|SENSITIVE_INFO]] by EOD?
+Thanks [[Arjun|NAME]], I will update the Jira tickets after the standup.
+[[Jessica Martinez|NAME]] and [[David Kim|NAME]] will attend the QBR with [[Infosys|CLIENT_NAME]] in [[Bengaluru|ADDRESS]].
+Reminder: the all-hands is in the Main Conference Room at 10 AM.
+The Steering Committee approved the budget for [[Project Falcon|COMPANY_INFO]].
+[[Rohan Desai|NAME]] has moved from the Finance team to Customer Success.
+Kindly share the signed NDA with [[Lakshmi Narayanan|NAME]] at [[lakshmi.n@acmecorp.com|SENSITIVE_INFO]].
+Our Marketing Director will present the Sales Forecast to the Board on Monday.
+[[Tom Wilson|NAME]] said [[Goldman Sachs|CLIENT_NAME]] wants a demo before signing.
+Please call me on [[+91 98480 22338|SENSITIVE_INFO]] if the bridge call drops.
+[[Sneha Kulkarni|NAME]] joined [[Wipro|CLIENT_NAME]] as a Senior Software Engineer.
+Feedback from [[Tata Consultancy Services|CLIENT_NAME]] was positive overall.
+I spoke with Mr. [[Patel|NAME]] about the delayed payment.
+Dr. [[Meera Krishnan|NAME]] will review the clinical data on Thursday.
+The offsite will be in Goa this year.
+
+## engineering
+[[Siddharth|NAME]] fixed the flaky test in the Jenkins pipeline.
+The Kafka consumer lag on [[prod-db-07|COMPANY_INFO]] spiked after the deployment.
+We use Docker, Kafka and Slack for the [[Orion v3|COMPANY_INFO]] migration.
+Deploy to Azure Kubernetes Service after the Smoke Test passes in Staging.
+[[Aditya Rao|NAME]] raised a P1 Incident; the RCA is due by Friday.
+The Terraform plan for [[Project Neptune|COMPANY_INFO]] is waiting for approval.
+Logs from [[srv-mum-12|COMPANY_INFO]] show OOMKilled errors in the payments service.
+Please review my pull request before the code freeze, [[Kavya|NAME]].
+The design doc is at [[https://wiki.internal/neptune/design|COMPANY_INFO]].
+LGTM from my side, let's ship it after QA sign-off.
+Ping [[Rahul|NAME]] on Slack if Argo CD sync fails again.
+Mr. [[Jenkins|NAME]] approved the change request for the database migration.
+The Jenkins job for the nightly build failed with a timeout.
+Ruby, Python and Go are all used in the legacy monolith.
+[[Ruby Thomas|NAME]] will pair with [[Arun|NAME]] on the GraphQL gateway.
+We migrated the Redis cluster to [[cache-prd-03|COMPANY_INFO]] last night.
+Grafana dashboards for the checkout API are owned by [[Sarah Jenkins|NAME]].
+The new Helm chart deploys to the EKS cluster in us-east-1.
+After the Blue-Green Deployment we saw a 20% drop in latency.
+[[Ishaan Malhotra|NAME]] is the on-call engineer this week; escalate to [[@ishaan_m|SENSITIVE_INFO]].
+Spark jobs on Databricks are scheduled through Airflow.
+Raise a Change Request in ServiceNow before the Go/No-Go Meeting.
+[[Operation Bluebird|COMPANY_INFO]] goes live on 1 December.
+The [[Phoenix 3.1|COMPANY_INFO]] release notes are in Confluence.
+
+## addresses
+Ship the hardware to [[742 Evergreen Terrace, Austin, TX 78701|ADDRESS]].
+The new office is at [[Plot 42, Jubilee Hills, Hyderabad - 500033|ADDRESS]].
+Our [[Chennai|ADDRESS]] team moved to [[Tidel Park|ADDRESS]] in March.
+Courier the documents to [[Flat No. 7B, Sai Residency, Kondapur, Hyderabad - 500084|ADDRESS]].
+The US team sits at [[1600 Amphitheatre Parkway, Mountain View, CA|ADDRESS]].
+We have offices in [[Pune|ADDRESS]], [[Mumbai|ADDRESS]] and [[Chennai|ADDRESS]].
+Visit our branch at [[12 MG Road|ADDRESS]] for the audit.
+[[Priya|NAME]] relocated from [[Kochi|ADDRESS]] to [[Gurugram|ADDRESS]].
+The data center in [[Navi Mumbai|ADDRESS]] hosts the DR environment.
+Send the laptop to [[221B Baker Street, London|ADDRESS]].
+Our India team will handle the rollout.
+The vendor is based in [[Singapore|ADDRESS]].
+Meet me near [[Cyber Towers|ADDRESS]] at 6 PM.
+
+## hr and personal
+[[Venkatesh Iyer|NAME]] was born on [[12 March 1990|DOB]] in [[Pune|ADDRESS]].
+Employee DOB: [[03/12/1988|DOB]], joining date 01/04/2015.
+Her date of birth is [[1991-07-23|DOB]] as per the PAN card.
+[[Fatima Sheikh|NAME]] was born in [[1987|DOB]].
+The candidate [[Rakesh Yadav|NAME]] has a notice period of 60 days.
+[[Anjali Singh|NAME]]'s appraisal meeting is scheduled for next week.
+Please verify the background check for [[Mohammed Imran|NAME]].
+Contact HR at [[hr.helpdesk@acmecorp.com|SENSITIVE_INFO]] or [[(512) 555-0142|SENSITIVE_INFO]].
+The meeting is on 12 March 1990 in the archive room.
+[[Emily|NAME]]'s birthday is [[March 12th, 1987|DOB]].
+
+## clients and finance
+We invoiced [[Zentrix Technologies Pvt Ltd|CLIENT_NAME]] for the March sprint.
+The [[HDFC Bank|CLIENT_NAME]] audit found two minor issues.
+[[Johnson & Johnson|CLIENT_NAME]] renewed the master services agreement.
+Revenue from [[Microsoft|CLIENT_NAME]] grew 15% this quarter.
+[[Reliance Industries|CLIENT_NAME]] asked for a revised Statement of Work.
+The PO from [[Bajaj Finance|CLIENT_NAME]] is still pending approval.
+Our biggest client this year is [[Larsen & Toubro|CLIENT_NAME]].
+[[Hindustan Unilever|CLIENT_NAME]] wants the dashboard in Power BI.
+[[ICICI Bank|CLIENT_NAME]] signed the pilot for the KYC module.
+We lost the deal to [[Accenture|CLIENT_NAME]] on price.
+
+## traps (nothing to redact)
+Please review the Python code by Monday.
+The Project Manager will join the Monday call.
+Our Sales team met in the Board Room.
+We ate apple pie at lunch.
+By God's grace the release shipped.
+May I join the meeting?
+Will you send the report?
+Send it to the India team.
+Mark the date in your calendar.
+The Board will Review the Sales Forecast with the Marketing Director in the Main Conference Room on Monday.
+We upgraded to Python 3.12 and Windows 11.
+Read Chapter 3.2 and Section 4.1.
+In 2024 sales grew 15%.
+Our order number is 4521 and invoice 88213.
+Grace period for the payment is 30 days.
+Summer interns will join in June.
+The Data Center team met on Tuesday.
+Ask the Sales Group for numbers.
+Finance Systems will close the books.
+Hope you had a great weekend!
+Do the needful and update the tracker.
+The QBR deck is ready for review.
+Version 2.0 is out.
+Our Customer Success team will join the QBR in the Main Conference Room.
+Please share the Sales Forecast before the Steering Committee.
+The Blue-Green Deployment to Azure Kubernetes Service is planned after the Sprint Review.
+Will the new Rate Limiter handle the Black Friday traffic?
+Faith in the process is important.
+Hunter and Gatherer are the two roles in the game design.

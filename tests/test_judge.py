@@ -186,3 +186,31 @@ def test_model_span_with_a_stray_edge_word_is_trimmed_then_checked():
     t2 = "the deal with Acme Robotics for"
     out = judge(t2, [span(t2, "Acme Robotics for", C, "ner.org", 0.75)], g)
     assert [t2[s.start:s.end] for s in out] == ["Acme Robotics"] and "trimmed" in out[0].reason
+
+
+# ------------------------------------------------------------------ phase 5 rules (found on the dev set)
+
+@pytest.mark.parametrize("phrase,label,source", [
+    ("Sales Group", N, "gazetteer.name"),
+    ("Finance Systems", C, "ner.org"),
+    ("Platform Team", C, "ner.org"),
+])
+def test_internal_departments_are_dropped(phrase, label, source):
+    t = f"Ask the {phrase} for numbers."
+    assert kept(t, [span(t, phrase, label, source, 0.6)]) == []
+
+
+def test_name_with_a_weekday_is_dropped():
+    t = "Prepare for the Black Friday traffic."
+    assert kept(t, [span(t, "Black Friday", N, "gazetteer.name", 0.55)]) == []
+
+
+def test_possessive_is_trimmed_from_names():
+    t = "Anjali Singh's appraisal is next week."
+    assert kept(t, [span(t, "Anjali Singh's", N, "ner.person", 0.8)]) == [("Anjali Singh", N)]
+
+
+def test_weak_suffix_match_inside_a_job_title_is_dropped():
+    t = "She joined as a Senior Software Engineer."
+    g = g_with(tech=["Senior Software Engineer"])
+    assert kept(t, [span(t, "Senior Software", C, "pattern.org_suffix", 0.7)], g) == []

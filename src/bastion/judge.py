@@ -31,6 +31,7 @@ import re
 from dataclasses import replace
 
 from bastion import gazetteer as gz
+from bastion.detectors.patterns import DEPARTMENT_WORDS
 from bastion.types import Label, Span
 
 # Candidates below this confidence are dropped after the judge has weighed them.
@@ -73,6 +74,11 @@ TECH_PREPOSITIONS = {"on", "in", "into", "via", "over", "through"}  # not "to"/"
 # Verbs that start an instruction and are also first names ("Ping Rahul ...").
 IMPERATIVE_VERBS = {"ping", "message", "call", "email", "mail", "text", "ask", "tell", "cc", "dm",
                     "remind", "invite", "thank", "meet", "contact", "page", "loop", "tag", "notify"}
+# "Sales Group", "Finance Systems", "Platform Team": internal departments.
+DEPARTMENT_TAILS = {"group", "team", "teams", "systems", "services", "solutions", "department", "dept",
+                    "division", "unit", "office", "ops", "operations", "org", "organisation",
+                    "organization", "function", "practice", "desk", "cell", "squad", "pod", "guild"}
+WEEKDAYS = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
 LIST_SEPARATORS = {",", "and", "or", "&", "/", ", and", ", or", "or the", "and the"}
 STREET_SOURCES = ("pattern.us_street", "pattern.indian_address", "pattern.building")
 ADDRESS_GAP_RE = re.compile(r"^[ \t]*,?[ \t]*$")
@@ -93,7 +99,8 @@ def _family(span: Span) -> str:
 
 def tidy_model_spans(text: str, candidates: list[Span]) -> list[Span]:
     """The model sometimes includes a lower-case word at the edge of a span
-    ("Sprint Review for"). Trim such words so the span can be checked properly."""
+    ("Sprint Review for"). Trim such words so the span can be checked properly.
+    A name never includes its possessive "'s" ("Anjali Singh's" -> "Anjali Singh")."""
     out: list[Span] = []
     for s in candidates:
         if s.source.startswith("ner."):
@@ -109,6 +116,8 @@ def tidy_model_spans(text: str, candidates: list[Span]) -> list[Span]:
                     break
             if (start, end) != (s.start, s.end):
                 s = _note(s, f'trimmed to "{text[start:end]}"', start=start, end=end)
+        if s.label is Label.NAME and text[s.start:s.end].endswith(("'s", "’s")) and s.end - s.start > 3:
+            s = replace(s, end=s.end - 2)  # "Anjali Singh's" -> "Anjali Singh"
         out.append(s)
     return out
 
@@ -116,13 +125,44 @@ def tidy_model_spans(text: str, candidates: list[Span]) -> list[Span]:
 # ----------------------------------------------------------------------------------- 1. safe words
 
 def drop_safe(text: str, candidates: list[Span], is_safe, safe_spans: list[tuple[int, int]] | None = None) -> list[Span]:
-    """Remove list and model guesses that are, or lie inside, a safe term. Pattern
-    matches are kept: their shape is the evidence."""
-    def inside_safe(s: Span) -> bool:
-        return any(a <= s.start and s.end <= b for a, b in safe_spans or ())
+    """Remove list and model guesses that are, or lie inside, a safe term.
 
-    return [s for s in candidates
-            if s.source.startswith("pattern.") or not (is_safe(text[s.start:s.end]) or inside_safe(s))]
+    Pattern matches are kept (their shape is the evidence), except a match that sits
+    strictly inside a longer safe phrase: "Senior Software" (a weak company-suffix
+    match) inside the job title "Senior Software Engineer"."""
+    spans = safe_spans or ()
+
+    def inside_safe(s: Span) -> bool:
+        return any(a <= s.start and s.end <= b for a, b in spans)
+
+    def strictly_inside_safe(s: Span) -> bool:
+        return any(a <= s.start and s.end <= b and (b - a) > (s.end - s.start) for a, b in spans)
+
+    out = []
+    for s in candidates:
+        if s.source.startswith("pattern."):
+            if s.source == "pattern.org_suffix" and strictly_inside_safe(s):
+                continue
+        elif is_safe(text[s.start:s.end]) or inside_safe(s):
+            continue
+        out.append(s)
+    return out
+
+
+def drop_departments(text: str, candidates: list[Span]) -> list[Span]:
+    """Internal departments are not people or clients: "Sales Group", "Finance Systems".
+    Names never contain a weekday: "Black Friday"."""
+    out = []
+    for s in candidates:
+        if not s.source.startswith("pattern."):
+            words = [w.lower().strip(".,") for w in text[s.start:s.end].split()]
+            if len(words) > 1 and all(w in DEPARTMENT_WORDS for w in words[:-1]) and (
+                    words[-1] in DEPARTMENT_TAILS or words[-1] in DEPARTMENT_WORDS):
+                continue
+            if s.label is Label.NAME and any(w in WEEKDAYS for w in words):
+                continue
+        out.append(s)
+    return out
 
 
 # ----------------------------------------------------------------------------------- 2. weak model spans
@@ -343,6 +383,7 @@ def merge_addresses(text: str, spans: list[Span]) -> list[Span]:
 def judge(text: str, candidates: list[Span], g: gz.Gazetteer) -> list[Span]:
     spans = tidy_model_spans(text, candidates)
     spans = drop_safe(text, spans, g.is_safe_phrase, g.safe_spans(text))
+    spans = drop_departments(text, spans)
     spans = drop_weak_model_spans(text, spans)
     spans = apply_context(text, spans, g)
     spans = combine_agreement(spans)

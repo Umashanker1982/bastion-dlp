@@ -1,0 +1,45 @@
+{
+  "version": "0.6.0",
+  "machine": {
+    "system": "Windows 11",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.12.16",
+    "cpus": 16
+  },
+  "limit_ms": 1000.0,
+  "sample": {
+    "median_ms": 2.56,
+    "p95_ms": 6.64,
+    "max_ms": 53.71,
+    "runs": 200
+  },
+  "page_500_words": {
+    "median_ms": 27.23,
+    "p95_ms": 33.54,
+    "max_ms": 37.39,
+    "runs": 50
+  },
+  "page_500_words_stages_ms": {
+    "patterns": 0.99,
+    "gazetteer": 1.08,
+    "companies": 0.55,
+    "ner": 17.53,
+    "judge": 3.82,
+    "apply": 0.11
+  },
+  "hundred_pages": {
+    "words": 50000,
+    "one_by_one_ms": 2461,
+    "batch_ms": 1903,
+    "words_per_second": 26271,
+    "pages_per_second": 52.5
+  },
+  "startup": {
+    "lists_text_ms": 420,
+    "lists_cache_ms": 164,
+    "model_ms": 1827,
+    "ready_ms": 2566,
+    "ready_without_cache_ms": 3285
+  },
+  "times_faster_than_limit": 37
+}

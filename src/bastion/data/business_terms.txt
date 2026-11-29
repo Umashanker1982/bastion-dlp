@@ -471,3 +471,53 @@ Windows
 macOS
 iOS
 Android
+
+# --- holidays and seasons (often capitalised, never private)
+Black Friday
+Cyber Monday
+Good Friday
+Easter
+Easter Monday
+Christmas
+Christmas Eve
+Christmas Day
+New Year
+New Year's Day
+New Year's Eve
+Thanksgiving
+Memorial Day
+Labor Day
+Labour Day
+Independence Day
+Republic Day
+Gandhi Jayanti
+Diwali
+Deepavali
+Holi
+Eid
+Eid al-Fitr
+Eid al-Adha
+Pongal
+Sankranti
+Makar Sankranti
+Onam
+Dussehra
+Navratri
+Ganesh Chaturthi
+Raksha Bandhan
+Ugadi
+Baisakhi
+Lohri
+Durga Puja
+Hanukkah
+Ramadan
+Halloween
+Valentine's Day
+Boxing Day
+Spring Break
+Summer Break
+Winter Break
+Year End
+Year-End
+Festive Season
+Holiday Season

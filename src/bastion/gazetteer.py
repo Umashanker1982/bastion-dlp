@@ -22,7 +22,13 @@ Lookups are plain set membership on lower-case text: O(1) per word.
 """
 from __future__ import annotations
 
+import gc
+import hashlib
+import os
+import pickle
 import re
+import sys
+import tempfile
 from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
@@ -49,6 +55,15 @@ SOURCE_NAMES = {
 }
 
 
+_SHARED: dict[tuple[str, str], tuple[str, str]] = {}
+
+
+def _shared(value: tuple[str, str]) -> tuple[str, str]:
+    """One shared copy of each (class, sources) pair: there are only a few dozen
+    distinct pairs across 500,000 entries, so this saves memory and loading time."""
+    return _SHARED.setdefault(value, value)
+
+
 @dataclass
 class Lexicon:
     """One list (first names, surnames or places): word -> (class, sources)."""
@@ -59,11 +74,11 @@ class Lexicon:
         key = key.lower()
         old = self.entries.get(key)
         if old is None:
-            self.entries[key] = (cls, sources)
+            self.entries[key] = _shared((cls, sources))
             return
         merged_cls = "clear" if "clear" in (cls, old[0]) else "ambiguous"
         merged_src = "".join(sorted(set(old[1]) | set(sources)))
-        self.entries[key] = (merged_cls, merged_src)
+        self.entries[key] = _shared((merged_cls, merged_src))
 
     def get(self, key: str) -> tuple[str, str] | None:
         return self.entries.get(key.lower())
@@ -202,11 +217,78 @@ def load(data_dir: Path = DATA_DIR) -> Gazetteer:
                      job_titles, business_terms, tech_terms, collisions, tech_collisions)
 
 
+# ----------------------------------------------------------------------------- fast start-up cache
+#
+# Reading ~500,000 entries from the text lists takes about 0.2-0.8 s. A binary copy
+# (pickle) of the loaded lists takes about a quarter of that. The copy lives in the
+# user's own cache folder and is rebuilt automatically whenever the lists or Bastion
+# change. Any problem with it (missing, damaged, read-only disk) falls back to the text
+# lists, so the cache can only make start-up faster, never break it.
+# Set BASTION_NO_CACHE=1 to switch it off.
+
+CACHE_FORMAT = 2
+
+
+def cache_dir() -> Path:
+    if sys.platform == "win32":
+        base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+        return base / "Bastion" / "cache"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Caches" / "Bastion"
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "bastion"
+
+
+def _fingerprint(data_dir: Path) -> str:
+    """Changes whenever any list file, the cache format or Bastion's code changes."""
+    from bastion import __version__
+
+    h = hashlib.sha256(f"{CACHE_FORMAT}|{__version__}|{Path(__file__).stat().st_mtime_ns}".encode())
+    for f in sorted(data_dir.iterdir()):
+        if f.suffix in (".tsv", ".txt"):
+            st = f.stat()
+            h.update(f"{f.name}|{st.st_size}|{st.st_mtime_ns}".encode())
+    return h.hexdigest()[:24]
+
+
+def load_cached(data_dir: Path = DATA_DIR) -> tuple[Gazetteer, str]:
+    """Load the lists, from the binary cache when it is valid. Returns (lists, how)."""
+    if os.environ.get("BASTION_NO_CACHE"):
+        return load(data_dir), "text (cache off)"
+    try:
+        path = cache_dir() / f"lists-{_fingerprint(data_dir)}.pickle"
+    except OSError:
+        return load(data_dir), "text"
+    if path.exists():
+        gc.disable()  # half the unpickling time is the garbage collector scanning new objects
+        try:
+            with path.open("rb") as fh:
+                g = pickle.load(fh)
+            if isinstance(g, Gazetteer):
+                return g, "cache"
+        except Exception:
+            pass
+        finally:
+            gc.enable()
+    g = load(data_dir)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        for old in path.parent.glob("lists-*.pickle"):
+            old.unlink(missing_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+        with os.fdopen(fd, "wb") as fh:
+            pickle.dump(g, fh, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, path)  # atomic: never a half-written cache
+    except Exception:
+        pass
+    return g, "text (cache written)"
+
+
 _cached: Gazetteer | None = None
+load_source = "not loaded"
 
 
 def default() -> Gazetteer:
-    global _cached
+    global _cached, load_source
     if _cached is None:
-        _cached = load()
+        _cached, load_source = load_cached()
     return _cached

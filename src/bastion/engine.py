@@ -8,6 +8,7 @@ companies (company list), ner (spaCy model, used when installed).
 """
 from __future__ import annotations
 
+import threading
 import time
 from dataclasses import dataclass, field
 
@@ -77,13 +78,60 @@ class Engine:
 
         return RedactionResult(redacted, spans, timings, (time.perf_counter_ns() - t_total) / 1e6)
 
+    def run_many(self, texts: list[str]) -> list[RedactionResult]:
+        """Redact many texts (pages of a document). Same results as calling run() on
+        each, but detectors that can work in batches (the spaCy model) get all texts
+        at once, which is faster. Each result's timings are its share of each stage."""
+        if not texts:
+            return []
+        n = len(texts)
+        per_text: list[list[Span]] = [[] for _ in texts]
+        stage_ms: dict[str, float] = {}
+        t_total = time.perf_counter_ns()
+        for det in self.detectors:
+            t = time.perf_counter_ns()
+            batch = getattr(det, "detect_many", None)
+            found = batch(texts) if batch else [det.detect(x) for x in texts]
+            for i, spans in enumerate(found):
+                per_text[i].extend(spans)
+            stage_ms[det.name] = (time.perf_counter_ns() - t) / 1e6
+
+        results = []
+        judge_ms = apply_ms = 0.0
+        for text, candidates in zip(texts, per_text):
+            t = time.perf_counter_ns()
+            spans = judge(text, candidates, self.gz)
+            t2 = time.perf_counter_ns()
+            redacted = apply(text, spans)
+            t3 = time.perf_counter_ns()
+            judge_ms += (t2 - t) / 1e6
+            apply_ms += (t3 - t2) / 1e6
+            results.append(RedactionResult(redacted, spans))
+        stage_ms["judge"], stage_ms["apply"] = judge_ms, apply_ms
+        total_ms = (time.perf_counter_ns() - t_total) / 1e6
+        for r in results:
+            r.timings_ms = {k: v / n for k, v in stage_ms.items()}
+            r.elapsed_ms = total_ms / n
+        return results
+
 
 _default_engine: Engine | None = None
+_lock = threading.Lock()
 
 
 def default_engine() -> Engine:
-    """The shared engine, built once and reused (keeps everything warm)."""
+    """The shared engine, built once and reused (keeps everything warm). Thread-safe."""
     global _default_engine
-    if _default_engine is None:
-        _default_engine = Engine()
-    return _default_engine
+    with _lock:
+        if _default_engine is None:
+            _default_engine = Engine()
+            _default_engine.run("warm up")  # the first call initialises internal caches
+        return _default_engine
+
+
+def warm_up_in_background() -> threading.Thread:
+    """Start loading the lists and the model without waiting. The app window can open
+    straight away; the first redaction waits only for whatever is not ready yet."""
+    t = threading.Thread(target=default_engine, name="bastion-warm-up", daemon=True)
+    t.start()
+    return t
