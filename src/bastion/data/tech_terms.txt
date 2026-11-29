@@ -11,6 +11,46 @@
 # (tech_languages.txt, built by scripts/build_data.py).
 # One term per line, any case. Lines starting with # are comments.
 
+# ============================================================ 0. Bare tool names
+# Tools usually written as one word. Several are also surnames (Jenkins, Kafka): the
+# app then decides from the sentence ("the Jenkins pipeline" vs "Mr. Jenkins").
+Kafka
+Jenkins
+Hudson
+Spark
+Airflow
+Snowflake
+Elastic
+Helm
+Vault
+Consul
+Nomad
+Packer
+Ansible
+Puppet
+Chef
+Grafana
+Kibana
+Prometheus
+Jaeger
+Zipkin
+Sentry
+Postman
+Selenium
+Cypress
+Playwright
+Maven
+Gradle
+Docker
+Podman
+Redis
+Mongo
+Cassandra
+Kafka Topic
+Jenkins Job
+Jenkins Build
+Spark Job
+
 # ============================================================ 1. Agile, Scrum and planning
 Agile
 Agile Manifesto

@@ -1,10 +1,8 @@
 """Test #1: the brief's own verification case. It must match EXACTLY.
 
-Marked "expected to fail" until the detectors exist (phase 4). Because xfail is
-strict, the moment it starts passing pytest tells us to remove the marker.
+It started as an "expected to fail" test in phase 1 and passes since phase 4
+(the judge merges "450 Lexington Ave, New York" into one address).
 """
-import pytest
-
 from bastion import redact
 
 SAMPLE_INPUT = (
@@ -19,6 +17,12 @@ EXPECTED_OUTPUT = (
 )
 
 
-@pytest.mark.xfail(reason="Detection is built in phases 2-4", strict=True)
 def test_brief_sample_exact():
     assert redact(SAMPLE_INPUT) == EXPECTED_OUTPUT
+
+
+def test_brief_sample_is_fast():
+    from bastion import redact_detailed
+
+    redact_detailed(SAMPLE_INPUT)  # warm
+    assert redact_detailed(SAMPLE_INPUT).elapsed_ms < 100

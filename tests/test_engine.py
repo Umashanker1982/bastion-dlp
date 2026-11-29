@@ -16,10 +16,9 @@ def found(text):
 
 
 def test_sample_finds_every_item():
-    """All 9 items found; phase 4 merges the two neighbouring addresses into one."""
+    """All 9 items found; the judge merges the street and its city into one address."""
     assert found(SAMPLE) == [
-        ("450 Lexington Ave", Label.ADDRESS),
-        ("New York", Label.ADDRESS),
+        ("450 Lexington Ave, New York", Label.ADDRESS),
         ("Rahul Sharma", Label.NAME),
         ("Emily Carter", Label.NAME),
         ("Acme Global Corp", Label.CLIENT_NAME),
@@ -49,14 +48,13 @@ def test_traps_stay_untouched(text):
     assert found(text) == []
 
 
-@pytest.mark.xfail(strict=True, reason="needs sentence context: the phase 4 judge")
 def test_trap_imperative_verb_that_is_also_a_name():
     assert found("Mark the date in your calendar.") == []
 
 
 def test_timings_reported_per_stage():
     r = default_engine().run(SAMPLE)
-    assert set(r.timings_ms) >= {"patterns", "gazetteer", "resolve", "apply"}
+    assert set(r.timings_ms) >= {"patterns", "gazetteer", "companies", "judge", "apply"}
     assert r.elapsed_ms < 1000
 
 
@@ -86,13 +84,11 @@ def test_safe_filter_keeps_pattern_matches():
     assert [s.source for s in drop_safe(text, spans, lambda _: True)] == ["pattern.project"]
 
 
-@pytest.mark.xfail(strict=True, reason="weak model guess spanning a verb: the phase 4 judge")
 def test_trap_capitalised_business_sentence():
     text = "The Board will Review the Sales Forecast with the Marketing Director in the Main Conference Room on Monday."
     assert found(text) == []
 
 
-@pytest.mark.xfail(strict=True, reason="company list should overrule the model's PERSON: the phase 4 judge")
 def test_trap_company_the_model_calls_a_person():
     assert found("Our Customer Success team uses Salesforce and Slack.") == [("Salesforce", Label.CLIENT_NAME)]
 
@@ -110,6 +106,5 @@ def test_word_inside_a_safe_phrase_is_not_a_name():
     assert found(text) == []
 
 
-@pytest.mark.xfail(strict=True, reason="tool names that are also surnames need context: the phase 4 judge")
 def test_trap_tools_that_are_also_surnames():
     assert found("We use Docker, Kafka and Slack on this project.") == []

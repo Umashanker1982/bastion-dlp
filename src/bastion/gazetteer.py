@@ -87,6 +87,7 @@ class Gazetteer:
     business_terms: frozenset[str] = frozenset()  # lower case
     tech_terms: frozenset[str] = frozenset()      # lower case (curated + Linguist)
     name_collisions: frozenset[str] = frozenset()  # safe words that are also names
+    tech_collisions: frozenset[str] = frozenset()  # tech words that are also names (Jenkins, Kafka)
 
     @property
     def sizes(self) -> dict[str, int]:
@@ -186,6 +187,7 @@ def load(data_dir: Path = DATA_DIR) -> Gazetteer:
 
     collisions = frozenset(t for t in job_titles | business_terms | tech_terms
                            if " " not in t and is_clear_name(t))
+    tech_collisions = collisions & tech_terms
     job_titles, business_terms, tech_terms = (job_titles - collisions, business_terms - collisions,
                                               tech_terms - collisions)
 
@@ -197,7 +199,7 @@ def load(data_dir: Path = DATA_DIR) -> Gazetteer:
     max_words = max((k.count(" ") + 1 for k in places.entries), default=1)
     max_company = max((k.count(" ") + 1 for k in companies.entries), default=1)
     return Gazetteer(first, last, places, min(max_words, 4), companies, min(max_company, 6),
-                     job_titles, business_terms, tech_terms, collisions)
+                     job_titles, business_terms, tech_terms, collisions, tech_collisions)
 
 
 _cached: Gazetteer | None = None

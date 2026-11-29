@@ -1,6 +1,6 @@
 [project]
 name = "bastion-dlp"
-version = "0.4.0"
+version = "0.5.0"
 description = "Bastion: Offline PII & DLP Scrubber. Redacts names, addresses, clients and project secrets without an LLM, fully offline."
 readme = "README.md"
 license = "MIT"

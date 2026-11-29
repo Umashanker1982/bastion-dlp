@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Found {len(result.spans)}:")
     for s in result.spans:
         print(f"  {s.label.tag:<16} {text[s.start:s.end]!r:<32} {s.source:<26} {s.confidence:.2f}")
+        print(f"  {'':<16} why: {s.reason}")
     stages = " · ".join(f"{k} {v:.2f}" for k, v in result.timings_ms.items())
     print(f"\nTime  : {result.elapsed_ms:.2f} ms  ({stages})")
     return 0
