@@ -53,7 +53,7 @@ SOURCES = {
     "geonames_india": {"letter": "I", "url": "https://download.geonames.org/export/dump/IN.zip",
                        "file": "IN.zip", "licence": "CC BY 4.0, GeoNames (geonames.org)"},
     "wikidata": {"letter": "W", "url": "https://query.wikidata.org/sparql",
-                 "file": "wikidata_given_names.json", "licence": "CC0 1.0 (Wikidata)"},
+                 "file": "wikidata_given_names_v2.json", "licence": "CC0 1.0 (Wikidata)"},
 }
 
 # Wikidata classes: given name, male given name, female given name, unisex given name.
@@ -79,9 +79,12 @@ INDIA_MIN_POP_PPL = 50_000
 def download(key: str, force: bool = False) -> Path | None:
     src = SOURCES[key]
     dest = CACHE / src["file"]
-    if dest.exists() and dest.stat().st_size > 0 and not force:
-        print(f"  [cache] {dest.name}")
-        return dest
+    if dest.exists() and not force:
+        if _valid_zip(dest):
+            print(f"  [cache] {dest.name}")
+            return dest
+        print(f"  [cache] {dest.name} is not a valid zip file; downloading again")
+        dest.unlink()
     CACHE.mkdir(exist_ok=True)
     for attempt in range(1, 4):
         try:
@@ -89,14 +92,25 @@ def download(key: str, force: bool = False) -> Path | None:
             req = urllib.request.Request(src["url"], headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=120) as resp:
                 dest.write_bytes(resp.read())
+            if not _valid_zip(dest):
+                size = dest.stat().st_size
+                dest.unlink()
+                raise ValueError(f"server sent {size:,} bytes that are not a zip file (probably a block page)")
             print(f"          {dest.stat().st_size / 1e6:.1f} MB")
             return dest
         except Exception as exc:  # network errors of any kind
             print(f"          failed: {type(exc).__name__}: {exc}")
             time.sleep(2 * attempt)
-    print(f"  !! Could not download {key}. Download it in a browser from:\n"
+    print(f"  !! Could not download {key}. Open this link in a web browser:\n"
           f"     {src['url']}\n     and save it as: {dest}\n     then run this script again.")
     return None
+
+
+def _valid_zip(path: Path) -> bool:
+    return path.exists() and path.stat().st_size > 1000 and zipfile.is_zipfile(path)
+
+
+WIKIDATA_PAGE = 10_000
 
 
 def fetch_wikidata(force: bool = False) -> Path | None:
@@ -107,22 +121,33 @@ def fetch_wikidata(force: bool = False) -> Path | None:
     CACHE.mkdir(exist_ok=True)
     labels: set[str] = set()
     for cls in WIKIDATA_CLASSES:
-        query = ("SELECT ?label WHERE { ?item wdt:P31 wd:%s ; rdfs:label ?label . "
-                 "FILTER(LANG(?label) = \"en\") }" % cls)
-        url = SOURCES["wikidata"]["url"] + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
-        for attempt in range(1, 4):
-            try:
-                print(f"  [get]   Wikidata given names, class {cls} (attempt {attempt})")
-                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
-                                                           "Accept": "application/sparql-results+json"})
-                with urllib.request.urlopen(req, timeout=180) as resp:
-                    rows = json.load(resp)["results"]["bindings"]
-                labels.update(r["label"]["value"] for r in rows)
-                print(f"          {len(rows):,} labels")
+        offset = 0
+        while True:
+            query = ("SELECT ?label WHERE { ?item wdt:P31 wd:%s ; rdfs:label ?label . "
+                     "FILTER(LANG(?label) = \"en\") } ORDER BY ?label LIMIT %d OFFSET %d"
+                     % (cls, WIKIDATA_PAGE, offset))
+            url = SOURCES["wikidata"]["url"] + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
+            rows = None
+            for attempt in range(1, 4):
+                try:
+                    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
+                                                               "Accept": "application/sparql-results+json"})
+                    with urllib.request.urlopen(req, timeout=180) as resp:
+                        rows = json.loads(resp.read().decode("utf-8"))["results"]["bindings"]
+                    break
+                except Exception as exc:
+                    print(f"  [get]   Wikidata {cls} rows {offset:,}+ failed (attempt {attempt}): "
+                          f"{type(exc).__name__}")
+                    time.sleep(5 * attempt)
+            if rows is None:
+                print(f"  !! Wikidata {cls}: stopped at {offset:,} rows")
                 break
-            except Exception as exc:
-                print(f"          failed: {type(exc).__name__}: {exc}")
-                time.sleep(5 * attempt)
+            labels.update(r["label"]["value"] for r in rows)
+            print(f"  [get]   Wikidata given names {cls}: rows {offset:,} to {offset + len(rows):,}")
+            if len(rows) < WIKIDATA_PAGE:
+                break
+            offset += WIKIDATA_PAGE
+            time.sleep(1)  # be polite to the public query service
     if not labels:
         print("  !! Wikidata unavailable; continuing without it.")
         return None
@@ -239,6 +264,17 @@ def write_tsv(path: Path, table: dict[str, tuple[str, set[str]]], title: str) ->
 
 # --------------------------------------------------------------------------- main
 
+def _safe(label: str, fn, path: Path | None, *args):
+    """Run a parser; a broken file is reported and skipped, never a crash."""
+    if path is None:
+        return None
+    try:
+        return fn(path, *args)
+    except Exception as exc:
+        print(f"  !! {label}: could not read {path.name} ({type(exc).__name__}: {exc}); skipped")
+        return None
+
+
 def build(force: bool = False) -> int:
     print("Bastion data build\n==================\nDownloading (cached in data_cache/):")
     ssa = download("ssa", force)
@@ -253,11 +289,12 @@ def build(force: bool = False) -> int:
     used: dict[str, int] = {}
 
     print("\nProcessing:")
-    ssa_counts = parse_ssa(ssa) if ssa else {}
+    ssa_counts = _safe("SSA", parse_ssa, ssa) or {}
     for name, count in ssa_counts.items():
         if count >= MIN_SSA_COUNT and (cls := classify_name(name, count)):
             merge(first, name, cls, "S")
-    used["ssa"] = len(ssa_counts)
+    if ssa_counts:
+        used["ssa"] = len(ssa_counts)
     print(f"  SSA names read: {len(ssa_counts):,}")
 
     if wiki:
@@ -268,24 +305,24 @@ def build(force: bool = False) -> int:
         used["wikidata"] = len(labels)
         print(f"  Wikidata given names read: {len(labels):,}")
 
-    if census:
-        counts = parse_census(census)
+    counts = _safe("Census", parse_census, census)
+    if counts:
         for name, count in counts.items():
             if count >= MIN_CENSUS_COUNT and (cls := classify_name(name, count)):
                 merge(last, name, cls, "C")
         used["census"] = len(counts)
         print(f"  Census surnames read: {len(counts):,}")
 
-    if cities:
-        rows = parse_geonames(cities, None, 0, BIG_CITY)
+    rows = _safe("GeoNames cities", parse_geonames, cities, None, 0, BIG_CITY)
+    if rows:
         for name, pop in rows.items():
             if cls := classify_place(name, pop):
                 merge(places, name, cls, "G")
         used["geonames_cities"] = len(rows)
         print(f"  GeoNames city names read: {len(rows):,}")
 
-    if india:
-        rows = parse_geonames(india, INDIA_FEATURES, INDIA_MIN_POP_PPL, BIG_CITY)
+    rows = _safe("GeoNames India", parse_geonames, india, INDIA_FEATURES, INDIA_MIN_POP_PPL, BIG_CITY)
+    if rows:
         for name, pop in rows.items():
             if cls := classify_place(name, pop):
                 merge(places, name, cls, "I")

@@ -1,0 +1,63 @@
+{
+  "built_at": "2026-11-29T15:10:35+00:00",
+  "thresholds": {
+    "drop_zipf": 6.0,
+    "clear_zipf": 4.0,
+    "name_dominance": 1.0,
+    "place_drop_zipf": 5.5,
+    "big_city": 1000000,
+    "min_ssa_count": 50,
+    "min_census_count": 100
+  },
+  "inputs_read": {
+    "ssa": 105966,
+    "wikidata": 39324,
+    "census": 162253,
+    "geonames_cities": 43021,
+    "geonames_india": 3614
+  },
+  "outputs": {
+    "names_first": {
+      "total": 80274,
+      "clear": 78945,
+      "ambiguous": 1329
+    },
+    "names_last": {
+      "total": 162193,
+      "clear": 159927,
+      "ambiguous": 2266
+    },
+    "places": {
+      "total": 44153,
+      "clear": 43891,
+      "ambiguous": 262
+    }
+  },
+  "sources": {
+    "ssa": {
+      "url": "https://www.ssa.gov/oact/babynames/names.zip",
+      "licence": "Public domain (US Government work)",
+      "used": true
+    },
+    "census": {
+      "url": "https://www2.census.gov/topics/genealogy/2010surnames/names.zip",
+      "licence": "Public domain (US Government work)",
+      "used": true
+    },
+    "geonames_cities": {
+      "url": "https://download.geonames.org/export/dump/cities15000.zip",
+      "licence": "CC BY 4.0, GeoNames (geonames.org)",
+      "used": true
+    },
+    "geonames_india": {
+      "url": "https://download.geonames.org/export/dump/IN.zip",
+      "licence": "CC BY 4.0, GeoNames (geonames.org)",
+      "used": true
+    },
+    "wikidata": {
+      "url": "https://query.wikidata.org/sparql",
+      "licence": "CC0 1.0 (Wikidata)",
+      "used": true
+    }
+  }
+}
