@@ -26,6 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v6
+      - name: Install the Linux libraries Qt needs (bundled into the app)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
+            libxcb-shape0 libxcb-util1 libxcb-xinerama0 libxcb-xkb1
       - name: Set up Python 3.12 and the packaging tools
         run: uv sync --group package
       - name: Build, self-test and archive the app
