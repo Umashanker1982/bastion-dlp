@@ -1,6 +1,6 @@
 [project]
 name = "bastion-dlp"
-version = "0.12.0"
+version = "1.0.0"
 description = "Bastion: Offline PII & DLP Scrubber. Redacts names, addresses, clients and project secrets without an LLM, fully offline."
 readme = "README.md"
 license = "MIT"
@@ -33,6 +33,14 @@ build = [
 ]
 research = [
     "presidio-analyzer>=2.2",
+]
+# Used only by scripts/build_app.py to make the downloadable app. On Linux the app window uses
+# Qt WebEngine, bundled with the app so users need no extra system packages.
+package = [
+    "pyinstaller>=6.11",
+    "pyqt6>=6.7 ; sys_platform == 'linux'",
+    "pyqt6-webengine>=6.7 ; sys_platform == 'linux'",
+    "qtpy>=2.4 ; sys_platform == 'linux'",
 ]
 
 [tool.uv]

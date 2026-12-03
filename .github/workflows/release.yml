@@ -1,0 +1,64 @@
+name: Release
+
+# Builds the downloadable app on Windows, macOS and Linux, tests each build, and publishes them.
+#   - Push a version tag (git tag v0.12.0 && git push origin v0.12.0): builds and creates a
+#     GitHub Release with the three downloads.
+#   - Or run it by hand from the Actions tab: builds and keeps the downloads as run artifacts.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu-22.04: an older Linux base, so the app also runs on older distributions.
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - name: Set up Python 3.12 and the packaging tools
+        run: uv sync --group package
+      - name: Build, self-test and archive the app
+        run: uv run python scripts/build_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bastion-${{ matrix.os }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloads
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ls -la downloads
+          gh release create "$TAG" downloads/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Bastion $TAG" \
+            --notes "Downloads for Windows, macOS (Apple silicon) and Linux. Each app has passed its own self-test during the build. See docs/INSTALL.md for how to open it the first time."

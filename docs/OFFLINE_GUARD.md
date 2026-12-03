@@ -77,9 +77,9 @@ code already running in the same process, which could, for example, change the g
 own state. For defence in depth, also block the installed app at the operating-system
 level:
 
-- **Windows** (PowerShell as administrator, for the installed `Bastion.exe`):
-  `New-NetFirewallRule -DisplayName "Bastion: block outbound" -Direction Outbound -Program "C:\Program Files\Bastion\Bastion.exe" -Action Block`
+- **Windows** (PowerShell as administrator; use the folder you extracted Bastion to):
+  `New-NetFirewallRule -DisplayName "Bastion: block outbound" -Direction Outbound -Program "$HOME\Documents\Bastion\Bastion.exe" -Action Block`
 - **macOS:** a per-app rule in an application firewall such as LuLu (free, open source) or Little Snitch.
-- **Linux:** start it without a network: `unshare --net --map-root-user bastion` or `firejail --net=none bastion`.
+- **Linux:** start it without a network: `unshare --net --map-root-user ./Bastion/Bastion` or `firejail --net=none ./Bastion/Bastion`.
 
-Apply these to the packaged app (phase 12), not to `python`, which other programs also use.
+Apply these to the downloadable app ([INSTALL.md](INSTALL.md)), not to `python`, which other programs also use.

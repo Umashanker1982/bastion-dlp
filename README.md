@@ -43,7 +43,14 @@ Measured on the developer's laptop (Windows 11) with the scripts in this reposit
 | `[DOB]` | Dates of birth |
 | `[SENSITIVE_INFO]` | Emails, phone numbers, handles, salaries, SSNs, card, bank, PAN and Aadhaar numbers |
 
-## Install and run
+## Download
+
+Ready-to-run apps for **Windows**, **macOS** (Apple silicon) and **Linux** are on the
+[Releases page](https://github.com/Umashanker1982/bastion-dlp/releases/latest). Unzip and run;
+nothing else to install. Each build passes a self-test before it is published.
+First-run steps for each system are in [docs/INSTALL.md](docs/INSTALL.md).
+
+## Run from source
 
 Bastion needs [uv](https://docs.astral.sh/uv/), which installs the right Python (3.12) by itself.
 
@@ -126,6 +133,7 @@ get false redactions; with them, 3. See [docs/FALSE_POSITIVES.md](docs/FALSE_POS
 
 | Document | What it covers |
 |---|---|
+| [docs/INSTALL.md](docs/INSTALL.md) | Downloading, opening and checking the app on Windows, macOS and Linux; building it yourself |
 | [docs/RESEARCH.md](docs/RESEARCH.md) | The research: method, data, how accuracy was measured, ablation, comparison with Presidio, speed, limitations |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code is organised, the redaction pipeline, the app, security and design decisions |
 | [docs/FALSE_POSITIVES.md](docs/FALSE_POSITIVES.md) | Every layer that prevents over-redaction, with examples and measured effect |
@@ -150,7 +158,8 @@ uv run pytest            # about 340 tests, including accuracy and speed budgets
 ```
 
 CI runs the tests and the demo on Windows, macOS and Linux for every push, plus a secret scan
-(gitleaks). The word lists in `src/bastion/data/` are built once from public downloads with
+(gitleaks). Pushing a version tag (`v1.0.0`) runs the Release workflow, which builds the app on
+all three systems with PyInstaller, self-tests each build and publishes them. The word lists in `src/bastion/data/` are built once from public downloads with
 `uv run python scripts/build_data.py` (see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)); the
 app reads the finished lists and never downloads anything.
 
@@ -164,7 +173,8 @@ src/bastion/
   documents.py    .txt, .docx and .pdf in and out
   app/            the desktop app (pywebview), its API and web page
   history.py, vault.py, settings.py, feedback.py, metrics.py
-scripts/          data build, evaluation, benchmark, ablation, tool comparison
+packaging/        the downloadable app: PyInstaller spec and launcher (with --self-test)
+scripts/          data build, evaluation, benchmark, ablation, tool comparison, app build
 eval/             hand-labelled test sets
 tests/            pytest suite
 ```

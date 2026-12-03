@@ -89,6 +89,31 @@ split. Batching gives exactly the same output as `run`; a test checks this.
 
   Files over 25 MB and suspicious archives (zip bombs) are refused.
 
+## The downloadable app
+
+[`scripts/build_app.py`](../scripts/build_app.py) uses PyInstaller
+([`packaging/bastion.spec`](../packaging/bastion.spec)) to bundle Python, Bastion, the word lists
+and the spaCy model into one folder per system. A folder rather than a single file, because a
+single file would unpack about 700 MB on every launch.
+
+- **Window engine:** WebView2 on Windows and WebKit on macOS come with the system. On Linux,
+  Qt WebEngine is bundled, so users need no GTK or WebKit packages; unused Qt parts (QML,
+  Qt Quick 3D, translations) are left out, saving about 140 MB.
+- **No eval, even in pywebview's own scripts.** pywebview builds its JavaScript stubs with
+  `new Function` and returns results through `eval`. Qt WebEngine applies the page's
+  Content-Security-Policy to those too, so the app hung at "Loading model". `app/main.py`
+  swaps both for eval-free equivalents instead of weakening the CSP, and a test fails if a
+  pywebview upgrade changes the code being swapped.
+- **Self-test:** `Bastion --self-test` checks the built app without a window: the guard blocks
+  the network, the brief's sample is exact, a Word file is redacted, the window toolkit loads
+  and the Vault Lock code is present. The build fails if any check fails.
+- **Release workflow** ([`.github/workflows/release.yml`](../.github/workflows/release.yml)):
+  on a version tag, builds on Windows, macOS and Ubuntu 22.04 (an older base, so the Linux
+  app runs on older distributions too), self-tests each build, and publishes a GitHub Release
+  with SHA-256 checksums.
+- The apps are not code-signed (that needs paid certificates), so Windows and macOS ask for
+  confirmation the first time; [INSTALL.md](INSTALL.md) shows how.
+
 ## Security and privacy
 
 | Concern | Protection |
